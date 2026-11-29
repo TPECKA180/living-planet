@@ -31,6 +31,7 @@ jobs:
           python tools/check_localization.py
           python tools/build_site.py
           python tools/build_history.py
+          python tools/build_portal.py
           python tools/check_site.py
       - uses: actions/upload-pages-artifact@v3
         with:
