@@ -1,0 +1,10 @@
+{
+  "catalog_version": 1,
+  "language": "ja",
+  "category": "ai",
+  "messages": {
+    "output_language": "自由記述はすべて日本語で記述してください。JSON キー、列挙値、アクションとリソースの ID、プロトコルコード、JSON 構造は変更しないでください。",
+    "translate_values": "texts オブジェクト内のすべての文字列値を日本語に翻訳してください。意味、性格、政治的な含みを保ち、識別子を変更せず、同じキーを返してください。",
+    "language_name": "日本語"
+  }
+}

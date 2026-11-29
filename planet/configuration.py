@@ -2,6 +2,7 @@
 import copy
 import json
 from pathlib import Path
+from .localization import DEFAULT_LANGUAGE, LANGUAGES, detect_system_language
 
 DEFAULTS=dict(host='http://127.0.0.1:32124/v1',model='',manager_model='',state_models={},
     api_key='',timeout=600,temperature=.7,context_window=262144,max_tokens=196608,input_tokens=24000,
@@ -11,13 +12,14 @@ DEFAULTS=dict(host='http://127.0.0.1:32124/v1',model='',manager_model='',state_m
     review_relations=True,structured_reviews=True,structured_primary=True,decision_compiler=True,
     calibrate_context=True,detect_repetition=True,unified_execution_review=True,
     reflective_learning=True,local_execution=True,local_chronicle=True,compact_prompt=True,reasoning_budget=1024,runtime_patch='8.5.4',gpu_layers=99,local_port=32124,
-    response_max_bytes=33554432,saves_directory='saves',manager_every=10,seed=42,states=4,
+    response_max_bytes=33554432,saves_directory='saves',manager_every=10,seed=42,states=4,language=DEFAULT_LANGUAGE,
     database='data/planet.sqlite3')
 
 def load_config(root):
     path=Path(root)/'config.json'
     if not path.exists():
         config=copy.deepcopy(DEFAULTS)
+        config['language']=detect_system_language()
         path.write_text(json.dumps(config,ensure_ascii=False,indent=2),encoding='utf-8')
         return config
     try:
@@ -26,11 +28,17 @@ def load_config(root):
     except (ValueError,UnicodeError) as exc:
         raise ValueError('Не удалось прочитать config.json. Исправьте JSON или переименуйте файл, чтобы создать чистые настройки. Сохранения находятся отдельно в saves.') from exc
     config=copy.deepcopy(DEFAULTS);config.update(value)
+    if not value.get('language'):
+        config['language']=detect_system_language()
+    elif config['language'] not in LANGUAGES:
+        config['language']=DEFAULT_LANGUAGE
     return config
 
-def open_help(root):
+def open_help(root, language=None):
     import webbrowser
-    path=Path(root)/'docs'/'index.html'
+    docs=Path(root)/'docs'
+    translated=docs/'i18n'/str(language or '')/'index.html'
+    path=translated if translated.is_file() else docs/'index.html'
     if not path.is_file():return False
     webbrowser.open(path.resolve().as_uri())
     return True

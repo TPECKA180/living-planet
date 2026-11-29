@@ -21,3 +21,12 @@
 - Никогда не удалять, не перемещать и не заменять каталоги предыдущих версий. Для следующего релиза создавать новый каталог с новым номером версии.
 - Сборки и временные файлы размещать на F:, а после проверок убирать временные файлы, сохраняя готовые установщик и архив.
 - При сборке не копировать личные сохранения, настройки и журналы в публичные пакеты.
+
+## International edition maintenance
+
+- Continue localization work from the approved stable source tag `v8.5.4`; do not use the separate broadcast build `8.6.3` as a source, merge target, or public artifact.
+- Keep local source, generated files, caches, temporary files, and test artifacts on `F:`.
+- Keep internal simulation identifiers, action names, JSON protocol fields, and save-schema keys language-neutral and unchanged.
+- Put user-facing text behind stable localization IDs and keep all ten catalogs structurally in sync. Run `python tools/check_localization.py` before packaging.
+- A language change is a UI preference only. Do not write it into a world snapshot or restart the simulation/model unless a model setting also changed.
+- Do not push commits or tags as a side effect of documentation or localization generation. The existing `gitflic-sync.yml` mirrors all branches and tags on every push; review that behavior before any remote update.

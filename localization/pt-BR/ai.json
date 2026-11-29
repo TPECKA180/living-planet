@@ -1,0 +1,10 @@
+{
+  "catalog_version": 1,
+  "language": "pt-BR",
+  "category": "ai",
+  "messages": {
+    "output_language": "Escreva todo o texto livre em português do Brasil. Preserve as chaves JSON, os valores de enumeração, os IDs de ações e recursos, os códigos de protocolo e a estrutura JSON.",
+    "translate_values": "Traduza para português do Brasil todos os valores de texto do objeto texts. Preserve o sentido, a personalidade e o subtexto político. Não altere identificadores e devolva as mesmas chaves.",
+    "language_name": "português do Brasil"
+  }
+}

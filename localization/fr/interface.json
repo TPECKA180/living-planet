@@ -1,0 +1,30 @@
+{
+  "catalog_version": 1,
+  "language": "fr",
+  "category": "interface",
+  "messages": {
+    "app_title": "Living Planet",
+    "subtitle": "ÉDITION MULTILINGUE · ÉTATS INDÉPENDANTS · FLUX DU MODÈLE EN DIRECT",
+    "day": "JOUR {day:04d}",
+    "phase_idle": "Tour terminé",
+    "phase_planning": "Décisions {cursor}/{total}",
+    "phase_resolution": "Résolution du tour",
+    "phase_preparing": "Préparation des ordres",
+    "phase_manager": "Bilan de la journée",
+    "phase_diplomacy": "Stratégie et relations",
+    "status_continue": "{days} jours terminés. Reprenez le tour enregistré.",
+    "status_ready": "{days} jours terminés. Le monde est prêt.",
+    "status_industry_open": "La fenêtre économique de cette nation est déjà ouverte.",
+    "status_industry_started": "Économie avancée ouverte pour {name}.",
+    "status_relations_open": "La fenêtre des relations de cette nation est déjà ouverte.",
+    "status_relations_started": "Fenêtre de relations séparée ouverte pour {name}.",
+    "status_need_model": "Ajoutez un modèle GGUF dans models et sélectionnez-le via Modèles · F2.",
+    "status_model_loading": "Patientez : le modèle local est encore en chargement.",
+    "status_model_pause": "La pause prendra effet après la réponse du modèle.",
+    "status_settings_closed": "Paramètres fermés.",
+    "status_help_open": "Le guide complet du jeu est ouvert.",
+    "status_help_missing": "Le guide hors ligne docs/index.html est introuvable.",
+    "status_chronicle_saved": "Chronique enregistrée dans le dossier du monde actuel.",
+    "status_saving_before_world": "Enregistrement de la réponse du modèle avant de changer de monde…"
+  }
+}

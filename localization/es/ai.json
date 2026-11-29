@@ -1,0 +1,10 @@
+{
+  "catalog_version": 1,
+  "language": "es",
+  "category": "ai",
+  "messages": {
+    "output_language": "Escribe todo el texto libre en español. Conserva sin cambios las claves JSON, los valores de enumeración, los identificadores de acciones y recursos, los códigos de protocolo y la estructura JSON.",
+    "translate_values": "Traduce al español todos los valores de texto del objeto texts. Conserva el sentido, el carácter y el subtexto político. No cambies los identificadores y devuelve las mismas claves.",
+    "language_name": "español"
+  }
+}

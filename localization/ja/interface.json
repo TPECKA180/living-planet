@@ -1,0 +1,30 @@
+{
+  "catalog_version": 1,
+  "language": "ja",
+  "category": "interface",
+  "messages": {
+    "app_title": "Living Planet",
+    "subtitle": "多言語版 · 独立国家 · モデルのリアルタイム出力",
+    "day": "{day:04d} 日目",
+    "phase_idle": "ターン完了",
+    "phase_planning": "意思決定 {cursor}/{total}",
+    "phase_resolution": "ターンを処理中",
+    "phase_preparing": "命令を準備中",
+    "phase_manager": "日次概要",
+    "phase_diplomacy": "戦略と関係",
+    "status_continue": "{days} 日が完了しました。保存済みのターンを続けます。",
+    "status_ready": "{days} 日が完了しました。ワールドの準備ができました。",
+    "status_industry_open": "この国の経済ウィンドウはすでに開いています。",
+    "status_industry_started": "{name} の拡張経済ウィンドウを開きました。",
+    "status_relations_open": "この国の関係ウィンドウはすでに開いています。",
+    "status_relations_started": "{name} の関係ウィンドウを別に開きました。",
+    "status_need_model": "GGUF モデルを models に置き、「モデル · F2」で選択してください。",
+    "status_model_loading": "お待ちください：ローカルモデルを読み込み中です。",
+    "status_model_pause": "モデルの応答後に一時停止します。",
+    "status_settings_closed": "設定を閉じました。",
+    "status_help_open": "ゲームの完全ガイドを開きました。",
+    "status_help_missing": "オフラインガイド docs/index.html が見つかりません。",
+    "status_chronicle_saved": "現在のワールドフォルダーに年代記を保存しました。",
+    "status_saving_before_world": "ワールドを切り替える前にモデルの応答を保存しています…"
+  }
+}

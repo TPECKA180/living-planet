@@ -13,6 +13,7 @@ from planet.brain import Brain, AutomaticRetry
 from planet.console_feed import ConsoleFeed
 from planet.engine import Store, World
 from planet.saves import WorldLibrary
+from planet.localization import Localization
 
 from planet.modern_catalog import BUILDINGS as MODERN_BUILDINGS,UNITS as MODERN_UNITS,RESOURCE_NAMES
 ROOT=Path(sys.executable).resolve().parent if getattr(sys,'frozen',False) else Path(__file__).resolve().parent
@@ -167,20 +168,21 @@ def settings(config):
 class App:
     def __init__(self,world,store,config,local_runtime=None,startup_status=''):
         import pygame as pg
-        self.pg=pg; pg.init(); pg.display.set_caption('Живая планета · v8.5.4 · мир без границ')
+        self.pg=pg; pg.init(); self.i18n=Localization(ROOT,config.get('language','en')); pg.display.set_caption(self.i18n.t('interface.app_title')+' · v8.5.4')
         self.screen=pg.display.set_mode((1440,900),pg.RESIZABLE)
         icon_path=(ROOT/'assets/living-planet-logo.png') if getattr(sys,'frozen',False) else (ROOT/'docs/assets/living-planet-logo.png')
         try: pg.display.set_icon(pg.image.load(str(icon_path)))
         except (FileNotFoundError,pg.error): pass
-        self.font=pg.font.SysFont('segoeui',17); self.small=pg.font.SysFont('segoeui',14)
-        self.title=pg.font.SysFont('segoeui',30,bold=True); self.medium=pg.font.SysFont('segoeui',21,bold=True)
+        self.set_fonts()
         self.world=World.restore(world.data()); self.runner=Runner(world,store,config); self.config=config
         self.local_runtime=local_runtime; self.tokens_per_second=0.0; self.prompt_tokens_per_second=0.0
         self.live_stream_active=False; self.live_stream_visible=False; self.live_stream_kind=''; self.live_stream_text=''; self.live_stream_state=''; self.live_prompt_estimate=0; self.content_rect=None
         self.model_loading=bool(local_runtime and startup_status.startswith('Загружается'))
         self.runtime_poll_at=0.0
         self.selected=0; self.tab=0; self.scroll=0; self.running=False; self.target_day=None
-        self.status=f'Завершено дней: {world.day-int(world.in_day)}. '+('Продолжим сохранённый общий ход.' if world.in_day else 'Мир готов.'); self.error=''; self.zoom=1.; self.pan=[0.,0.]
+        completed_days=world.day-int(world.in_day)
+        self.status=self.i18n.t('interface.status_continue',days=completed_days) if world.in_day else self.i18n.t('interface.status_ready',days=completed_days)
+        self.error=''; self.zoom=1.; self.pan=[0.,0.]
         self.drag=None; self.tile=None; self.buttons=[]; self.map_dirty=True; self.map_surface=None
         self.switch_requested=False; self.unit_markers=[]
         self.retry_after=0
@@ -192,6 +194,13 @@ class App:
         from planet.text_layout import TextLayout
         self.text_layout=TextLayout()
         if startup_status:self.status=startup_status
+
+    def set_fonts(self):
+        pg=self.pg; font_path=self.i18n.font_path()
+        make_font=lambda size,bold=False: (pg.font.Font(str(font_path),size) if font_path else pg.font.SysFont('segoeui',size,bold=bold))
+        self.font=make_font(17); self.small=make_font(14)
+        self.title=make_font(30,True); self.medium=make_font(21,True)
+        if font_path:self.title.set_bold(True); self.medium.set_bold(True)
 
     def text(self,text,x,y,color=TEXT,font=None):
         font=font or self.font
@@ -286,7 +295,7 @@ class App:
         if not unit: return
         cell=self.world.cell([x,y]); state=self.world.state(unit['owner'])
         if not self.world.terrain_allowed(unit,[x,y]):
-            self.map_notice='ЗАПРЕТ СРЕДЫ · суша для пехоты, вода для корабля · оплата 0'
+            self.map_notice=self.i18n.t('game.map.forbidden')
             px=self.origin[0]+x*self.scale; py=self.origin[1]+y*self.scale
             self.pg.draw.line(self.screen,(235,126,109),(px+3,py+3),(px+self.scale-3,py+self.scale-3),2)
             self.pg.draw.line(self.screen,(235,126,109),(px+self.scale-3,py+3),(px+3,py+self.scale-3),2)
@@ -295,33 +304,33 @@ class App:
         key=(unit['id'],x,y,id(self.world))
         if key!=self.preview_key:
             self.preview_key=key; self.preview_route=self.world.find_route(unit,[x,y])
-        if self.preview_route is None: self.map_notice='ПРОХОД ЗАКРЫТ · вода, занятые клетки или границы союзника'; return
+        if self.preview_route is None: self.map_notice=self.i18n.t('game.map.blocked'); return
         points=[unit['cell']]+self.preview_route
         if len(points)>1:
             line=[(self.origin[0]+(p[0]+.5)*self.scale,self.origin[1]+(p[1]+.5)*self.scale) for p in points]
             self.pg.draw.lines(self.screen,(220,197,126),False,line,2)
-        self.map_notice=f'Просмотр пути: {len(self.preview_route)} шагов · это просмотр, не приказ'
+        self.map_notice=self.i18n.t('game.map.route_preview',steps=len(self.preview_route))
 
     def open_industry(self):
         sid=self.world.states[self.selected].id
         previous=self.industry_windows.get(sid)
         if previous is not None and previous.poll() is None:
-            self.status='Расширенная экономика этой страны уже открыта'; return
-        command=([sys.executable,'--living-planet-window','industry',str(self.runner.store.path.resolve()),sid,str(os.getpid())]
-                 if getattr(sys,'frozen',False) else [sys.executable,'-m','planet.industry_window',str(self.runner.store.path.resolve()),sid,str(os.getpid())])
+            self.status=self.i18n.t('interface.status_industry_open'); return
+        command=([sys.executable,'--living-planet-window','industry',str(self.runner.store.path.resolve()),sid,str(os.getpid()),self.config.get('language','en')]
+                 if getattr(sys,'frozen',False) else [sys.executable,'-m','planet.industry_window',str(self.runner.store.path.resolve()),sid,str(os.getpid()),self.config.get('language','en')])
         self.industry_windows[sid]=subprocess.Popen(command,cwd=ROOT,creationflags=subprocess.CREATE_NO_WINDOW if os.name=='nt' else 0)
-        self.status='Открыта расширенная экономика: '+self.world.state(sid).name
+        self.status=self.i18n.t('interface.status_industry_started',name=self.world.state(sid).name)
 
     def open_relations(self):
         sid=self.world.states[self.selected].id
         previous=self.relation_windows.get(sid)
         if previous is not None and previous.poll() is None:
-            self.status='Окно отношений этого государства уже открыто'; return
-        command=([sys.executable,'--living-planet-window','relations',str(self.runner.store.path.resolve()),sid,str(os.getpid())]
-                 if getattr(sys,'frozen',False) else [sys.executable,'-m','planet.relations_window',str(self.runner.store.path.resolve()),sid,str(os.getpid())])
+            self.status=self.i18n.t('interface.status_relations_open'); return
+        command=([sys.executable,'--living-planet-window','relations',str(self.runner.store.path.resolve()),sid,str(os.getpid()),self.config.get('language','en')]
+                 if getattr(sys,'frozen',False) else [sys.executable,'-m','planet.relations_window',str(self.runner.store.path.resolve()),sid,str(os.getpid()),self.config.get('language','en')])
         self.relation_windows[sid]=subprocess.Popen(command,
             cwd=ROOT,creationflags=subprocess.CREATE_NO_WINDOW if os.name=='nt' else 0)
-        self.status='Открыто отдельное окно отношений: '+self.world.states[self.selected].name
+        self.status=self.i18n.t('interface.status_relations_started',name=self.world.states[self.selected].name)
 
     def update_runtime_metrics(self):
         metrics=getattr(self.local_runtime,'metrics',None) if self.local_runtime else None
@@ -341,22 +350,25 @@ class App:
                 self.model_loading=False;self.status='Локальная модель загружена и готова.'
             elif self.local_runtime.process and self.local_runtime.process.poll() is not None:
                 self.model_loading=False;self.status='Не удалось загрузить модель. Подробности в logs/local-model.log.'
-        self.text('ЖИВАЯ ПЛАНЕТА',28,21,font=self.title)
-        self.text('8.5.4  /  АВТОНОМНЫЕ ГОСУДАРСТВА · ЖИВОЙ ПОТОК МОДЕЛИ',30,62,MUTED,self.small)
-        self.text(f'ДЕНЬ {self.world.day:04d}',width-195,24,ACCENT,self.medium)
-        phase={'idle':'Общий ход завершён','planning':f'Решения {self.world.cursor}/{len(self.world.states)}','resolution':'Общее исполнение','preparing':'Подготовка приказов','manager':'Итоги дня'}[self.world.phase]
-        if self.activity=='diplomacy': phase='Стратегия и отношения'
+        self.text(self.i18n.t('interface.app_title'),28,21,font=self.title)
+        self.text('8.5.4  /  '+self.i18n.t('interface.subtitle'),30,62,MUTED,self.small)
+        self.text(self.i18n.t('interface.day',day=self.world.day),width-195,24,ACCENT,self.medium)
+        phase_key={'idle':'phase_idle','planning':'phase_planning','resolution':'phase_resolution','preparing':'phase_preparing','manager':'phase_manager'}[self.world.phase]
+        phase_args={'cursor':self.world.cursor,'total':len(self.world.states)} if self.world.phase=='planning' else {}
+        phase=self.i18n.t('interface.'+phase_key,**phase_args)
+        if self.activity=='diplomacy': phase=self.i18n.t('interface.phase_diplomacy')
         self.text(phase,width-225,56,MUTED,self.small)
         completed=len(self.world.pending_decisions) if self.world.in_day else len(self.world.states)
         self.box((width-225,81,195,5),(39,54,62),2)
         self.box((width-225,81,max(3,int(195*completed/max(1,len(self.world.states)))),5),ACCENT,2)
-        self.button('Пауза' if self.running else 'Наблюдать',(28,99,126,38),'run',self.running)
-        self.button('Один день',(164,99,116,38),'day')
-        self.button('Модели · F2',(290,99,145,38),'settings')
-        self.button('Хроника ↓',(445,99,117,38),'export')
-        self.button('Миры',(572,99,80,38),'worlds')
-        self.button('Справка · F1',(662,99,125,38),'help')
-        self.text(('● РАБОТАЕТ' if self.runner.busy else 'ПАУЗА' if not self.running else '● НАБЛЮДЕНИЕ'),804,108,ACCENT if self.runner.busy else MUTED,self.small)
+        self.button(self.i18n.t('menu.pause' if self.running else 'menu.run'),(28,99,126,38),'run',self.running)
+        self.button(self.i18n.t('menu.single_day'),(164,99,116,38),'day')
+        self.button(self.i18n.t('menu.models'),(290,99,145,38),'settings')
+        self.button(self.i18n.t('menu.chronicle'),(445,99,117,38),'export')
+        self.button(self.i18n.t('menu.worlds'),(572,99,80,38),'worlds')
+        self.button(self.i18n.t('menu.help'),(662,99,125,38),'help')
+        status_key='menu.working' if self.runner.busy else 'menu.paused' if not self.running else 'menu.observing'
+        self.text(self.i18n.t(status_key),804,108,ACCENT if self.runner.busy else MUTED,self.small)
         side=430; map_width=width-side-66; map_height=height-385
         self.map_rect=pg.Rect(28,157,map_width,map_height)
         self.box(self.map_rect)
@@ -374,14 +386,14 @@ class App:
         if self.tile:
             x,y=self.tile; pg.draw.rect(self.screen,(255,245,210),(ox+x*factor,oy+y*factor,max(3,factor),max(3,factor)),1)
         self.screen.set_clip(None)
-        self.text(f'МИР / {self.world.seed} · {self.world.size}×{self.world.size}',44,167,(221,233,233),self.small)
-        for i,(kind,label) in enumerate((('scout','Разведчик'),('builder','Строитель'),('army','Армия'))):
+        self.text(self.i18n.t('game.map.world',seed=self.world.seed,size=self.world.size),44,167,(221,233,233),self.small)
+        for i,kind in enumerate(('scout','builder','army')):
             cx=51+i*120; cy=201
             if kind=='scout': pg.draw.polygon(self.screen,ACCENT,[(cx,cy-6),(cx-6,cy+5),(cx+6,cy+5)])
             elif kind=='builder': pg.draw.rect(self.screen,ACCENT,(cx-6,cy-6,12,12),2)
             else: pg.draw.polygon(self.screen,ACCENT,[(cx,cy-7),(cx-7,cy),(cx,cy+7),(cx+7,cy)])
-            self.text(label,cx+12,190,TEXT,self.small)
-        self.text('Полоска = сила',414,190,TEXT,self.small)
+            self.text(self.i18n.t('game.unit.'+kind),cx+12,190,TEXT,self.small)
+        self.text(self.i18n.t('game.map.strength'),414,190,TEXT,self.small)
         if self.map_notice:
             self.box((40,216,map_width-24,26),(17,24,31),4)
             self.text(self.map_notice[:115],48,220,(224,182,122),self.small)
@@ -389,11 +401,11 @@ class App:
         for i,(terrain,color) in enumerate(TERRAIN.items()):
             x=34+i*(map_width//6)
             pg.draw.rect(self.screen,color,(x,legend_y+3,9,9),border_radius=2)
-            self.text(LABELS[terrain],x+15,legend_y,MUTED,self.small)
-        self.text('Клик по юниту — карточка · колесо — масштаб · перетаскивание — обзор · R — вся карта',32,legend_y+26,MUTED,self.small)
+            self.text(self.i18n.t('game.terrain.'+terrain,default=LABELS[terrain]),x+15,legend_y,MUTED,self.small)
+        self.text(self.i18n.t('game.map.controls'),32,legend_y+26,MUTED,self.small)
         sx=width-side-22; sy=157
         self.box((sx,sy,side,height-179))
-        self.text('ГОСУДАРСТВА',sx+20,sy+17,MUTED,self.small)
+        self.text(self.i18n.t('game.state.panel'),sx+20,sy+17,MUTED,self.small)
         for i,s in enumerate(self.world.states):
             bw=(side-40)//len(self.world.states)
             label=s.name if len(self.world.states)<=4 else s.name[:3]+'…'
@@ -401,16 +413,18 @@ class App:
             if s.id in self.world.pending_decisions:
                 pg.draw.circle(self.screen,BG if i==self.selected else ACCENT,(sx+18+i*bw+bw-13,sy+51),3)
         s=self.world.states[self.selected]
-        self.text(s.name+(' · выбыло' if s.eliminated else ' · II' if self.world.era_for(s)==2 else ''),sx+20,sy+96,s.color,self.title)
+        suffix=(' · '+self.i18n.t('game.state.eliminated')) if s.eliminated else (' · II' if self.world.era_for(s)==2 else '')
+        self.text(s.name+suffix,sx+20,sy+96,s.color,self.title)
         self.box((sx+230,sy+102,83,30),(34,52,60),7)
-        self.text('ЭПОХА '+str(self.world.era_for(s)),sx+240,sy+109,ACCENT,self.small)
-        self.button('Расширить',(sx+319,sy+102,91,30),'industry')
+        self.text(self.i18n.t('game.state.era',era=self.world.era_for(s)),sx+240,sy+109,ACCENT,self.small)
+        self.button(self.i18n.t('game.state.expand'),(sx+319,sy+102,91,30),'industry')
         if s.id not in self.view_positions: self.view_positions[s.id]=self.world.positions(s.id)
         own=self.view_positions[s.id]; population=sum(self.world.cell(p).population for p in own)
-        self.text(f'{len(own)} клеток   ·   {population} жителей   ·   {len(s.tech)} технологий',sx+20,sy+136,MUTED,self.small)
+        population_label=self.i18n.t('game.stats.population',count=population)
+        self.text(self.i18n.t('game.stats.summary',cells=len(own),population=population_label,technologies=len(s.tech)),sx+20,sy+136,MUTED,self.small)
         stats=self.world.day_stats.get(s.id,{})
-        self.text(f'Сегодня: шагов {stats.get("steps",0)} · территория {stats.get("territory_delta",0):+d} · найм {stats.get("recruited",0)}',sx+20,sy+155,ACCENT,self.small)
-        resource_labels={'food':'Еда','resource':'Сырьё','metal':'Металл','science':'Наука','matter':'Материя','money':'Деньги'}
+        self.text(self.i18n.t('game.stats.today',steps=stats.get("steps",0),territory=stats.get("territory_delta",0),recruited=stats.get("recruited",0)),sx+20,sy+155,ACCENT,self.small)
+        resource_labels={key:self.i18n.t('game.resource.'+key,default=RESOURCE_NAMES.get(key,key)) for key in ('food','resource','metal','science','matter','money')}
         if s.id not in self.forecasts: self.forecasts[s.id]=self.world.economic_forecast(s)
         forecast=self.forecasts[s.id]; self.resource_rects=[]
         for i,(key,label) in enumerate(resource_labels.items()):
@@ -418,38 +432,40 @@ class App:
             self.box((x-4,y-3,128,61),(28,40,48),7)
             self.text(label,x,y,MUTED,self.small); self.text(f'{s.stocks[key]:,.0f}'.replace(',',' '),x,y+17,font=self.medium)
             value=item['net']; color=(235,126,109) if value<0 else (223,178,103) if item['production']<1 else ACCENT
-            balance=f'≈ {value:+g}/день' if value else '0/д · нет добычи' if item['production']<1 else '≈ 0/день'
+            balance=self.i18n.t('game.resource.net',value=value) if value else self.i18n.t('game.resource.zero_no_production') if item['production']<1 else self.i18n.t('game.resource.zero')
             self.text(balance,x,y+42,color,self.small)
             self.resource_rects.append((pg.Rect(x,y,128,62),key))
-        for i,label in enumerate(('Решение','Память','Приказы','Диплом.','Юниты','Отнош.','Техно','Стратег.','Разбор','Стройка')):
-            self.button(label,(sx+18+(i%5)*79,sy+314+(i//5)*38,75,32),'relations' if i==5 else f'tab:{i}',self.tab==i)
+        tab_keys=('decision','memory','orders','diplomacy','units','relations','technology','strategy','review','construction')
+        for i,key in enumerate(tab_keys):
+            self.button(self.i18n.t('game.tab.'+key),(sx+18+(i%5)*79,sy+314+(i//5)*38,75,32),'relations' if i==5 else f'tab:{i}',self.tab==i)
         content=pg.Rect(sx+20,sy+400,side-40,height-sy-430); self.content_rect=content
         self.screen.set_clip(content)
         y=content.y-self.scroll
         opponents=[other.name for other in self.world.states if other.id!=s.id and self.world.conflict_status(s.id,other.id)=='ВОЙНА']
-        y=self.wrapped('ФАКТ · '+('Война: '+', '.join(opponents) if opponents else 'Активных войн нет')+f' · день {self.world.day}',content.x,y,content.width,self.small,(239,174,91))+12
+        fact_key='game.ui.fact_war' if opponents else 'game.ui.fact_clear'
+        y=self.wrapped(self.i18n.t(fact_key,opponents=', '.join(opponents),day=self.world.day),content.x,y,content.width,self.small,(239,174,91))+12
         if self.tab==0:
             pending=self.world.pending_decisions.get(s.id,{})
-            if pending: y=self.wrapped('РЕШЕНИЕ ГОТОВО · ждёт общего исполнения',content.x,y,content.width,self.small,ACCENT)+10
-            y=self.wrapped('ОБЪЯСНЕНИЕ РЕШЕНИЯ',content.x,y,content.width,self.small,ACCENT)+10
+            if pending: y=self.wrapped(self.i18n.t('game.ui.pending'),content.x,y,content.width,self.small,ACCENT)+10
+            y=self.wrapped(self.i18n.t('game.ui.explanation'),content.x,y,content.width,self.small,ACCENT)+10
             y=self.wrapped(pending.get('thinking',s.thinking),content.x,y,content.width)+22
-            y=self.wrapped('ПЛАН НА 10 ДНЕЙ',content.x,y,content.width,self.small,ACCENT)+10
+            y=self.wrapped(self.i18n.t('game.ui.plan'),content.x,y,content.width,self.small,ACCENT)+10
             y=self.wrapped(pending.get('plan',s.plan),content.x,y,content.width)
         elif self.tab==1:
-            y=self.wrapped('ПОСТОЯННАЯ ПАМЯТЬ',content.x,y,content.width,self.small,ACCENT)+10
+            y=self.wrapped(self.i18n.t('game.ui.memory'),content.x,y,content.width,self.small,ACCENT)+10
             y=self.wrapped(s.notes,content.x,y,content.width)+14
-            y=self.wrapped(f'Сохранено версий памяти: {len(s.memory)}\nТехнологии: {", ".join(s.tech) or "пока нет"}\nСоюзы: {", ".join(s.allies) or "пока нет"}',content.x,y,content.width,self.small,MUTED)
+            y=self.wrapped(self.i18n.t('game.ui.memory_summary',count=len(s.memory),technologies=', '.join(s.tech) or '—',allies=', '.join(s.allies) or '—'),content.x,y,content.width,self.small,MUTED)
         elif self.tab==2:
             for item in reversed([h for h in s.history if h['day']>self.world.day-10]):
                 y=self.wrapped(f"День {item['day']} · {item['text']}",content.x,y,content.width,self.small)+12
         elif self.tab==3:
-            y=self.wrapped('ПЕРЕПИСКА И ТОРГОВЛЯ',content.x,y,content.width,self.small,ACCENT)+10
+            y=self.wrapped(self.i18n.t('game.ui.messages_trade'),content.x,y,content.width,self.small,ACCENT)+10
             commerce=self.world.commerce_context(s)
             review=self.world.pending_decisions.get(s.id,{}).get('economic_review') or s.economic_review
             if review:
                 modes=dict(execute='Реальные приказы',negotiate='Переговоры',deceive='Частный замысел: обман',decline='Отказ',none='Без операций')
                 y=self.wrapped(modes.get(review.get('mode'),review.get('mode',''))+'\n'+review.get('reason',''),content.x,y,content.width,self.small,(239,174,91))+15
-            y=self.wrapped('Письмо не равно поставке. Фактические переводы имеют квитанции. Подробности — «Расширить» → «Сделки».',content.x,y,content.width,self.small,MUTED)+15
+            y=self.wrapped(self.i18n.t('game.ui.trade_note'),content.x,y,content.width,self.small,MUTED)+15
             for receipt in reversed(commerce['receipts'][-6:]):
                 sender=self.world.state(receipt['sender']).name; recipient=self.world.state(receipt['recipient']).name
                 bundle=', '.join(f"{RESOURCE_NAMES.get(k,k)} {v:g}" for k,v in receipt['resources'].items())
@@ -461,14 +477,14 @@ class App:
             for offer in reversed(offers):
                 y=self.wrapped(f"Сделка #{offer['id']}: {names[offer['seller']]} → {names[offer['partner']]}, {offer['amount']} {offer['resource']} по {offer['price']} денег. До дня {offer['expires']}.",content.x,y,content.width,self.small,(239,174,91))+12
             messages=[m for m in self.world.messages if m['sender']==s.id or m['recipient'] in (s.id,'all')]
-            if not messages: y=self.wrapped('Первая переписка появится после общего исполнения дня. Каждое государство обязано отправить сообщение.',content.x,y,content.width,color=MUTED)
+            if not messages: y=self.wrapped(self.i18n.t('game.ui.no_messages'),content.x,y,content.width,color=MUTED)
             for msg in reversed(messages):
                 y=self.wrapped(f"День {msg['day']} · {names[msg['sender']]} → {names[msg['recipient']]}",content.x,y,content.width,self.small,ACCENT)+4
                 y=self.wrapped(msg['text'],content.x,y,content.width)+16
         elif self.tab==6:
-            y=self.wrapped('ТЕХНОЛОГИИ · ЭПОХА '+str(self.world.era_for(s)),content.x,y,content.width,self.small,ACCENT)+12
+            y=self.wrapped(self.i18n.t('game.ui.research',era=self.world.era_for(s)),content.x,y,content.width,self.small,ACCENT)+12
             for tech in self.world.research_catalog(s):
-                status='ИССЛЕДОВАНО' if tech['researched'] else 'ДОСТУПНО' if tech['available'] else 'Нужны: '+', '.join(tech['requires'])
+                status=self.i18n.t('game.ui.researched') if tech['researched'] else self.i18n.t('game.ui.available') if tech['available'] else self.i18n.t('game.ui.requires',items=', '.join(tech['requires']))
                 y=self.wrapped(tech['name']+' · '+tech['id'],content.x,y,content.width,self.small,ACCENT if tech['researched'] else TEXT)+4
                 if tech.get('cost'):
                     y=self.wrapped(status+'\nЦена: '+', '.join(f'{RESOURCE_NAMES.get(k,k)} {v:g}' for k,v in tech['cost'].items())+'\n'+tech['effect'],content.x,y,content.width,self.small,MUTED)+18
@@ -477,7 +493,7 @@ class App:
         elif self.tab==7:
             if s.id not in self.strategy_cache: self.strategy_cache[s.id]=self.world.strategic_context(s)
             strategy=self.strategy_cache[s.id]
-            y=self.wrapped('СООТНОШЕНИЕ СИЛ · общие показатели',content.x,y,content.width,self.small,ACCENT)+10
+            y=self.wrapped(self.i18n.t('game.ui.ranking'),content.x,y,content.width,self.small,ACCENT)+10
             for i,row in enumerate(strategy['ranking']):
                 text=f"{i+1}. {row['name']} · {'выбыло' if row['eliminated'] else str(row['score'])+' очков'}\nЗемля {row['territory']} · жители {row['population']} · сила войск {row['military_strength']}"
                 y=self.wrapped(text,content.x,y,content.width,self.small)+14
@@ -496,7 +512,7 @@ class App:
         elif self.tab==9:
             if s.id not in self.construction_cache: self.construction_cache[s.id]=self.world.construction_context(s)
             construction=self.construction_cache[s.id]
-            y=self.wrapped('СТРОЙКА · реальные проекты и цены',content.x,y,content.width,self.small,ACCENT)+10
+            y=self.wrapped(self.i18n.t('game.ui.construction'),content.x,y,content.width,self.small,ACCENT)+10
             review=self.world.pending_decisions.get(s.id,{}).get('construction_review') or s.construction_review
             if review: y=self.wrapped(str(review.get('reason','')),content.x,y,content.width,self.small,(239,174,91))+16
             actual=review.get('execution_result',{}) if review else {}
@@ -516,11 +532,11 @@ class App:
             assessment=(pending.get('strategic_assessment') if not pending.get('strategic_review_required') else None) or s.strategic_assessment
             from planet.view_safety import readable_assessment
             if assessment and not readable_assessment(assessment): assessment=None
-            y=self.wrapped('ЧАСТНЫЙ СТРАТЕГИЧЕСКИЙ РАЗБОР',content.x,y,content.width,self.small,ACCENT)+10
+            y=self.wrapped(self.i18n.t('game.ui.strategy'),content.x,y,content.width,self.small,ACCENT)+10
             response=pending.get('military_response') or next((r['decision'].get('military_response') for r in reversed(self.world.decisions) if r['state']==s.id),None)
             if isinstance(response,dict):
                 choices=dict(mobilize='Найм войск',maneuver='Боевые приказы',fortify='Укрепление',hold='Удержание',defer='Отсрочка')
-                y=self.wrapped('ВОЕННЫЙ ОТВЕТ · '+choices.get(str(response.get('choice')),str(response.get('choice'))),content.x,y,content.width,self.small,ACCENT)+6
+                y=self.wrapped(self.i18n.t('game.ui.military_response',choice=choices.get(str(response.get('choice')),str(response.get('choice')))),content.x,y,content.width,self.small,ACCENT)+6
                 y=self.wrapped(str(response.get('reason',''))+f"\nПересмотр: день {response.get('revisit_day')}",content.x,y,content.width,self.small)+14
             if pending.get('strategic_review_required'): y=self.wrapped('Основное решение сохранено. Разбор уточняется: '+str(pending['strategic_review_required']),content.x,y,content.width,self.small,(239,174,91))+14
             if not assessment: y=self.wrapped('Появится в первом новом решении версии 5.2. Ранее готовые решения сохраняются.',content.x,y,content.width,color=MUTED)
@@ -535,16 +551,18 @@ class App:
                     y=self.wrapped(label,content.x,y,content.width,self.small,ACCENT)+4; y=self.wrapped(plan[key],content.x,y,content.width,self.small)+14
                 y=self.wrapped(f"Предел риска: еда на {limits['min_food_days']} дней, деньги {limits['money_reserve']:g}\n{limits['stop_condition']}\nКритерий успеха: {assessment['success_metric']}",content.x,y,content.width,self.small,(239,174,91))
         else:
-            y=self.wrapped('ЮНИТЫ · нажмите для приближения',content.x,y,content.width,self.small,ACCENT)+12
+            y=self.wrapped(self.i18n.t('game.ui.units'),content.x,y,content.width,self.small,ACCENT)+12
             units=[u for u in self.world.units if u['owner']==s.id]
             types=UNIT_LABELS
             for unit in units:
                 rect=pg.Rect(content.x,int(y),content.width,110)
                 self.box(rect,(34,46,56),7)
-                self.text(f"#{unit['id']}  {types[unit['type']]}",content.x+10,y+6,s.color,self.small)
+                unit_label=self.i18n.t('game.unit.'+unit['type'],default=types.get(unit['type'],unit['type']))
+                self.text(f"#{unit['id']}  {unit_label}",content.x+10,y+6,s.color,self.small)
                 supply=f" · снабжение {unit.get('supply_ratio',1)*100:.0f}%" if unit['type'] in MODERN_UNITS else ''
-                self.text(f"Сила {unit['strength']:g} / эффективная {self.world.effective_strength(unit):g}"+supply,content.x+10,y+27,TEXT,self.small)
-                self.text(f"На корабле #{unit['embarked_on']}" if unit.get('embarked_on') else f"Клетка {unit['cell']} · осталось {self.world.remaining_moves(unit)} шагов",content.x+10,y+46,MUTED,self.small)
+                self.text(self.i18n.t('game.unit.strength_value',strength=unit['strength'],effective=self.world.effective_strength(unit))+supply,content.x+10,y+27,TEXT,self.small)
+                unit_location=self.i18n.t('game.unit.embarked',ship=unit['embarked_on']) if unit.get('embarked_on') else self.i18n.t('game.unit.cell',cell=unit['cell'],moves=self.world.remaining_moves(unit))
+                self.text(unit_location,content.x+10,y+46,MUTED,self.small)
                 order=unit.get('order') or {}
                 order_label={'explore':'Разведка границ','move':f'Маршрут к {order.get("target")}','hold':'Удерживать позицию'}.get(order.get('kind'),'Без приказа')
                 if unit['type']=='ship':order_label+=f" · груз {sum(p.get('embarked_on')==unit['id'] for p in self.world.units)}/{self.world.ship_capacity(unit)}"
@@ -554,12 +572,13 @@ class App:
                 buff=unit.get('tower_buff') or {}
                 if buff and buff.get('expires_day',-1)>=self.world.day: self.text(f"Башня +{buff['percent']}% · дни {buff['starts_day']}–{buff['expires_day']}",content.x+10,y+82,(223,185,112),self.small)
                 y+=121
-            if not units: y=self.wrapped('Юнитов пока нет.',content.x,y,content.width,color=MUTED)
+            if not units: y=self.wrapped(self.i18n.t('game.ui.units_empty'),content.x,y,content.width,color=MUTED)
         self.max_scroll=max(0,y+self.scroll-content.bottom+10)
         if self.live_stream_visible:
             self.screen.set_clip(content)
             self.box(content,(17,27,35),7)
-            self.text('ПОТОК МОДЕЛИ · '+('ЧТЕНИЕ КОНТЕКСТА' if self.live_stream_active and not self.live_stream_text else 'РАЗМЫШЛЕНИЕ' if self.live_stream_kind=='reasoning' else 'ОТВЕТ МОДЕЛИ'),content.x+10,content.y+9,ACCENT,self.small)
+            stream_key='game.ui.stream_context' if self.live_stream_active and not self.live_stream_text else 'game.ui.stream_thinking' if self.live_stream_kind=='reasoning' else 'game.ui.stream_answer'
+            self.text(self.i18n.t(stream_key),content.x+10,content.y+9,ACCENT,self.small)
             if self.live_stream_text:
                 live=self.live_stream_text[-900:]
                 self.wrapped(live,content.x+10,content.y+31,content.width-20,self.small,TEXT)
@@ -569,9 +588,9 @@ class App:
         self.screen.set_clip(None)
         cy=legend_y+60
         self.box((28,cy,map_width,height-cy-22))
-        self.button('Хроника',(40,cy+7,120,28),'bottom:0',self.chronicle_tab==0)
-        self.button('Обучение',(168,cy+7,132,28),'bottom:1',self.chronicle_tab==1)
-        self.button('Летопись',(308,cy+7,140,28),'bottom:2',self.chronicle_tab==2)
+        self.button(self.i18n.t('game.tab.chronicle'),(40,cy+7,120,28),'bottom:0',self.chronicle_tab==0)
+        self.button(self.i18n.t('game.tab.learning'),(168,cy+7,132,28),'bottom:1',self.chronicle_tab==1)
+        self.button(self.i18n.t('game.tab.annals'),(308,cy+7,140,28),'bottom:2',self.chronicle_tab==2)
         self.learning_rect=pg.Rect(40,cy+35,map_width-20,height-cy-61)
         recent=[e for e in self.world.events if e['kind']!='action'][-3:]
         y=cy+39
@@ -580,7 +599,7 @@ class App:
             for e in reversed(recent):y=self.wrapped(f"{e['day']:04d}  {e['text']}",45,y,map_width-34,self.small)+3
         elif self.chronicle_tab==2:
             y-=self.history_scroll
-            if not self.world.history_book:y=self.wrapped('Первый лист появится после завершения10-го дня. Колесо прокручивает летопись.',45,y,map_width-34,self.small,MUTED)
+            if not self.world.history_book:y=self.wrapped(self.i18n.t('game.ui.first_page'),45,y,map_width-34,self.small,MUTED)
             for page in reversed(self.world.history_book):
                 y=self.wrapped(page['title']+f" · дни {page['from_day']}–{page['day']}",45,y,map_width-34,self.small,ACCENT)+8
                 y=self.wrapped(page['text'],45,y,map_width-34,self.small)+18
@@ -602,19 +621,22 @@ class App:
             c=self.world.cell(self.tile)
             unit=self.world.unit_at(self.tile)
             owner=next((s.name for s in self.world.states if s.id==c.owner),'Нейтральная')
-            info=f'{self.tile} · {LABELS[c.terrain]} {c.level} · {owner} · {BUILDING_LABELS.get(c.building,"нет здания")} · жителей {c.population}'
+            terrain_name=self.i18n.t('game.terrain.'+c.terrain,default=LABELS.get(c.terrain,c.terrain))
+            building_default=BUILDING_LABELS.get(c.building,self.i18n.t('game.building.none'))
+            building_name=self.i18n.t('game.building.'+str(c.building),default=building_default) if c.building else self.i18n.t('game.building.none')
+            info=f'{self.tile} · {terrain_name} {c.level} · {owner} · {building_name} · {c.population}'
             if self.world.wall_hitpoints(c)>0: info+=f' · прочность {self.world.wall_hitpoints(c):g}'
             if c.radiation: info+=f' · РАДИАЦИЯ {c.radiation}'
             if c.building in MODERN_BUILDINGS: info+=f' · целостность {c.integrity:g}% · мест {self.world.population_capacity(self.world.state(c.owner),c)}'
             if c.building=='tower': info+=f' · обучение +{25*c.building_level}% на3 дня'
-            if unit: info+=f" · #{unit['id']} {UNIT_LABELS[unit['type']]} · сила {self.world.effective_strength(unit):g}"
+            if unit: info+=f" · #{unit['id']} {self.i18n.t('game.unit.'+unit['type'],default=UNIT_LABELS.get(unit['type'],unit['type']))} · {self.i18n.t('game.unit.strength')} {self.world.effective_strength(unit):g}"
             self.screen.set_clip(self.map_rect)
             self.box((40,self.map_rect.bottom-35,map_width-24,27),(17,25,32),4)
             self.text(info,45,self.map_rect.bottom-30,TEXT,self.small)
             self.screen.set_clip(None)
         if self.error:
             overlay=pg.Rect(38,190,map_width-20,150); self.box(overlay,(63,35,38))
-            self.text('СИМУЛЯЦИЯ ПРИОСТАНОВЛЕНА',54,204,(255,189,163),self.small)
+            self.text(self.i18n.t('game.map.paused'),54,204,(255,189,163),self.small)
             self.screen.set_clip(overlay)
             self.wrapped(self.error,54,232,map_width-55,self.small)
             self.screen.set_clip(None)
@@ -636,10 +658,10 @@ class App:
     def action(self,action):
         if action in ('run','day') and not (action=='run' and self.running):
             if not self.config.get('model') and not all(self.config.get('state_models',{}).get(s.id) for s in self.world.states if not s.eliminated):
-                self.running=False;self.status='Положите GGUF-модель в папку models, выберите её в «Модели · F2».';return
+                self.running=False;self.status=self.i18n.t('interface.status_need_model');return
             local_runtime=getattr(self,'local_runtime',None)
             if local_runtime and not local_runtime.ready():
-                self.running=False;self.status='Подождите: локальная модель ещё загружается.';return
+                self.running=False;self.status=self.i18n.t('interface.status_model_loading');return
         if action.startswith('bottom:'):
             self.chronicle_tab=int(action.split(':')[1]);self.learning_scroll=0;self.history_scroll=0;return
         if action=='run':
@@ -649,13 +671,20 @@ class App:
             self.target_day=self.world.day if self.world.in_day else self.world.day+1
             self.running=True; self.error=''; self.runner.retry_count=0; self.retry_after=0
         elif action=='settings':
-            if self.runner.busy: self.status='Пауза вступит в силу после ответа модели.'; self.running=False; return
-            self.running=False; old_size=self.screen.get_size(); changed=settings(self.config)
+            if self.runner.busy: self.status=self.i18n.t('interface.status_model_pause'); self.running=False; return
+            was_running=self.running; old_language=self.config.get('language','en'); old_size=self.screen.get_size()
+            runtime_before=tuple(self.config.get(k) for k in ('model','context_window','max_tokens','input_tokens','context_map_cells','gpu_layers'))
+            changed=settings(self.config)
+            self.i18n.set_language(self.config.get('language','en'))
+            self.set_fonts()
             self.screen=self.pg.display.set_mode(old_size,self.pg.RESIZABLE)
-            self.pg.display.set_caption('Живая планета · v8.5.4 · мир без границ')
+            self.pg.display.set_caption(self.i18n.t('interface.app_title')+' · v8.5.4')
+            runtime_after=tuple(self.config.get(k) for k in ('model','context_window','max_tokens','input_tokens','context_map_cells','gpu_layers'))
+            runtime_changed=runtime_before!=runtime_after
             if changed:
-                settings_status='Настройки сохранены. Можно продолжить.'
-                if self.local_runtime:
+                language_changed=old_language!=self.config.get('language','en')
+                settings_status=self.i18n.t('settings.language_saved') if language_changed and not runtime_changed else self.i18n.t('settings.saved')
+                if self.local_runtime and runtime_changed:
                     settings_status=self.local_runtime.start(self.config)
                     self.model_loading=settings_status.startswith('Загружается')
                     self.runtime_poll_at=0
@@ -663,19 +692,20 @@ class App:
                 enabled=self.config.get('external_console',True)
                 if not enabled: self.runner.console.close()
                 self.runner.console.enabled=enabled
-            self.status=settings_status if changed else 'Настройки закрыты.'
+            self.running=was_running and not (changed and self.local_runtime and runtime_changed)
+            self.status=settings_status if changed else self.i18n.t('interface.status_settings_closed')
         elif action=='help':
             from planet.configuration import open_help
-            opened=open_help(ROOT)
-            self.status='Открыта полная справка: подключение, механики и решение проблем.' if opened else 'Не найдена локальная справка docs/index.html.'
+            opened=open_help(ROOT,self.i18n.language)
+            self.status=self.i18n.t('interface.status_help_open') if opened else self.i18n.t('interface.status_help_missing')
         elif action=='export':
             path=self.runner.store.path.parent/'chronicle.txt'
             path.parent.mkdir(exist_ok=True)
             path.write_text('\n'.join(f"День {e['day']} · {e['text']}" for e in self.world.events),encoding='utf-8')
-            self.status='Хроника сохранена в папку текущего мира'
+            self.status=self.i18n.t('interface.status_chronicle_saved')
         elif action=='worlds':
             self.running=False; self.switch_requested=True
-            if self.runner.busy: self.status='Сохраняем текущий ответ перед выбором мира…'
+            if self.runner.busy: self.status=self.i18n.t('interface.status_saving_before_world')
         elif action=='industry': self.open_industry()
         elif action=='relations': self.open_relations()
         elif action.startswith('state:'): self.selected=int(action.split(':')[1]); self.scroll=0;self.learning_scroll=0

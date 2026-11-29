@@ -28,7 +28,7 @@ python -m pip install -r requirements.txt
 python main.py
 ```
 
-**La descarga **no incluye** modelos de IA, pesos, partidas guardadas ni claves API. La versión publicada v8.0.0 requiere un servidor compatible; no inicia modelos directamente desde la carpeta `models`. La memoria y las recompensas proporcionan información de retorno, **pero no ajustan los pesos del modelo**.**
+**El instalador de Windows 8.5.4 incluye el juego y el motor local llama.cpp. No incluye pesos, partidas guardadas ni claves API; añade un modelo GGUF por separado. Para ejecutar el código fuente se necesita Python 3.12.**
 
 ![Archipelago mode](../../assets/archipelago.png)
 

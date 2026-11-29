@@ -1,0 +1,10 @@
+{
+  "catalog_version": 1,
+  "language": "zh-CN",
+  "category": "ai",
+  "messages": {
+    "output_language": "所有自由文本均使用简体中文。保持 JSON 键、枚举值、行动和资源 ID、协议代码以及 JSON 结构不变。",
+    "translate_values": "将 texts 对象中的所有字符串值翻译为简体中文。保留原意、角色性格和政治潜台词。不要改动标识符，并返回相同的键。",
+    "language_name": "简体中文"
+  }
+}

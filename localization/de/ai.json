@@ -1,0 +1,10 @@
+{
+  "catalog_version": 1,
+  "language": "de",
+  "category": "ai",
+  "messages": {
+    "output_language": "Verfasse alle freien Texte auf Deutsch. JSON-Schlüssel, Enum-Werte, Aktions- und Ressourcen-IDs, Protokollcodes und JSON-Struktur bleiben unverändert.",
+    "translate_values": "Übersetze alle Textwerte im Objekt texts ins Deutsche. Erhalte Bedeutung, Charakter und politischen Unterton. Ändere keine Kennungen und gib dieselben Schlüssel zurück.",
+    "language_name": "Deutsch"
+  }
+}

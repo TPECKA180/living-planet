@@ -28,7 +28,7 @@ python -m pip install -r requirements.txt
 python main.py
 ```
 
-**配布物には**言語モデル、モデルの重み、セーブデータ、APIキーは含まれません**。公開版 v8.0.0 では互換モデルサーバーが必要で、`models` フォルダーから直接モデルを起動できません。記憶や報酬はフィードバックになりますが、**モデルの重みをファインチューニングしません**。**
+**Windows 版 8.5.4 のインストーラーにはゲームとローカル llama.cpp ランタイムが含まれます。モデルの重み、セーブデータ、API キーは含まれないため、GGUF モデルを別途追加してください。ソースからの起動には Python 3.12 が必要です。**
 
 ![Archipelago mode](../../assets/archipelago.png)
 

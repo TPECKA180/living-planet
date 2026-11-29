@@ -1,0 +1,10 @@
+{
+  "catalog_version": 1,
+  "language": "it",
+  "category": "ai",
+  "messages": {
+    "output_language": "Scrivi tutto il testo libero in italiano. Mantieni invariati le chiavi JSON, i valori enumerati, gli ID di azioni e risorse, i codici di protocollo e la struttura JSON.",
+    "translate_values": "Traduci in italiano tutti i valori testuali dell’oggetto texts. Conserva significato, carattere e sottotesto politico. Non modificare gli identificatori e restituisci le stesse chiavi.",
+    "language_name": "italiano"
+  }
+}

@@ -8,18 +8,27 @@ BG=(13,20,27); PANEL=(22,31,40); TEXT=(223,233,237); MUTED=(137,158,169); ACCENT
 
 
 class Dialog:
-    def __init__(self,title,size=(1120,820)):
+    def __init__(self,title,size=(1120,820),language='en'):
         import pygame as pg
-        self.pg=pg; pg.init(); pg.display.set_caption(title)
+        self.pg=pg; pg.init()
         root=Path(sys.executable).resolve().parent if getattr(sys,'frozen',False) else Path(__file__).resolve().parents[1]
+        from .localization import Localization
+        self.i18n=Localization(root,language)
+        pg.display.set_caption(title)
         icon=root/('assets/living-planet-logo.png' if getattr(sys,'frozen',False) else 'docs/assets/living-planet-logo.png')
         try:pg.display.set_icon(pg.image.load(str(icon)))
         except (FileNotFoundError,pg.error):pass
         self.screen=pg.display.set_mode(size)
-        self.font=pg.font.SysFont('segoeui',17); self.small=pg.font.SysFont('segoeui',14)
-        self.title_font=pg.font.SysFont('segoeui',28,bold=True)
+        self.set_fonts()
         self.fields={}; self.active=None; self.buttons=[]; self.notice=''; self.select_all=False
         self.cursor=0
+
+    def set_fonts(self):
+        pg=self.pg; font_path=self.i18n.font_path()
+        self.font=pg.font.Font(str(font_path),17) if font_path else pg.font.SysFont('segoeui',17)
+        self.small=pg.font.Font(str(font_path),14) if font_path else pg.font.SysFont('segoeui',14)
+        self.title_font=pg.font.Font(str(font_path),28) if font_path else pg.font.SysFont('segoeui',28,bold=True)
+        if font_path:self.title_font.set_bold(True)
 
     def label(self,text,x,y,color=TEXT,font=None):
         self.screen.blit((font or self.font).render(str(text),True,color),(x,y))
@@ -121,56 +130,72 @@ class Dialog:
 
 def edit_settings(app_root,config,screenshot=None):
     from .local_model import LocalModelRuntime
-    dialog=Dialog('Живая планета · модели и контекст',(1120,880)); pg=dialog.pg
+    from .localization import LANGUAGES, Localization
+    detected=Localization(app_root).language
+    selected_language=config.get('language') if config.get('language') in LANGUAGES else detected
+    dialog=Dialog(Localization(app_root,selected_language).t('settings.settings_title')+' · Living Planet',(1120,880),selected_language); pg=dialog.pg
     runtime=LocalModelRuntime(app_root); models=runtime.models()
     selected=next((i for i,name in enumerate(models) if name==config.get('model') or Path(name).stem==config.get('model')),0)
-    dialog.field('model','Модель из папки models',models[selected] if models else 'Папка models пуста',(34,118,620,38))
-    number_fields=[('context_window','Окно, токены',262144),('max_tokens','Ответ, токены',196608),
-                   ('input_tokens','Вход: данные, токены',12000),('context_map_cells','Клеток в промте',4096),
-                   ('gpu_layers','Слоёв на видеокарте',99)]
+    empty_models=dialog.i18n.t('settings.model_empty')
+    dialog.field('model',dialog.i18n.t('settings.model_label'),models[selected] if models else empty_models,(34,118,620,38))
+    number_fields=[('context_window','context_window',262144),('max_tokens','max_tokens',196608),
+                   ('input_tokens','input_tokens',12000),('context_map_cells','map_cells',4096),
+                   ('gpu_layers','gpu_layers',99)]
     for i,(key,label,default) in enumerate(number_fields):
-        dialog.field(key,label,config.get(key,default),(34+(i%2)*300,226+(i//2)*70,260,38))
+        dialog.field(key,dialog.i18n.t('settings.'+label),config.get(key,default),(34+(i%2)*300,226+(i//2)*70,260,38))
     console=config.get('external_console',True)
-    dialog.notice='Модель запускается локально внутри игры; подключение к сети не требуется.' if models else 'Поместите файл модели .gguf в папку models рядом с игрой.'
+    dialog.notice=dialog.i18n.t('settings.offline_note') if models else dialog.i18n.t('settings.missing_model')
     clock=pg.time.Clock()
     while True:
         for action in dialog.events():
             if action=='cancel': return False
+            elif action=='language':
+                codes=list(LANGUAGES); selected_language=codes[(codes.index(selected_language)+1)%len(codes)]
+                dialog.i18n.set_language(selected_language)
+                dialog.set_fonts()
+                pg.display.set_caption(dialog.i18n.t('settings.settings_title')+' · Living Planet')
+                labels={'model':'model_label','context_window':'context_window','max_tokens':'max_tokens','input_tokens':'input_tokens','context_map_cells':'map_cells','gpu_layers':'gpu_layers'}
+                for key,label in labels.items():dialog.fields[key]['label']=dialog.i18n.t('settings.'+label)
+                if not models:dialog.fields['model']['value']=dialog.i18n.t('settings.model_empty')
+                dialog.notice=dialog.i18n.t('settings.offline_note' if models else 'settings.missing_model')
             elif action.startswith('model:'):
                 dialog.fields['model']['value']=models[int(action.split(':')[1])]; dialog.focus('model')
             elif action=='console': console=not console
             elif action=='save':
                 try:
                     value=dialog.fields['model']['value'].strip()
-                    if value=='Папка models пуста' and not models:value=''
-                    elif value not in models: raise ValueError('Выберите GGUF-модель из списка')
+                    if not models:value=''
+                    elif value not in models: raise ValueError(dialog.i18n.t('settings.invalid_model'))
                     nums={key:int(dialog.fields[key]['value']) for key,_,_ in number_fields}
-                    if not 16384<=nums['context_window']<=262144: raise ValueError('Окно: от 16384 до 262144 токенов')
-                    if not 1024<=nums['max_tokens']<=1048576: raise ValueError('Предел ответа: от 1024 до 1048576 токенов')
-                    if not 50<=nums['context_map_cells']<=20000: raise ValueError('Карта: 50–20000 клеток')
-                    if not 1024<=nums['input_tokens']<=nums['context_window']-2048: raise ValueError('Бюджет входа не помещается в выбранное окно')
-                    if not 0<=nums['gpu_layers']<=999: raise ValueError('Слои видеокарты: 0–999; 0 использует только процессор')
+                    if not 16384<=nums['context_window']<=262144: raise ValueError(dialog.i18n.t('settings.range_context'))
+                    if not 1024<=nums['max_tokens']<=1048576: raise ValueError(dialog.i18n.t('settings.range_response'))
+                    if not 50<=nums['context_map_cells']<=20000: raise ValueError(dialog.i18n.t('settings.range_cells'))
+                    if not 1024<=nums['input_tokens']<=nums['context_window']-2048: raise ValueError(dialog.i18n.t('settings.range_budget'))
+                    if not 0<=nums['gpu_layers']<=999: raise ValueError(dialog.i18n.t('settings.range_gpu'))
                     updated=copy.deepcopy(config); updated.update(nums)
-                    updated.update(model=value,manager_model='',api_key='',manage_model_context=False,strict_state_isolation=False,external_console=console)
+                    updated.update(model=value,external_console=console,language=selected_language)
+                    if value != config.get('model',''):
+                        updated.update(manager_model='',api_key='',manage_model_context=False,strict_state_isolation=False)
                     (Path(app_root)/'config.json').write_text(json.dumps(updated,ensure_ascii=False,indent=2),encoding='utf-8')
                     config.clear(); config.update(updated); return True
                 except Exception as exc: dialog.notice=str(exc)
         dialog.screen.fill(BG); dialog.buttons=[]
-        dialog.label('ВСТРОЕННЫЕ МОДЕЛИ',34,22,font=dialog.title_font)
-        dialog.label('Игра работает автономно · GGUF-модели хранятся в папке models',34,59,MUTED,dialog.small)
+        dialog.label(dialog.i18n.t('settings.local_models'),34,22,font=dialog.title_font)
+        dialog.button(dialog.i18n.t('settings.language_select')+': '+dialog.i18n.language_name,(680,640,410,34),'language')
+        dialog.label(dialog.i18n.t('settings.models_offline'),34,59,MUTED,dialog.small)
         dialog.draw_fields()
         dialog.panel((650,94,440,520))
-        dialog.label('НАЙДЕННЫЕ GGUF-МОДЕЛИ',670,112,ACCENT,dialog.small)
+        dialog.label(dialog.i18n.t('settings.models_found'),670,112,ACCENT,dialog.small)
         for i,model in enumerate(models[:10]):
             dialog.button(model,(670,148+i*39,400,34),f'model:{i}',model==dialog.fields['model']['value'])
-        if not models: dialog.label('Добавьте файл .gguf в папку models.',670,158,MUTED,dialog.small)
-        dialog.button(('ВКЛ' if console else 'ВЫКЛ')+' · поток модели',(34,596,260,38),'console',console)
-        dialog.label('Отдельная консоль показывает ход генерации и доступный поток reasoning.',34,621,MUTED,dialog.small)
-        dialog.label('0 слоёв на видеокарте = режим CPU. Для RTX 3060 оставьте 99.',34,640,MUTED,dialog.small)
-        dialog.label('Изменение модели перезапускает локальный движок.',34,665,MUTED,dialog.small)
+        if not models: dialog.label(dialog.i18n.t('settings.no_gguf'),670,158,MUTED,dialog.small)
+        dialog.button(dialog.i18n.t('settings.console_on' if console else 'settings.console_off'),(34,596,260,38),'console',console)
+        dialog.label(dialog.i18n.t('settings.console_note'),34,621,MUTED,dialog.small)
+        dialog.label(dialog.i18n.t('settings.gpu_note'),34,640,MUTED,dialog.small)
+        dialog.label(dialog.i18n.t('settings.restart_note'),34,665,MUTED,dialog.small)
         dialog.notice_lines(710)
-        dialog.button('Назад',(34,826,125,36),'cancel')
-        dialog.button('Сохранить',(900,826,190,36),'save',True)
+        dialog.button(dialog.i18n.t('settings.back'),(34,826,125,36),'cancel')
+        dialog.button(dialog.i18n.t('settings.save'),(900,826,190,36),'save',True)
         pg.display.flip()
         if screenshot: pg.image.save(dialog.screen,screenshot); return False
         clock.tick(30)

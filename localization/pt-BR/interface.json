@@ -1,0 +1,30 @@
+{
+  "catalog_version": 1,
+  "language": "pt-BR",
+  "category": "interface",
+  "messages": {
+    "app_title": "Living Planet",
+    "subtitle": "EDIÇÃO MULTILÍNGUE · NAÇÕES INDEPENDENTES · MODELO AO VIVO",
+    "day": "DIA {day:04d}",
+    "phase_idle": "Turno concluído",
+    "phase_planning": "Decisões {cursor}/{total}",
+    "phase_resolution": "Resolvendo o turno",
+    "phase_preparing": "Preparando ordens",
+    "phase_manager": "Resumo do dia",
+    "phase_diplomacy": "Estratégia e relações",
+    "status_continue": "Dias concluídos: {days}. Continue o turno salvo.",
+    "status_ready": "Dias concluídos: {days}. O mundo está pronto.",
+    "status_industry_open": "A janela de economia desta nação já está aberta.",
+    "status_industry_started": "Economia expandida aberta para {name}.",
+    "status_relations_open": "A janela de relações desta nação já está aberta.",
+    "status_relations_started": "Uma janela de relações foi aberta para {name}.",
+    "status_need_model": "Adicione um modelo GGUF a models e selecione-o em Modelos · F2.",
+    "status_model_loading": "Aguarde: o modelo local ainda está carregando.",
+    "status_model_pause": "A pausa será aplicada após a resposta do modelo.",
+    "status_settings_closed": "Configurações fechadas.",
+    "status_help_open": "O guia completo do jogo foi aberto.",
+    "status_help_missing": "O guia offline docs/index.html não foi encontrado.",
+    "status_chronicle_saved": "Crônica salva na pasta do mundo atual.",
+    "status_saving_before_world": "Salvando a resposta do modelo antes de trocar de mundo…"
+  }
+}

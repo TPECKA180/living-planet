@@ -28,7 +28,7 @@ python -m pip install -r requirements.txt
 python main.py
 ```
 
-**배포 파일에는 **언어 모델, 모델 가중치, 저장 데이터, API 키가 포함되지 않습니다**. 공개 버전 v8.0.0에는 호환 모델 서버가 필요하며 `models` 폴더에서 모델을 직접 실행하지 못합니다. 기억과 보상은 피드백으로 쓰이지만 **모델 가중치를 파인튜닝하지는 않습니다**.**
+**Windows용 8.5.4 설치 프로그램에는 게임과 로컬 llama.cpp 런타임이 포함됩니다. 모델 가중치, 저장 파일, API 키는 포함되지 않으므로 GGUF 모델을 별도로 추가하세요. 소스 코드 실행에는 Python 3.12가 필요합니다.**
 
 ![Archipelago mode](../../assets/archipelago.png)
 

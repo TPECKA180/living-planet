@@ -8,8 +8,8 @@ import zipfile
 
 ROOT=Path(__file__).resolve().parents[1]
 VERSION='8.5.4'
-DIST=ROOT/'dist'
-BUILD=ROOT/'build'/'pyinstaller'
+DIST=Path(os.environ.get('LIVING_PLANET_DIST',ROOT/'dist'))
+BUILD=Path(os.environ.get('LIVING_PLANET_BUILD',ROOT/'build'/'pyinstaller'))
 APP=DIST/'LivingPlanet'
 
 def run(*args):
@@ -37,6 +37,7 @@ def main():
     if not (APP/'LivingPlanet.exe').is_file():
         raise SystemExit('PyInstaller did not create LivingPlanet.exe')
     shutil.copytree(ROOT/'docs',APP/'docs',dirs_exist_ok=True)
+    shutil.copytree(ROOT/'localization',APP/'localization',dirs_exist_ok=True)
     if not (APP/'docs/index.html').is_file():
         raise SystemExit('The offline help page was not copied into the game folder.')
     shutil.copytree(ROOT/'runtime',APP/'runtime',dirs_exist_ok=True)

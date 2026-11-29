@@ -1,0 +1,10 @@
+{
+  "catalog_version": 1,
+  "language": "fr",
+  "category": "ai",
+  "messages": {
+    "output_language": "Rédige tout le texte libre en français. Conserve sans modification les clés JSON, les valeurs d’énumération, les identifiants d’actions et de ressources, les codes de protocole et la structure JSON.",
+    "translate_values": "Traduis en français toutes les valeurs textuelles de l’objet texts. Préserve le sens, le caractère et le sous-texte politique. Ne modifie pas les identifiants et renvoie les mêmes clés.",
+    "language_name": "français"
+  }
+}

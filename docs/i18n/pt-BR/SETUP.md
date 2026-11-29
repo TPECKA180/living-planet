@@ -30,7 +30,7 @@ python main.py
 
 Um servidor compatível precisa oferecer `/models` e `/chat/completions`. Se não tiver a API nativa do LM Studio, desative o isolamento estrito e o controle da janela de contexto do servidor. Um servidor remoto pode receber dados do jogo.
 
-**Não há pesos de modelos, saves ou chaves de API incluídos. A versão pública v8.0.0 não carrega modelos diretamente de `models`. Para servidores com token Bearer, use o campo oculto de chave API e não publique `config.json`. Ajuste o contexto à memória e ao modelo disponíveis.**
+**O instalador para Windows 8.5.4 inclui o jogo e o runtime local llama.cpp. Pesos, saves e chaves de API não estão incluídos; adicione um modelo GGUF separadamente. A execução pelo código-fonte requer Python 3.12.**
 
 ## Mais ajuda
 

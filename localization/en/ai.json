@@ -1,0 +1,10 @@
+{
+  "catalog_version": 1,
+  "language": "en",
+  "category": "ai",
+  "messages": {
+    "output_language": "Write all free text in English. Keep JSON keys, enum values, action and resource IDs, protocol codes, and JSON structure unchanged.",
+    "translate_values": "Translate every string value in the texts object into English. Preserve meaning, character, and political subtext. Keep identifiers unchanged and return the same keys.",
+    "language_name": "English"
+  }
+}

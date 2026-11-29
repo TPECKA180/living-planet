@@ -1,0 +1,17 @@
+{
+  "catalog_version": 1,
+  "language": "ru",
+  "category": "menu",
+  "messages": {
+    "run": "Наблюдать",
+    "pause": "Пауза",
+    "single_day": "Один день",
+    "models": "Модели · F2",
+    "chronicle": "Хроника ↓",
+    "worlds": "Миры",
+    "help": "Справка · F1",
+    "working": "● РАБОТАЕТ",
+    "paused": "ПАУЗА",
+    "observing": "● НАБЛЮДЕНИЕ"
+  }
+}

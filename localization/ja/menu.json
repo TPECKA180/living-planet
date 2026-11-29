@@ -1,0 +1,17 @@
+{
+  "catalog_version": 1,
+  "language": "ja",
+  "category": "menu",
+  "messages": {
+    "run": "観察",
+    "pause": "一時停止",
+    "single_day": "1日進める",
+    "models": "モデル · F2",
+    "chronicle": "年代記 ↓",
+    "worlds": "ワールド",
+    "help": "ヘルプ · F1",
+    "working": "● 実行中",
+    "paused": "一時停止中",
+    "observing": "● 観察中"
+  }
+}

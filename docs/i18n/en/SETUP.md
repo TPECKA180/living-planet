@@ -30,7 +30,7 @@ python main.py
 
 A compatible server must support `/models` and `/chat/completions`. For a server other than LM Studio, native model load/unload checks may not work; disable strict isolation and server context-window control when using an OpenAI-compatible server without the LM Studio native API. A remote endpoint can receive game data, unlike local-only operation.
 
-**Neither model weights nor saves or API keys are included. The published v8.0.0 does not load an LLM directly from `models`. If the server uses a Bearer token, enter it in the game's hidden API-key field and never share `config.json` publicly. Context limits must fit the actual model and memory.**
+**The Windows 8.5.4 installer includes the game and a local llama.cpp runtime. Model weights, saves and API keys are not included; add a GGUF model separately. Source launches require Python 3.12.**
 
 ## Further help
 

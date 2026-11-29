@@ -1,0 +1,17 @@
+{
+  "catalog_version": 1,
+  "language": "zh-CN",
+  "category": "menu",
+  "messages": {
+    "run": "观察",
+    "pause": "暂停",
+    "single_day": "推进一天",
+    "models": "模型 · F2",
+    "chronicle": "编年史 ↓",
+    "worlds": "世界",
+    "help": "帮助 · F1",
+    "working": "● 正在运行",
+    "paused": "已暂停",
+    "observing": "● 正在观察"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "catalog_version": 1,
+  "language": "ko",
+  "category": "interface",
+  "messages": {
+    "app_title": "Living Planet",
+    "subtitle": "다국어판 · 독립 국가 · 모델 실시간 스트리밍",
+    "day": "{day:04d}일",
+    "phase_idle": "턴 완료",
+    "phase_planning": "결정 {cursor}/{total}",
+    "phase_resolution": "턴 처리 중",
+    "phase_preparing": "명령 준비 중",
+    "phase_manager": "일일 요약",
+    "phase_diplomacy": "전략 및 관계",
+    "status_continue": "{days}일을 완료했습니다. 저장된 턴을 계속합니다.",
+    "status_ready": "{days}일을 완료했습니다. 월드 준비가 끝났습니다.",
+    "status_industry_open": "이 국가의 경제 창이 이미 열려 있습니다.",
+    "status_industry_started": "{name}의 확장 경제 창을 열었습니다.",
+    "status_relations_open": "이 국가의 관계 창이 이미 열려 있습니다.",
+    "status_relations_started": "{name}의 별도 관계 창을 열었습니다.",
+    "status_need_model": "GGUF 모델을 models에 넣고 모델 · F2에서 선택하세요.",
+    "status_model_loading": "잠시 기다려 주세요. 로컬 모델을 불러오는 중입니다.",
+    "status_model_pause": "모델이 응답한 뒤 일시 정지됩니다.",
+    "status_settings_closed": "설정을 닫았습니다.",
+    "status_help_open": "게임 전체 안내서를 열었습니다.",
+    "status_help_missing": "오프라인 안내서 docs/index.html을 찾을 수 없습니다.",
+    "status_chronicle_saved": "현재 월드 폴더에 연대기를 저장했습니다.",
+    "status_saving_before_world": "월드를 전환하기 전에 모델 응답을 저장하고 있습니다…"
+  }
+}

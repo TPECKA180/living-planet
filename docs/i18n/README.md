@@ -19,9 +19,13 @@ This directory contains localized **project introductions and first-run instruct
 
 ## Translation boundaries
 
-- The currently published v8.0.0 requires Python 3.12, pygame, a compatible LLM server (LM Studio by default) and a separately downloaded model.
+- The current stable baseline is v8.5.4. Its Windows installer includes the application and a local llama.cpp runtime; model weights are downloaded separately. Building from source requires Python 3.12.
 - No model weights, saved worlds, API keys or paid services are bundled. Model memory/rewards are not model-weight fine-tuning.
-- The in-game Russian interface, complete game guide (`docs/GAME_GUIDE.md`), action catalog and technical documents are **not yet translated**.
+- The ten application catalogs currently contain a shared starter set; they do not yet cover every UI string. The full game guide (`docs/GAME_GUIDE.md`), action catalog and technical documents are **not yet translated**.
 - Keep the mandatory original-creator first sentence unchanged in all localized READMEs. Consult [the authoritative English license](../../LICENSE) and [Russian translation](../../LICENSE.ru.md).
 - Translations are human-readable community documentation; technical command names, file paths, API URLs and JSON keys must never be translated.
 - When features change, update the Russian source and English introduction first, then reconcile localized texts against the actual release.
+
+## Maintaining translations
+
+See the [internationalization maintenance guide](../INTERNATIONALIZATION.md) for catalog rules, build commands, and release acceptance checks.

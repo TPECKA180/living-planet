@@ -28,7 +28,7 @@ python -m pip install -r requirements.txt
 python main.py
 ```
 
-**下载包**不包含**语言模型、模型权重、存档或 API 密钥。公开的 v8.0.0 需要兼容的模型服务器，不能直接从 `models` 文件夹启动模型。记忆和奖励会影响后续提示，但**不会微调模型权重**。**
+**Windows 版 8.5.4 安装程序包含游戏和本地 llama.cpp 运行时。不包含模型权重、存档或 API 密钥；请另行添加 GGUF 模型。从源代码运行需要 Python 3.12。**
 
 ![Archipelago mode](../../assets/archipelago.png)
 

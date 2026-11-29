@@ -30,7 +30,7 @@ python main.py
 
 Kompatible Server müssen `/models` und `/chat/completions` bereitstellen. Ohne die native LM-Studio-API sollten strikte Isolation und serverseitige Kontextfenster-Steuerung deaktiviert werden. Ein Remote-Server kann Spieldaten empfangen.
 
-**Modellgewichte, Spielstände und API-Schlüssel sind nicht enthalten. Die öffentliche Version v8.0.0 lädt keine Modelle direkt aus `models`. Bei Bearer-Authentifizierung den Schlüssel in das verborgene API-Schlüsselfeld eintragen und `config.json` nicht veröffentlichen. Die Kontextgröße muss zu Modell und Hardware passen.**
+**Der Windows-Installer 8.5.4 enthält das Spiel und eine lokale llama.cpp-Laufzeit. Modellgewichte, Spielstände und API-Schlüssel sind nicht enthalten; eine GGUF-Modell-Datei muss separat hinzugefügt werden. Für den Start aus dem Quellcode ist Python 3.12 erforderlich.**
 
 ## Weitere Hilfe
 

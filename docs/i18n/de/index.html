@@ -1,0 +1,58 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Living Planet 8.5.4 · Offline-Hilfe</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#10171d;color:#dce6e8;font:16px/1.7 system-ui,Segoe UI,sans-serif}aside{position:fixed;width:276px;height:100vh;overflow:auto;padding:24px 20px;border-right:1px solid #2a3b44;background:#131e26}aside b{color:#65d6b3;letter-spacing:.08em}aside a{display:block;margin:12px 0;color:#a9bfc6;font-size:14px;text-decoration:none}aside a:hover,a{color:#72dbc0}main{margin-left:276px;padding:35px 45px;max-width:1380px}section{scroll-margin:24px;margin:0 0 32px;padding:26px 32px;background:#17232c;border:1px solid #2b3c46;border-radius:16px}h1{font-size:32px;line-height:1.25;color:#eef8f5}h2{margin-top:40px;color:#7addc0}h3{margin-top:26px}p,li{max-width:90ch}li{margin:8px 0}code{font:14px/1.7 Consolas,monospace;background:#0e1921;padding:2px 5px;border-radius:4px;color:#b9e9df}pre{padding:18px;overflow:auto;background:#0e1921;border-radius:9px}pre code{padding:0;white-space:pre}img{max-width:100%;border-radius:12px;border:1px solid #344c57}.table{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:11px 13px;border:1px solid #31444e;text-align:left;vertical-align:top}th{background:#21343e;color:#a6ead7}.hint{color:#8fa9b1;font-size:13px}.toolbar{display:flex;justify-content:flex-end;margin-bottom:16px}.toolbar select{background:#21343e;color:#dce6e8;border:1px solid #47606a;border-radius:9px;padding:10px;min-width:180px}.notice{border-left:3px solid #e0b267;padding:10px 16px;background:#222a2d;color:#ead6af}@media(max-width:850px){aside{position:relative;width:auto;height:auto;padding:20px}aside a{display:inline-block;margin:8px 12px 0 0}main{margin:0;padding:12px}section{padding:18px}h1{font-size:26px}.toolbar{justify-content:flex-start}}@media print{aside,.toolbar{display:none}main{margin:0;padding:0;max-width:none}body,section{background:white;color:black}section{border:0;break-after:page}h1,h2,h3,a{color:black}pre,code{white-space:pre-wrap;background:#eee;color:black}table{font-size:10px}}</style></head><body><aside><b>LIVING PLANET / 8.5.4</b><p class="hint">Offline-Hilfe<br>Suchen: Strg+F · funktioniert ohne Internetverbindung</p><a href="#doc-README">Projektleitfaden</a><a href="#doc-SETUP">Installation und Start</a></aside><main><div class="toolbar"><label><span class="hint">Offline-Hilfe · </span><select id="manual-language" aria-label="Offline-Hilfe"><option value="ru">Русский</option><option value="en">English</option><option value="es">Español</option><option value="zh-CN">简体中文</option><option value="pt-BR">Português do Brasil</option><option value="de" selected>Deutsch</option><option value="fr">Français</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="it">Italiano</option></select></label></div><p class="notice">Die übrigen technischen Kapitel sind derzeit im russischen Originalhandbuch verfügbar. Vollständiges russisches Handbuch öffnen</p><section id="doc-README"><p>Original Living Planet («Живая планета») was created by TPECKA180; original source: https://github.com/TPECKA180/living-planet.</p>
+<h1>🌍 Living Planet — autonome KI-Zivilisationen</h1>
+<p><strong>Lokale Sprachmodelle. Unabhängige Staaten. Eine Geschichte aus echten Entscheidungen.</strong></p>
+<p><strong>Languages / Языки:</strong> <a href="../en/index.html">English</a> · <a href="../../index.html">Русский</a> · <a href="../es/index.html">Español</a> · <a href="../zh-CN/index.html">简体中文</a> · <a href="../pt-BR/index.html">Português (Brasil)</a> · <a href="../de/index.html">Deutsch</a> · <a href="../fr/index.html">Français</a> · <a href="../ja/index.html">日本語</a> · <a href="../ko/index.html">한국어</a> · <a href="../it/index.html">Italiano</a></p>
+<p><img alt="Living Planet interface" src="../../assets/interface.png"></p>
+<p>Living Planet ist eine Strategiesimulation, in der 2–6 Staaten von lokal ausgeführten Sprachmodellen gesteuert werden. Jedes Land besitzt eigene Ressourcen, Gebiete, Pläne, diplomatische Beziehungen und ein Gedächtnis. Erstelle eine Welt und beobachte, wie Staaten bauen, verhandeln, handeln, Krieg führen und mit Folgen umgehen.</p>
+<h2>So funktioniert die Simulation</h2>
+<p>Die Python-Spielengine prüft strukturierte KI-Befehle anhand von Besitzverhältnissen, Ressourcen, Technologien, Routen und Verträgen. Die Aussage „Ich baue eine Fabrik“ erschafft keine Fabrik, wenn Voraussetzungen oder Mittel fehlen.</p>
+<p>55 Aktionstypen · 31 Ressourcen · 2 Epochen · 25 + 33 Technologien · 45 Industriegebäude · 8 moderne Truppentypen. Die Wirtschaft umfasst Arbeitskräfte, Produktionsketten, Energie, Unterhalt, Versorgung und Krisen. Karten sind über Seeds reproduzierbar; es gibt einen Archipel-Modus.</p>
+<h2>Schnellstart</h2>
+<ul>
+<li>Installiere Python 3.12 und LM Studio. Lade ein Instruct-/Chat-Modell, das strukturiertes JSON ausgeben kann, und starte in <strong>Developer</strong> den Server.</li>
+<li>Lade das Repository als ZIP herunter, entpacke es in einen beschreibbaren Ordner und starte unter Windows <code>install.bat</code>.</li>
+<li>Starte <code>run.bat</code>, öffne <strong>LM Studio</strong> (oder <code>F2</code>), trage <code>http://localhost:1234/v1</code> ein, aktualisiere die Liste und wähle ein Modell.</li>
+<li>Erstelle eine Welt mit 2–6 Staaten und starte einen einzelnen Tag oder die Beobachtung (die derzeitige Oberfläche ist russisch).</li>
+</ul>
+<pre><code>python -m pip install -r requirements.txt
+python main.py</code></pre>
+<p><strong>Der Windows-Installer 8.5.4 enthält das Spiel und eine lokale llama.cpp-Laufzeit. Modellgewichte, Spielstände und API-Schlüssel sind nicht enthalten; eine GGUF-Modell-Datei muss separat hinzugefügt werden. Für den Start aus dem Quellcode ist Python 3.12 erforderlich.</strong></p>
+<p><img alt="Archipelago mode" src="../../assets/archipelago.png"></p>
+<h2>Dokumentation und Lizenz</h2>
+<ul>
+<li><a href="#doc-SETUP">Installationsanleitung</a></li>
+<li><a href="#doc-GAME_GUIDE">Vollständiges Handbuch (Russisch)</a></li>
+<li><a href="#doc-SCREENSHOTS">Screenshot-Galerie</a></li>
+<li><a href="../../../LICENSE">Lizenz: dauerhaft kostenlos und mit Urheberangabe</a> · <a href="../../../LICENSE.ru.md">Русский перевод лицензии</a></li>
+<li><a href="https://github.com/TPECKA180/living-planet">GitHub / Source</a></li>
+</ul>
+<p>Das vollständige Handbuch und die technische Referenz liegen derzeit auf Russisch vor. Diese Seite und die übersetzte Installationsanleitung sind lokalisierte Einführungen, <strong>keine Übersetzung der Spieloberfläche</strong>.</p>
+<p>Bei Weitergabe oder Änderungen müssen ursprünglicher Autor und Repository-Link erhalten bleiben.</p></section><section id="doc-SETUP"><p>Original Living Planet («Живая планета») was created by TPECKA180; original source: https://github.com/TPECKA180/living-planet.</p>
+<h1>Installation und erster Start</h1>
+<p><a href="../../index.html">Lokalisierte Projektübersicht</a> · <a href="https://github.com/TPECKA180/living-planet">GitHub</a> · <a href="#doc-SETUP">Original setup guide (Russian)</a></p>
+<h2>Voraussetzungen</h2>
+<p>Installiere Python 3.12 und LM Studio und lade ein Instruct-/Chat-Textmodell, das strukturierte JSON-Anweisungen befolgen kann. Die Windows-Skripte installieren pygame 2.6.1 in einer lokalen virtuellen Umgebung.</p>
+<h2>Einrichtung unter Windows</h2>
+<ul>
+<li>Lade das Repository über <strong>Code → Download ZIP</strong> herunter und entpacke es in einen beschreibbaren Ordner. Starte es nicht direkt aus der ZIP-Datei.</li>
+<li>Installiere Python 3.12 von <a href="https://www.python.org/downloads/">python.org</a> und prüfe, ob <code>py -3.12</code> funktioniert.</li>
+<li>Führe <code>install.bat</code> einmal aus, um <code>.venv</code> anzulegen und die Abhängigkeit zu installieren.</li>
+<li>Starte <code>run.bat</code> und öffne die Einstellungen für <strong>LM Studio</strong> im Spiel oder drücke <code>F2</code>.</li>
+<li>Öffne in LM Studio <strong>Developer</strong>, starte den Server und gib im Spiel <code>http://localhost:1234/v1</code> ein.</li>
+<li>Aktualisiere die Modellliste, wähle ein Modell, speichere die Einstellungen, erstelle eine Welt mit 2–6 Staaten und teste einen Tag vor der Dauerbeobachtung.</li>
+</ul>
+<h2>Manueller Start / Linux</h2>
+<pre><code>python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python main.py</code></pre>
+<h2>Modelle und externe Server</h2>
+<p>Kompatible Server müssen <code>/models</code> und <code>/chat/completions</code> bereitstellen. Ohne die native LM-Studio-API sollten strikte Isolation und serverseitige Kontextfenster-Steuerung deaktiviert werden. Ein Remote-Server kann Spieldaten empfangen.</p>
+<p><strong>Der Windows-Installer 8.5.4 enthält das Spiel und eine lokale llama.cpp-Laufzeit. Modellgewichte, Spielstände und API-Schlüssel sind nicht enthalten; eine GGUF-Modell-Datei muss separat hinzugefügt werden. Für den Start aus dem Quellcode ist Python 3.12 erforderlich.</strong></p>
+<h2>Weitere Hilfe</h2>
+<ul>
+<li><a href="https://lmstudio.ai/docs/developer/core/server">LM Studio server documentation</a></li>
+<li><a href="#doc-GAME_GUIDE">Full game guide (Russian)</a></li>
+<li><a href="#doc-TROUBLESHOOTING">Troubleshooting (Russian)</a></li>
+<li><a href="../../../LICENSE">Official license</a> · <a href="../../../LICENSE.ru.md">Русский перевод</a></li>
+</ul></section></main><script>document.getElementById('manual-language').addEventListener('change',e=>{location.href=e.target.value==='ru'?'../../index.html':'../'+e.target.value+'/index.html'});</script></body></html>

@@ -1,0 +1,30 @@
+{
+  "catalog_version": 1,
+  "language": "it",
+  "category": "interface",
+  "messages": {
+    "app_title": "Living Planet",
+    "subtitle": "EDIZIONE MULTILINGUE · STATI INDIPENDENTI · MODELLO IN DIRETTA",
+    "day": "GIORNO {day:04d}",
+    "phase_idle": "Turno completato",
+    "phase_planning": "Decisioni {cursor}/{total}",
+    "phase_resolution": "Risoluzione del turno",
+    "phase_preparing": "Preparazione degli ordini",
+    "phase_manager": "Riepilogo giornaliero",
+    "phase_diplomacy": "Strategia e relazioni",
+    "status_continue": "Giorni completati: {days}. Riprendi il turno salvato.",
+    "status_ready": "Giorni completati: {days}. Il mondo è pronto.",
+    "status_industry_open": "La finestra economica di questa nazione è già aperta.",
+    "status_industry_started": "Economia avanzata aperta per {name}.",
+    "status_relations_open": "La finestra delle relazioni di questa nazione è già aperta.",
+    "status_relations_started": "Finestra delle relazioni separata aperta per {name}.",
+    "status_need_model": "Aggiungi un modello GGUF a models e selezionalo in Modelli · F2.",
+    "status_model_loading": "Attendi: il modello locale è ancora in caricamento.",
+    "status_model_pause": "La pausa entrerà in vigore dopo la risposta del modello.",
+    "status_settings_closed": "Impostazioni chiuse.",
+    "status_help_open": "Guida completa del gioco aperta.",
+    "status_help_missing": "Guida offline docs/index.html non trovata.",
+    "status_chronicle_saved": "Cronaca salvata nella cartella del mondo attuale.",
+    "status_saving_before_world": "Salvataggio della risposta del modello prima di cambiare mondo…"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "catalog_version": 1,
+  "language": "ko",
+  "category": "menu",
+  "messages": {
+    "run": "관찰",
+    "pause": "일시정지",
+    "single_day": "하루 진행",
+    "models": "모델 · F2",
+    "chronicle": "연대기 ↓",
+    "worlds": "세계",
+    "help": "도움말 · F1",
+    "working": "● 실행 중",
+    "paused": "일시정지됨",
+    "observing": "● 관찰 중"
+  }
+}

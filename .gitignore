@@ -21,6 +21,7 @@ __pycache__/
 *.tmp
 build/
 dist/
+dist-international/
 *.zip
 .DS_Store
 Thumbs.db

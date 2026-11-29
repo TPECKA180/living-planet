@@ -7,61 +7,64 @@ from .console_monitor import parent_alive
 from .modern_catalog import RESOURCE_NAMES,BUILDINGS,UNITS
 
 
-STATUSES=dict(stable='устойчиво',critical='КРИТИЧЕСКИЙ ДЕФИЦИТ',deficit='дефицит',bottleneck='не хватает входов',low_reserve='низкий резерв',no_production='нет производства',labor='не хватает рабочих',technology='не изучена технология',mothballed='законсервировано')
+STATUS_KEYS=dict(stable='stable',critical='critical',deficit='deficit',bottleneck='bottleneck',low_reserve='low_reserve',no_production='no_production',labor='labor',technology='technology',mothballed='mothballed')
 
 def amounts(values): return ', '.join(f'{RESOURCE_NAMES.get(k,k)} {v:g}' for k,v in values.items() if v) or '—'
 
 
 class IndustryView(RelationsView):
-    def __init__(self,world,sid):
-        super().__init__(world,sid); self.screen=pg.display.set_mode((1280,900),pg.RESIZABLE)
+    def amounts(self,values): return ', '.join(f'{self.resource_name(k)} {v:g}' for k,v in values.items() if v) or '—'
+    def __init__(self,world,sid,language='en'):
+        super().__init__(world,sid,language); self.screen=pg.display.set_mode((1280,900),pg.RESIZABLE)
         self.cached_world=None; self.cache={}
-        pg.display.set_caption('Живая планета 8.5.4 · Расширенная экономика · '+world.state(sid).name)
+        title=self.t('industry_title',era=world.era_for(world.state(sid)))
+        pg.display.set_caption(f'{self.i18n.t("interface.app_title")} 8.5.4 · {title} · '+world.state(sid).name)
     def draw(self):
         w=self.world; state=w.state(self.sid); width,height=self.screen.get_size(); self.buttons=[]; self.screen.fill(BG)
         if self.cached_world is not w: self.cache={}; self.cached_world=w
         if 'forecast' not in self.cache: self.cache['forecast']=w.economic_forecast(state)
         forecast=self.cache['forecast']; era=w.era_for(state)
-        self.text(state.name+f' · ЭПОХА {era} · РАСШИРЕННАЯ ЭКОНОМИКА',28,22,state.color,self.heading)
-        self.text(f'День {w.day} · личная экономика · сведения читаются из сохранения',30,63,MUTED,self.small)
+        self.text(state.name+' · '+self.t('industry_title',era=era),28,22,state.color,self.heading)
+        self.text(self.t('day_record',day=w.day),30,63,MUTED,self.small)
         if era==2:
             plan=forecast['industry']; capacity=sum(w.population_capacity(state,w.cell(p)) for p in w.positions(state.id))
-            self.text(f'Жители {plan["population"]:,} / мест {capacity:,} · рабочих {plan["workforce"]:,} · свободно {plan["idle_workers"]:,} · недовольство {state.modern.get("unrest",0):g} · долг {state.modern.get("debt",0):,.0f}',30,91,GOLD,self.small)
-        else: self.text('Эпоха II закрыта: нужно собственное исследование «Индустриальная цивилизация». Чужой переход её не открывает.',30,91,GOLD,self.small)
+            self.text(self.t('population_stats',population=plan['population'],capacity=capacity,workers=plan['workforce'],idle=plan['idle_workers'],unrest=state.modern.get('unrest',0),debt=state.modern.get('debt',0)),30,91,GOLD,self.small)
+        else: self.text(self.t('era2_locked'),30,91,GOLD,self.small)
         tab_width=(width-56)//6
-        for i,label in enumerate(('Ресурсы','Предприятия','Технологии','Современная армия','Торговые пакты','Сделки')): self.button(label,(28+i*tab_width,126,tab_width-10,37),'tab:'+str(i),self.tab==i)
+        for i,key in enumerate(('resources','factories','technologies','army','pacts','deals')): self.button(self.t('tab.'+key),(28+i*tab_width,126,tab_width-10,37),'tab:'+str(i),self.tab==i)
         content=pg.Rect(28,182,width-56,height-225); self.box(content); self.screen.set_clip(content.inflate(-18,-14)); x=content.x+16; y=content.y+16-self.scroll; rw=content.width-32
         if self.tab==0:
             for key,item in forecast['resources'].items():
                 color=RED if item['status'] in ('critical','deficit','bottleneck') else GREEN
-                self.text(RESOURCE_NAMES.get(key,key),x,y,TEXT); self.text(f'{item["stock"]:,.1f}',x+265,y,TEXT)
-                self.text(f'{item["net"]:+,.1f}/день',x+455,y,color); self.text('Запас '+('∞' if item['runway_days'] is None else str(item['runway_days'])+' дн.'),x+700,y,color,self.small)
-                y=self.wrap(f'Производство {item["production"]:,.1f} · расход {item["upkeep"]:,.1f} · резерв {item["reserve"]:,.1f} · {STATUSES.get(item["status"],item["status"])}'+(f' · необеспеченный спрос {item["unmet_demand"]:,.1f}' if item.get('unmet_demand') else '')+(f' · пакты {item["signed_pact_net"]:+,.1f}' if item.get('signed_pact_net') else ''),x,y+28,rw,MUTED,self.small)+19
+                self.text(self.resource_name(key),x,y,TEXT); self.text(f'{item["stock"]:,.1f}',x+265,y,TEXT)
+                self.text(f'{item["net"]:+,.1f} '+self.t('per_day'),x+455,y,color); self.text(self.t('reserve_days',days='∞' if item['runway_days'] is None else item['runway_days']),x+700,y,color,self.small)
+                status=self.t('status.'+STATUS_KEYS.get(item['status'],item['status']))
+                y=self.wrap(self.t('production_line',production=item['production'],upkeep=item['upkeep'],reserve=item['reserve'],status=status)+(f' · {self.t("unmet_demand",amount=item["unmet_demand"])}' if item.get('unmet_demand') else '')+(f' · {self.t("pact_net",amount=item["signed_pact_net"])}' if item.get('signed_pact_net') else ''),x,y+28,rw,MUTED,self.small)+19
         elif self.tab==1:
             if era==2:
                 for row in forecast['industry']['buildings']:
                     y=self.wrap(f'{row["name"]} · {row["cell"]} · уровень {row["level"]} · мощность {row["utilization"]*100:.0f}% · рабочие {row["assigned"]}/{row["workers"]}',x,y,rw,GREEN if not row['bottlenecks'] else GOLD)+5
-                    y=self.wrap('Входы/день: '+amounts(row['inputs'])+'\nВыходы/день: '+amounts(row['outputs'])+'\nОграничения: '+(', '.join(RESOURCE_NAMES.get(k,STATUSES.get(k,k)) for k in row['bottlenecks']) or 'нет'),x,y,rw,MUTED,self.small)+22
-                y=self.wrap('ДОСТУПНЫЕ ПРОЕКТЫ · стоимость и ПОЛНЫЙ суточный расход',x,y+10,rw,GOLD)+15
+                    y=self.wrap(self.t('inputs_day')+' '+self.amounts(row['inputs'])+'\n'+self.t('outputs_day')+' '+self.amounts(row['outputs'])+'\n'+self.t('constraints')+' '+(', '.join(self.resource_name(k) for k in row['bottlenecks']) or self.t('none')),x,y,rw,MUTED,self.small)+22
+                y=self.wrap(self.t('projects_available'),x,y+10,rw,GOLD)+15
                 if 'projects' not in self.cache: self.cache['projects']=w.modern_construction(state)
                 for p in self.cache['projects']:
                     y=self.wrap(f'{p["name"]} · {p["cell"]} · рабочих {p["required_workers"]} · мест {p["capacity"]}',x,y,rw,GREEN)+4
-                    y=self.wrap('Постройка: '+amounts(p['cost'])+'\nВходы: '+amounts(p['daily_inputs'])+'\nВыходы: '+amounts(p['daily_gain']),x,y,rw,MUTED,self.small)+20
-            else: y=self.wrap('Промышленность станет доступна после личного эпохального перехода. Уже сейчас развивайте арсеналы и лаборатории, чтобы накопить материю и науку.',x,y,rw,GOLD)
+                    y=self.wrap(self.t('construction_cost')+' '+self.amounts(p['cost'])+'\n'+self.t('inputs_day')+' '+self.amounts(p['daily_inputs'])+'\n'+self.t('outputs_day')+' '+self.amounts(p['daily_gain']),x,y,rw,MUTED,self.small)+20
+            else: y=self.wrap(self.t('industry_locked_text'),x,y,rw,GOLD)
         elif self.tab==2:
             for t in w.research_catalog(state):
-                y=self.wrap(t['name']+' · '+('ИССЛЕДОВАНО' if t['researched'] else 'ДОСТУПНО' if t['available'] else 'ЗАКРЫТО'),x,y,rw,GREEN if t['researched'] else GOLD)+4
-                y=self.wrap('Цена: '+amounts(t.get('cost',{k:t[k] for k in ('money','science','matter')}))+'\nНужны: '+(', '.join(t['requires']) or 'нет')+('\nОсобое место: '+t['site'] if t.get('site') else '')+'\n'+t['effect'],x,y,rw,MUTED,self.small)+20
+                y=self.wrap(t['name']+' · '+(self.t('researched') if t['researched'] else self.t('available') if t['available'] else self.t('locked_status')),x,y,rw,GREEN if t['researched'] else GOLD)+4
+                y=self.wrap(self.t('price')+' '+self.amounts(t.get('cost',{k:t[k] for k in ('money','science','matter')}))+'\n'+self.t('requirements')+' '+(', '.join(t['requires']) or self.t('none'))+(('\n'+self.t('special_site')+' '+t['site']) if t.get('site') else '')+'\n'+t['effect'],x,y,rw,MUTED,self.small)+20
         elif self.tab==3:
             if era==2:
                 for key,info in UNITS.items():
-                    status='ДОСТУПНО' if info['tech'] in state.tech else 'Нужно '+info['tech']
-                    y=self.wrap(f'{info["name"]} · {status} · сила {info["strength"]} · дальность {info.get("range",1)}',x,y,rw,GREEN)+4
-                    y=self.wrap(f'Экипаж {info["crew"]} из гражданской экономики; найм {info["money"]*15} денег, {info["steel"]} стали, {info["weapons"]} {RESOURCE_NAMES[info["weapon"]]}. Суточно: {info["money"]} денег, {info["fuel"]} топлива, еда и боеприпасы.',x,y,rw,MUTED,self.small)+18
+                    status=self.t('available') if info['tech'] in state.tech else self.t('requires_technology',technology=info['tech'])
+                    y=self.wrap(self.t('unit_summary',name=info['name'],status=status,strength=info['strength'],range=info.get('range',1)),x,y,rw,GREEN)+4
+                    y=self.wrap(self.t('unit_economy',crew=info['crew'],hire=info['money']*15,money=info['money'],steel=info['steel'],weapons=info['weapons'],weapon=self.resource_name(info['weapon']),fuel=info['fuel']),x,y,rw,MUTED,self.small)+18
                 for u in w.units:
-                    if u['owner']==state.id and u['type'] in UNITS: y=self.wrap(f'#{u["id"]} {UNITS[u["type"]]["name"]} · {u["cell"]} · сила {w.effective_strength(u):g} · снабжение {u.get("supply_ratio",1)*100:.0f}%',x,y,rw,GOLD)+10
-                y=self.wrap('Ракетная программа: полигон → станция на той же загрязнённой клетке → отдельные исследования → заводы и шахты. Ракеты I / II / III: 8 / 16 / 32 игровых клетки. ПВО, ПРО и радар требуют ежедневного снабжения; удар сам по себе не захватывает территорию.',x,y+14,rw,TEXT)
-            else: y=self.wrap('Современные формирования и ракетная ветка закрыты до собственного перехода в эпоху II.',x,y,rw,GOLD)
+                    if u['owner']==state.id and u['type'] in UNITS: y=self.wrap(self.t('unit_instance',id=u['id'],name=UNITS[u['type']]['name'],cell=u['cell'],strength=w.effective_strength(u),supply=u.get('supply_ratio',1)*100),x,y,rw,GOLD)+10
+                y=self.wrap(self.t('missile_program'),x,y+14,rw,TEXT)
+            else: y=self.wrap(self.t('modern_units_locked'),x,y,rw,GOLD)
         elif self.tab==4:
             for p in w.supply_context(state):
                 y=self.wrap(f'Пакт #{p["id"]} · {w.state(p["seller"]).name} → {w.state(p["partner"]).name} · {dict(open="предложен",active="действует",cancelled="расторгнут",completed="завершён",expired="истёк").get(p["status"],p["status"])}',x,y,rw,GREEN)+4
@@ -70,26 +73,26 @@ class IndustryView(RelationsView):
             y=self.wrap('Пакт работает только после согласия покупателя; поставки идут со следующего дня до промышленного производства. Обещанный доход не гарантирован. Неоплаченная часть поставки не появляется из ничего. Срыв и досрочный выход могут создать штрафы и долговую зависимость.',x,y+12,rw,GOLD)
         else:
             commerce=w.commerce_context(state)
-            statuses=dict(open='предложен',awaiting_delivery='ожидается встречная часть',fulfilled='исполнен',settled_late='погашен после нарушения',repudiated='сознательный отказ',defaulted='просрочен',expired='истёк',cancelled='отозван',closed_defeat='закрыт при ликвидации')
-            modes=dict(secure='Одновременный обмен',advance='Аванс без гарантий',credit='Товар в кредит без гарантий')
-            y=self.wrap('ДОГОВОРЫ И ФАКТИЧЕСКИЕ ПЕРЕВОДЫ · слова сами не меняют запасы',x,y,rw,GOLD)+15
+            statuses={key:self.t('deal_status.'+key) for key in ('open','awaiting_delivery','fulfilled','settled_late','repudiated','defaulted','expired','cancelled','closed_defeat')}
+            modes={key:self.t('deal_mode.'+key) for key in ('secure','advance','credit')}
+            y=self.wrap(self.t('contract_transfers_heading'),x,y,rw,GOLD)+15
             for deal in reversed(commerce['exchanges']):
                 y=self.wrap(f"Обмен #{deal['id']} · {modes[deal['mode']]} · {statuses.get(deal['status'],deal['status'])}",x,y,rw,GREEN)+5
-                y=self.wrap(f"{w.state(deal['seller']).name} отдаёт: {amounts(deal['give'])}\n{w.state(deal['partner']).name} отдаёт: {amounts(deal['receive'])}\nНепогашенная часть: {amounts(deal.get('owed',{})) if deal['status'] in ('awaiting_delivery','defaulted','repudiated') else 'нет'} · срок {deal.get('due_day','после принятия')}\nКвитанции: {deal['receipt_ids']}",x,y,rw,MUTED,self.small)+20
+                y=self.wrap(f"{w.state(deal['seller']).name}: {self.amounts(deal['give'])}\n{w.state(deal['partner']).name}: {self.amounts(deal['receive'])}\n{self.t('outstanding')}: {self.amounts(deal.get('owed',{})) if deal['status'] in ('awaiting_delivery','defaulted','repudiated') else self.t('none')} · {self.t('due_day',day=deal.get('due_day','—'))}\n{self.t('receipts')}: {deal['receipt_ids']}",x,y,rw,MUTED,self.small)+20
             for offer in commerce['incoming_trade_offers']:
-                y=self.wrap(f"ВХОДЯЩЕЕ #{offer['id']}: {offer['amount']} {RESOURCE_NAMES.get(offer['resource'],offer['resource'])} за {offer['amount']*offer['price']:g} денег. Только {state.name} может принять accept_trade; cell не нужен.",x,y,rw,GOLD)+18
-            y=self.wrap('КВИТАНЦИИ · реальные изменения запасов',x,y+12,rw,GREEN)+15
+                y=self.wrap(self.t('incoming_offer_summary',id=offer['id'],amount=offer['amount'],resource=self.resource_name(offer['resource']),price=offer['amount']*offer['price'],state=state.name),x,y,rw,GOLD)+18
+            y=self.wrap(self.t('receipts_heading'),x,y+12,rw,GREEN)+15
             for receipt in reversed(commerce['receipts']):
-                y=self.wrap(f"#{receipt['id']} · день {receipt['day']} · {w.state(receipt['sender']).name} → {w.state(receipt['recipient']).name}: {amounts(receipt['resources'])}",x,y,rw,TEXT)+5
+                y=self.wrap(f"#{receipt['id']} · {self.t('day_number',day=receipt['day'])} · {w.state(receipt['sender']).name} → {w.state(receipt['recipient']).name}: {self.amounts(receipt['resources'])}",x,y,rw,TEXT)+5
                 own=receipt['balances'].get(state.id,{})
-                y=self.wrap('Наш баланс: '+', '.join(f"{RESOURCE_NAMES.get(k,k)} {v['before']:g} → {v['after']:g}" for k,v in own.items()),x,y,rw,MUTED,self.small)+18
-            y=self.wrap('Аванс и кредит допускают реальный обман: чужая часть уже передана, а должник может не отдать свою. Это портит отношения и даёт повод к санкциям/войне. Обычная одновременная покупка исполняет обе части сразу.',x,y+12,rw,GOLD)
+                y=self.wrap(self.t('our_balance',balance=', '.join(f"{self.resource_name(k)} {v['before']:g} → {v['after']:g}" for k,v in own.items())),x,y,rw,MUTED,self.small)+18
+            y=self.wrap(self.t('advance_credit_warning'),x,y+12,rw,GOLD)
         self.max_scroll=max(0,y+self.scroll-content.bottom+22); self.screen.set_clip(None)
-        self.text('Колесо — прокрутка · окно наблюдения · данные обновляются из сохранения',30,height-30,MUTED,self.small); pg.display.flip()
+        self.text(self.t('footer_industry'),30,height-30,MUTED,self.small); pg.display.flip()
 
 
 def main():
-    reader=SnapshotReader(Path(sys.argv[1])); view=IndustryView(reader.read(),sys.argv[2]); parent=int(sys.argv[3]); clock=pg.time.Clock(); last=0
+    reader=SnapshotReader(Path(sys.argv[1])); language=sys.argv[4] if len(sys.argv)>4 else 'en'; view=IndustryView(reader.read(),sys.argv[2],language); parent=int(sys.argv[3]); clock=pg.time.Clock(); last=0
     try:
         while parent_alive(parent):
             for event in pg.event.get():

@@ -1,0 +1,30 @@
+{
+  "catalog_version": 1,
+  "language": "ru",
+  "category": "interface",
+  "messages": {
+    "app_title": "Живая планета",
+    "subtitle": "МНОГОЯЗЫЧНАЯ ВЕРСИЯ · АВТОНОМНЫЕ ГОСУДАРСТВА · ЖИВОЙ ПОТОК МОДЕЛИ",
+    "day": "ДЕНЬ {day:04d}",
+    "phase_idle": "Общий ход завершён",
+    "phase_planning": "Решения {cursor}/{total}",
+    "phase_resolution": "Общее исполнение",
+    "phase_preparing": "Подготовка приказов",
+    "phase_manager": "Итоги дня",
+    "phase_diplomacy": "Стратегия и отношения",
+    "status_continue": "Завершено дней: {days}. Продолжим сохранённый ход.",
+    "status_ready": "Завершено дней: {days}. Мир готов.",
+    "status_industry_open": "Окно экономики этой страны уже открыто.",
+    "status_industry_started": "Открыта расширенная экономика: {name}.",
+    "status_relations_open": "Окно отношений этой страны уже открыто.",
+    "status_relations_started": "Открыто отдельное окно отношений: {name}.",
+    "status_need_model": "Поместите GGUF-модель в models и выберите её в «Модели · F2».",
+    "status_model_loading": "Подождите: локальная модель ещё загружается.",
+    "status_model_pause": "Пауза вступит в силу после ответа модели.",
+    "status_settings_closed": "Настройки закрыты.",
+    "status_help_open": "Открыта полная справка по игре.",
+    "status_help_missing": "Не найдена локальная справка docs/index.html.",
+    "status_chronicle_saved": "Хроника сохранена в папку текущего мира.",
+    "status_saving_before_world": "Сохраняем ответ модели перед выбором мира…"
+  }
+}

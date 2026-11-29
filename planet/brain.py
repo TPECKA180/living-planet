@@ -51,6 +51,8 @@ from .execution_ai import ExecutionAI
 class Brain(StrictIsolation,ConstructionAI,EconomicAI,ExecutionAI):
     def __init__(self,config,observer=None):
         self.config=config
+        from .localization import Localization, application_root
+        self.i18n=Localization(application_root(),config.get('language','ru'))
         self.active=None
         self.current_actor=None; self.isolated_signature=None; self.isolated_owner=None
         self.loaded_instance=None
@@ -304,6 +306,9 @@ class Brain(StrictIsolation,ConstructionAI,EconomicAI,ExecutionAI):
             if repair:
                 payload_context=dict(payload_context,format_correction=repair)
                 actual_system+='\nПредыдущий ответ не разобран как JSON. Исправь формат по format_correction. Верни один JSON-объект без Markdown, рассуждений вне объекта и постороннего текста.'
+            self.i18n.set_language(self.config.get('language','ru'))
+            if self.i18n.language != 'ru':
+                actual_system+='\n\n'+self.i18n.t('ai.output_language')
             from .context import ContextCapacityError
             try:fitted=self.fit_context(actual_system,payload_context,window,0,input_budget=retry_input_budget,adaptive=adaptive_window)
             except ContextCapacityError as exc:
@@ -428,7 +433,21 @@ class Brain(StrictIsolation,ConstructionAI,EconomicAI,ExecutionAI):
             if len(re.findall(r'\b[A-Za-z]{2,}\b',sentence))>=4 and not re.search(r'[А-Яа-яЁё]',sentence): return False
         return True
 
+    def in_selected_language(self,text):
+        language=self.config.get('language','ru')
+        if language=='ru': return self.russian(text)
+        clean=re.sub(r'https?://\S+|state_\d+|\b(?:food|resource|metal|science|matter|money|army|lab|mine|navigation|agriculture|trade|accept_trade|transfer|settle|alliance|migrate|move|explore|hold|policy|relationship|declare_war|peace|embargo|reserve_money|unit_limit|recruit|castle|tavern|arsenal|scout|builder|build|unit|upgrade|research|do_nothing|grass|forest|mountain|water|JSON|LM Studio)\b','',str(text),flags=re.I)
+        if language=='zh-CN':
+            return not re.search(r'[A-Za-zА-Яа-яЁёぁ-ゟァ-ヿ가-힣]',clean) or bool(re.search(r'[\u3400-\u9fff]',clean))
+        if language=='ja':
+            return not re.search(r'[A-Za-zА-Яа-яЁё가-힣]',clean) or bool(re.search(r'[ぁ-ゟァ-ヿ]',clean))
+        if language=='ko':
+            return not re.search(r'[A-Za-zА-Яа-яЁёぁ-ゟァ-ヿ]',clean) or bool(re.search(r'[가-힣]',clean))
+        if re.search(r'[А-Яа-яЁё\u3400-\u9fffぁ-ゟァ-ヿ가-힣]',clean): return False
+        return True
+
     def russify(self,result,model,manager=False):
+        self.i18n.set_language(self.config.get('language','ru'))
         if not manager and result.get('owner') is not None and result['owner']!=self.current_actor: raise IsolationError('Перевод чужого готового решения заблокирован')
         result=copy.deepcopy(result)
         fields={key:result[key] for key in (('title','description') if manager else ('thinking','notes','plan')) if isinstance(result.get(key),str)}
@@ -439,23 +458,23 @@ class Brain(StrictIsolation,ConstructionAI,EconomicAI,ExecutionAI):
                 args=action.get('args',{}) if isinstance(action,dict) else {}
                 for key in ('reason','memo','grievance'):
                     if isinstance(args.get(key),str): fields[f'actions.{i}.args.{key}']=args[key]
-        bad={key:value for key,value in fields.items() if not self.russian(value)}
+        bad={key:value for key,value in fields.items() if not self.in_selected_language(value)}
         if not bad: return result
-        prompt='Ты переводчик вымышленной стратегической игры. Переведи все значения texts строго на русский, сохрани смысл, характер и политический обман. Верни только JSON-объект: те же ключи texts и переведённые строки значений, без обёртки texts. Технические id не меняй.'
+        prompt=self.i18n.t('ai.translate_values',language_name=self.i18n.t('ai.language_name'))
         translation_error=None
         for _ in range(2):
-            self.emit('status','Обнаружен английский текст: выполняем перевод на русский, игровые действия не меняются.')
+            self.emit('status','Translating free-text fields to the selected language; game actions are unchanged.')
             properties={key:dict(type='string',minLength=1,maxLength=64000) for key in bad}
-            schema=dict(type='json_schema',json_schema=dict(name='russian_fields',strict=True,schema=dict(type='object',properties=properties,required=list(properties),additionalProperties=False)))
+            schema=dict(type='json_schema',json_schema=dict(name='localized_fields',strict=True,schema=dict(type='object',properties=properties,required=list(properties),additionalProperties=False)))
             translated=self.complete(prompt,dict(texts=bad,correction=translation_error,_response_schema=schema),model)
-            if isinstance(translated,dict) and all(isinstance(translated.get(key),str) and translated[key].strip() and self.russian(translated[key]) for key in bad):
+            if isinstance(translated,dict) and all(isinstance(translated.get(key),str) and translated[key].strip() and self.in_selected_language(translated[key]) for key in bad):
                 for key in bad:
                     target=result; parts=key.split('.')
                     for part in parts[:-1]: target=target[int(part)] if isinstance(target,list) else target[part]
                     target[parts[-1]]=translated[key]
                 return result
-            translation_error=dict(error='Верни все исходные ключи верхнего уровня без обёртки texts и только русский перевод.',previous=translated)
-        raise AutomaticRetry('Модель не исправила язык. Ход сохранён; автоматически повторим запрос на русском через 5 секунд.')
+            translation_error=dict(error=self.i18n.t('ai.translate_values',language_name=self.i18n.t('ai.language_name')),previous=translated)
+        raise AutomaticRetry('The model did not return the requested language. The turn is preserved; retry is safe.')
 
     def think(self,state,context):
         if self.active is not None: raise RuntimeError('Одновременно разрешён только один Brain')

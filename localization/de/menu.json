@@ -1,0 +1,17 @@
+{
+  "catalog_version": 1,
+  "language": "de",
+  "category": "menu",
+  "messages": {
+    "run": "Beobachten",
+    "pause": "Pause",
+    "single_day": "Ein Tag",
+    "models": "Modelle · F2",
+    "chronicle": "Chronik ↓",
+    "worlds": "Welten",
+    "help": "Hilfe · F1",
+    "working": "● LÄUFT",
+    "paused": "PAUSIERT",
+    "observing": "● BEOBACHTUNG"
+  }
+}

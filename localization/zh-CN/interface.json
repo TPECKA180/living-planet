@@ -1,0 +1,30 @@
+{
+  "catalog_version": 1,
+  "language": "zh-CN",
+  "category": "interface",
+  "messages": {
+    "app_title": "Living Planet",
+    "subtitle": "多语言版 · 独立国家 · 模型实时输出",
+    "day": "第 {day:04d} 天",
+    "phase_idle": "本回合已完成",
+    "phase_planning": "决策 {cursor}/{total}",
+    "phase_resolution": "正在执行回合",
+    "phase_preparing": "正在准备命令",
+    "phase_manager": "每日摘要",
+    "phase_diplomacy": "战略与关系",
+    "status_continue": "已完成 {days} 天。继续已保存的回合。",
+    "status_ready": "已完成 {days} 天。世界已就绪。",
+    "status_industry_open": "该国家的经济窗口已打开。",
+    "status_industry_started": "已打开 {name} 的扩展经济窗口。",
+    "status_relations_open": "该国家的关系窗口已打开。",
+    "status_relations_started": "已为 {name} 打开独立关系窗口。",
+    "status_need_model": "将 GGUF 模型放入 models，并在“模型 · F2”中选择。",
+    "status_model_loading": "请稍候：本地模型仍在加载。",
+    "status_model_pause": "模型回复后将暂停。",
+    "status_settings_closed": "设置已关闭。",
+    "status_help_open": "已打开完整游戏指南。",
+    "status_help_missing": "未找到离线指南 docs/index.html。",
+    "status_chronicle_saved": "编年史已保存到当前世界文件夹。",
+    "status_saving_before_world": "切换世界前正在保存模型回复…"
+  }
+}

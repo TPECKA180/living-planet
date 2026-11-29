@@ -1,0 +1,30 @@
+{
+  "catalog_version": 1,
+  "language": "en",
+  "category": "interface",
+  "messages": {
+    "app_title": "Living Planet",
+    "subtitle": "MULTILINGUAL EDITION · INDEPENDENT NATIONS · LIVE MODEL STREAM",
+    "day": "DAY {day:04d}",
+    "phase_idle": "Turn complete",
+    "phase_planning": "Decisions {cursor}/{total}",
+    "phase_resolution": "Resolving turn",
+    "phase_preparing": "Preparing orders",
+    "phase_manager": "Daily summary",
+    "phase_diplomacy": "Strategy and relations",
+    "status_continue": "Completed {days} days. Resume the saved turn.",
+    "status_ready": "Completed {days} days. The world is ready.",
+    "status_industry_open": "This nation’s economy window is already open.",
+    "status_industry_started": "Opened the expanded economy for {name}.",
+    "status_relations_open": "This nation’s relations window is already open.",
+    "status_relations_started": "Opened a separate relations window for {name}.",
+    "status_need_model": "Add a GGUF model to models and choose it in Models · F2.",
+    "status_model_loading": "Please wait: the local model is still loading.",
+    "status_model_pause": "The pause will take effect after the model responds.",
+    "status_settings_closed": "Settings closed.",
+    "status_help_open": "Opened the full game guide.",
+    "status_help_missing": "The offline guide docs/index.html was not found.",
+    "status_chronicle_saved": "Chronicle saved in the current world folder.",
+    "status_saving_before_world": "Saving the current model response before switching worlds…"
+  }
+}

@@ -28,7 +28,7 @@ python -m pip install -r requirements.txt
 python main.py
 ```
 
-**Der Download enthält **kein** Sprachmodell, keine Modellgewichte, Spielstände oder API-Schlüssel. Die veröffentlichte Version v8.0.0 benötigt einen kompatiblen Modellserver und startet Modelle nicht direkt aus dem Ordner `models`. Gedächtnis und Belohnungen liefern Feedback, **trainieren jedoch nicht die Modellgewichte**.**
+**Der Windows-Installer 8.5.4 enthält das Spiel und eine lokale llama.cpp-Laufzeit. Modellgewichte, Spielstände und API-Schlüssel sind nicht enthalten; eine GGUF-Modell-Datei muss separat hinzugefügt werden. Für den Start aus dem Quellcode ist Python 3.12 erforderlich.**
 
 ![Archipelago mode](../../assets/archipelago.png)
 

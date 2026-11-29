@@ -1,0 +1,58 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Living Planet 8.5.4 · 오프라인 도움말</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#10171d;color:#dce6e8;font:16px/1.7 system-ui,Segoe UI,sans-serif}aside{position:fixed;width:276px;height:100vh;overflow:auto;padding:24px 20px;border-right:1px solid #2a3b44;background:#131e26}aside b{color:#65d6b3;letter-spacing:.08em}aside a{display:block;margin:12px 0;color:#a9bfc6;font-size:14px;text-decoration:none}aside a:hover,a{color:#72dbc0}main{margin-left:276px;padding:35px 45px;max-width:1380px}section{scroll-margin:24px;margin:0 0 32px;padding:26px 32px;background:#17232c;border:1px solid #2b3c46;border-radius:16px}h1{font-size:32px;line-height:1.25;color:#eef8f5}h2{margin-top:40px;color:#7addc0}h3{margin-top:26px}p,li{max-width:90ch}li{margin:8px 0}code{font:14px/1.7 Consolas,monospace;background:#0e1921;padding:2px 5px;border-radius:4px;color:#b9e9df}pre{padding:18px;overflow:auto;background:#0e1921;border-radius:9px}pre code{padding:0;white-space:pre}img{max-width:100%;border-radius:12px;border:1px solid #344c57}.table{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:11px 13px;border:1px solid #31444e;text-align:left;vertical-align:top}th{background:#21343e;color:#a6ead7}.hint{color:#8fa9b1;font-size:13px}.toolbar{display:flex;justify-content:flex-end;margin-bottom:16px}.toolbar select{background:#21343e;color:#dce6e8;border:1px solid #47606a;border-radius:9px;padding:10px;min-width:180px}.notice{border-left:3px solid #e0b267;padding:10px 16px;background:#222a2d;color:#ead6af}@media(max-width:850px){aside{position:relative;width:auto;height:auto;padding:20px}aside a{display:inline-block;margin:8px 12px 0 0}main{margin:0;padding:12px}section{padding:18px}h1{font-size:26px}.toolbar{justify-content:flex-start}}@media print{aside,.toolbar{display:none}main{margin:0;padding:0;max-width:none}body,section{background:white;color:black}section{border:0;break-after:page}h1,h2,h3,a{color:black}pre,code{white-space:pre-wrap;background:#eee;color:black}table{font-size:10px}}</style></head><body><aside><b>LIVING PLANET / 8.5.4</b><p class="hint">오프라인 도움말<br>검색: Ctrl+F · 인터넷 연결 없이 사용 가능</p><a href="#doc-README">프로젝트 안내</a><a href="#doc-SETUP">설치 및 실행</a></aside><main><div class="toolbar"><label><span class="hint">오프라인 도움말 · </span><select id="manual-language" aria-label="오프라인 도움말"><option value="ru">Русский</option><option value="en">English</option><option value="es">Español</option><option value="zh-CN">简体中文</option><option value="pt-BR">Português do Brasil</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="ja">日本語</option><option value="ko" selected>한국어</option><option value="it">Italiano</option></select></label></div><p class="notice">나머지 기술 장은 현재 러시아어 원본 설명서에서 볼 수 있습니다. 러시아어 전체 설명서 열기</p><section id="doc-README"><p>Original Living Planet («Живая планета») was created by TPECKA180; original source: https://github.com/TPECKA180/living-planet.</p>
+<h1>🌍 Living Planet — AI가 운영하는 자율 문명</h1>
+<p><strong>로컬 언어 모델. 독립 국가. 실제 결정으로 만들어지는 역사.</strong></p>
+<p><strong>Languages / Языки:</strong> <a href="../en/index.html">English</a> · <a href="../../index.html">Русский</a> · <a href="../es/index.html">Español</a> · <a href="../zh-CN/index.html">简体中文</a> · <a href="../pt-BR/index.html">Português (Brasil)</a> · <a href="../de/index.html">Deutsch</a> · <a href="../fr/index.html">Français</a> · <a href="../ja/index.html">日本語</a> · <a href="../ko/index.html">한국어</a> · <a href="../it/index.html">Italiano</a></p>
+<p><img alt="Living Planet interface" src="../../assets/interface.png"></p>
+<p>Living Planet은 로컬에서 실행되는 언어 모델이 2~6개 국가의 결정을 내리는 대전략 시뮬레이션입니다. 각 국가는 고유한 자원, 영토, 계획, 외교 관계, 기억을 가집니다. 세계를 만들고 국가가 건설하고 협상하며 교역하고 전쟁을 벌인 뒤 그 결과를 감당하는 모습을 관찰할 수 있습니다.</p>
+<h2>시뮬레이션의 작동 방식</h2>
+<p>Python 게임 엔진은 AI가 출력한 구조화 명령을 영토 소유권, 자원, 기술, 경로, 조약에 비추어 검사합니다. AI가 &#x27;공장을 짓겠다&#x27;고 말해도 실제 건설 조건과 비용을 충족하지 않으면 공장은 생기지 않습니다.</p>
+<p>55종의 행동 · 31종의 자원 · 2개 시대 · 25 + 33개 기술 · 산업 시대 건물 45종 · 현대 군대 유형 8종. 경제는 노동력, 생산망, 에너지, 유지비, 보급, 위기를 다룹니다. 시드로 재현 가능한 지도와 군도 모드가 있습니다.</p>
+<h2>빠른 시작</h2>
+<ul>
+<li>Python 3.12와 LM Studio를 설치합니다. 구조화된 JSON을 출력할 수 있는 instruct/chat 모델을 내려받고 <strong>Developer</strong>에서 서버를 시작합니다.</li>
+<li>저장소를 ZIP으로 다운로드한 뒤 쓰기 가능한 폴더에 압축을 풀고 Windows에서 <code>install.bat</code>를 실행합니다.</li>
+<li><code>run.bat</code>를 열고 <strong>LM Studio</strong>(또는 <code>F2</code>)에서 <code>http://localhost:1234/v1</code>을 입력한 후 모델 목록을 새로고침하고 모델을 선택합니다.</li>
+<li>2~6개 국가가 있는 세계를 만들고 하루 진행 또는 관찰 기능을 실행합니다(현재 게임 UI는 러시아어입니다).</li>
+</ul>
+<pre><code>python -m pip install -r requirements.txt
+python main.py</code></pre>
+<p><strong>Windows용 8.5.4 설치 프로그램에는 게임과 로컬 llama.cpp 런타임이 포함됩니다. 모델 가중치, 저장 파일, API 키는 포함되지 않으므로 GGUF 모델을 별도로 추가하세요. 소스 코드 실행에는 Python 3.12가 필요합니다.</strong></p>
+<p><img alt="Archipelago mode" src="../../assets/archipelago.png"></p>
+<h2>문서 및 라이선스</h2>
+<ul>
+<li><a href="#doc-SETUP">설치 및 첫 실행</a></li>
+<li><a href="#doc-GAME_GUIDE">전체 게임 가이드(러시아어)</a></li>
+<li><a href="#doc-SCREENSHOTS">스크린샷 갤러리</a></li>
+<li><a href="../../../LICENSE">라이선스: 무료 배포 및 원저작자 표시 의무</a> · <a href="../../../LICENSE.ru.md">Русский перевод лицензии</a></li>
+<li><a href="https://github.com/TPECKA180/living-planet">GitHub / Source</a></li>
+</ul>
+<p>전체 게임 가이드와 기술 문서 원본은 현재 러시아어입니다. 이 페이지와 번역된 설치 안내는 입문용 번역이며 <strong>게임 내 UI가 한국어로 번역되었다는 뜻은 아닙니다</strong>.</p>
+<p>프로젝트를 재배포하거나 수정할 때 원저작자와 원본 저장소 링크를 반드시 유지해야 합니다.</p></section><section id="doc-SETUP"><p>Original Living Planet («Живая планета») was created by TPECKA180; original source: https://github.com/TPECKA180/living-planet.</p>
+<h1>설치 및 첫 실행</h1>
+<p><a href="../../index.html">번역된 프로젝트 개요</a> · <a href="https://github.com/TPECKA180/living-planet">GitHub</a> · <a href="#doc-SETUP">Original setup guide (Russian)</a></p>
+<h2>필요한 환경</h2>
+<p>Python 3.12와 LM Studio를 설치하고 구조화된 JSON 지시를 따를 수 있는 instruct/chat 텍스트 모델을 내려받습니다. Windows 스크립트는 로컬 가상 환경에 pygame 2.6.1을 설치합니다.</p>
+<h2>Windows 설치</h2>
+<ul>
+<li><strong>Code → Download ZIP</strong>에서 저장소를 내려받아 쓰기 가능한 폴더에 압축을 풉니다. ZIP 내부에서 직접 실행하지 마세요.</li>
+<li><a href="https://www.python.org/downloads/">python.org</a>에서 Python 3.12를 설치하고 <code>py -3.12</code>가 실행되는지 확인합니다.</li>
+<li><code>install.bat</code>를 한 번 실행해 <code>.venv</code>를 만들고 종속성을 설치합니다.</li>
+<li><code>run.bat</code>를 실행하고 게임 내 <strong>LM Studio</strong> 설정을 열거나 월드에서 <code>F2</code>를 누릅니다.</li>
+<li>LM Studio의 <strong>Developer</strong>에서 서버를 시작하고 게임에 <code>http://localhost:1234/v1</code>을 입력합니다.</li>
+<li>목록을 새로고침하여 모델을 선택하고 설정을 저장합니다. 2~6개 국가의 세계를 만든 뒤 연속 관찰 전에 하루만 실행해 확인합니다.</li>
+</ul>
+<h2>수동 실행 / Linux</h2>
+<pre><code>python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python main.py</code></pre>
+<h2>모델 및 외부 서버</h2>
+<p>호환 서버에는 <code>/models</code>와 <code>/chat/completions</code>가 필요합니다. LM Studio의 기본 API가 없는 서버에서는 엄격한 격리와 서버 컨텍스트 창 관리를 꺼야 합니다. 원격 서버로 게임 데이터가 전송될 수 있습니다.</p>
+<p><strong>Windows용 8.5.4 설치 프로그램에는 게임과 로컬 llama.cpp 런타임이 포함됩니다. 모델 가중치, 저장 파일, API 키는 포함되지 않으므로 GGUF 모델을 별도로 추가하세요. 소스 코드 실행에는 Python 3.12가 필요합니다.</strong></p>
+<h2>추가 도움말</h2>
+<ul>
+<li><a href="https://lmstudio.ai/docs/developer/core/server">LM Studio server documentation</a></li>
+<li><a href="#doc-GAME_GUIDE">Full game guide (Russian)</a></li>
+<li><a href="#doc-TROUBLESHOOTING">Troubleshooting (Russian)</a></li>
+<li><a href="../../../LICENSE">Official license</a> · <a href="../../../LICENSE.ru.md">Русский перевод</a></li>
+</ul></section></main><script>document.getElementById('manual-language').addEventListener('change',e=>{location.href=e.target.value==='ru'?'../../index.html':'../'+e.target.value+'/index.html'});</script></body></html>

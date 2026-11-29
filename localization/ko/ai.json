@@ -1,0 +1,10 @@
+{
+  "catalog_version": 1,
+  "language": "ko",
+  "category": "ai",
+  "messages": {
+    "output_language": "모든 자유 텍스트는 한국어로 작성하세요. JSON 키, 열거형 값, 행동 및 자원 ID, 프로토콜 코드와 JSON 구조는 변경하지 마세요.",
+    "translate_values": "texts 객체의 모든 문자열 값을 한국어로 번역하세요. 의미와 인물의 성격, 정치적 함의를 유지하고 식별자는 바꾸지 말며 동일한 키를 반환하세요.",
+    "language_name": "한국어"
+  }
+}

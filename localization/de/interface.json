@@ -1,0 +1,30 @@
+{
+  "catalog_version": 1,
+  "language": "de",
+  "category": "interface",
+  "messages": {
+    "app_title": "Living Planet",
+    "subtitle": "MEHRSPRACHIGE EDITION · UNABHÄNGIGE STAATEN · LIVE-MODELLAUSGABE",
+    "day": "TAG {day:04d}",
+    "phase_idle": "Zug abgeschlossen",
+    "phase_planning": "Entscheidungen {cursor}/{total}",
+    "phase_resolution": "Zug wird ausgeführt",
+    "phase_preparing": "Befehle werden vorbereitet",
+    "phase_manager": "Tagesübersicht",
+    "phase_diplomacy": "Strategie und Beziehungen",
+    "status_continue": "{days} Tage abgeschlossen. Gespeicherten Zug fortsetzen.",
+    "status_ready": "{days} Tage abgeschlossen. Die Welt ist bereit.",
+    "status_industry_open": "Das Wirtschaftsfenster dieses Staates ist bereits geöffnet.",
+    "status_industry_started": "Erweiterte Wirtschaft für {name} geöffnet.",
+    "status_relations_open": "Das Beziehungsfenster dieses Staates ist bereits geöffnet.",
+    "status_relations_started": "Eigenes Beziehungsfenster für {name} geöffnet.",
+    "status_need_model": "GGUF-Modell in models ablegen und unter Modelle · F2 auswählen.",
+    "status_model_loading": "Bitte warten: Das lokale Modell wird noch geladen.",
+    "status_model_pause": "Die Pause greift nach der Antwort des Modells.",
+    "status_settings_closed": "Einstellungen geschlossen.",
+    "status_help_open": "Vollständiges Spielhandbuch geöffnet.",
+    "status_help_missing": "Offline-Handbuch docs/index.html wurde nicht gefunden.",
+    "status_chronicle_saved": "Chronik im Ordner der aktuellen Welt gespeichert.",
+    "status_saving_before_world": "Modellantwort wird vor dem Weltwechsel gespeichert…"
+  }
+}
