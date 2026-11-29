@@ -1,0 +1,464 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tutte le versioni di Living Planet · Living Planet</title><meta name="description" content="Scegli una versione e scarica l’installer, l’archivio portatile o il codice sorgente. Se una versione meno recente non ha un pacchetto pronto, il catalogo lo indica e offre l’archivio del relativo tag."><link rel="canonical" href="https://tpecka180.github.io/living-planet/it/releases.html"><link rel="alternate" hreflang="x-default" href="https://tpecka180.github.io/living-planet/en/releases.html"><link rel="alternate" hreflang="ru" href="https://tpecka180.github.io/living-planet/ru/releases.html"><link rel="alternate" hreflang="en" href="https://tpecka180.github.io/living-planet/en/releases.html"><link rel="alternate" hreflang="es" href="https://tpecka180.github.io/living-planet/es/releases.html"><link rel="alternate" hreflang="zh-CN" href="https://tpecka180.github.io/living-planet/zh-CN/releases.html"><link rel="alternate" hreflang="pt-BR" href="https://tpecka180.github.io/living-planet/pt-BR/releases.html"><link rel="alternate" hreflang="de" href="https://tpecka180.github.io/living-planet/de/releases.html"><link rel="alternate" hreflang="fr" href="https://tpecka180.github.io/living-planet/fr/releases.html"><link rel="alternate" hreflang="ja" href="https://tpecka180.github.io/living-planet/ja/releases.html"><link rel="alternate" hreflang="ko" href="https://tpecka180.github.io/living-planet/ko/releases.html"><link rel="alternate" hreflang="it" href="https://tpecka180.github.io/living-planet/it/releases.html"><meta name="theme-color" content="#09131b"><link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="../portal-extra.css"></head><body><header><a class="brand" href="./">LIVING PLANET <span>/ INTERNATIONAL</span></a><nav class="site-nav"><a href="./">Home</a><a class="active" href="releases.html">Versioni e download</a><a href="help.html">Guida e assistenza</a><a href="history.html">Cronologia del progetto</a></nav><label><span class="sr-only">Scegli la lingua</span><select class="lang" aria-label="Scegli la lingua"></select></label></header><main><section class="release-hero"><div class="eyebrow">Living Planet · 8.5.4</div><h1>Tutte le versioni di Living Planet</h1><p>Scegli una versione e scarica l’installer, l’archivio portatile o il codice sorgente. Se una versione meno recente non ha un pacchetto pronto, il catalogo lo indica e offre l’archivio del relativo tag.</p><div class="catalog-meta"><span>17 versioni trovate</span><span>Versione stabile attuale · 8.5.4</span></div></section><section class="catalog-controls"><label>Cerca versioni<input id="release-search" type="search" placeholder="Versione, titolo o note" autocomplete="off"></label><label>Versioni e download<select id="release-filter"><option value="all">Tutte le versioni</option><option value="yes">Con pacchetto pronto</option><option value="no">Solo sorgente</option></select></label><p id="release-count" aria-live="polite"></p></section><section class="release-list"><article class="release-card current-release" data-assets="yes" data-search="v8.5.4 living planet 8.5.4 · поток модели и скорость чтения living planet 8.5.4 · поток модели в реальном времени" id="latest"><div class="release-heading"><div><div class="release-version">8.5.4<span class="badge latest-badge">Versione stabile attuale</span></div><h2>Living Planet 8.5.4 · поток модели и скорость чтения</h2></div><time datetime="2026-11-25T18:57:20Z">Pubblicata · 2026-11-25</time></div><p class="release-summary">Living Planet 8.5.4 · поток модели в реальном времени</p><div class="asset-list"><div class="asset-row"><div><strong>Archivio portatile Windows</strong><span class="asset-file">LivingPlanet-8.5.4-Portable.zip · 91.3 MB</span><span class="asset-sha">SHA-256: <code>5d87a95fc69d499865ba62372133a68920ce3b485b3257121def6857ec7f0a89</code></span></div><a class="button small" href="https://github.com/TPECKA180/living-planet/releases/download/v8.5.4/LivingPlanet-8.5.4-Portable.zip">Scarica</a></div><div class="asset-row"><div><strong>Installer Windows</strong><span class="asset-file">SETUPGAME.exe · 33.0 MB</span><span class="asset-sha">SHA-256: <code>065edd645d708077f1582fe83006b29b6cf75eb361c411eab92ae20ec3b47da1</code></span></div><a class="button small" href="https://github.com/TPECKA180/living-planet/releases/download/v8.5.4/SETUPGAME.exe">Scarica</a></div><div class="asset-row source-row"><div><strong>Archivio del codice sorgente</strong><span class="asset-file">v8.5.4.zip</span></div><a class="button alt small" href="https://codeload.github.com/TPECKA180/living-planet/zip/refs/tags/v8.5.4">Scarica</a></div></div><details class="release-notes"><summary>Dettagli della versione · Note originali della versione</summary><pre>Living Planet 8.5.4 · поток модели в реальном времени
+
+Текст появляется прямо в игровом окне по мере генерации. Рядом с ним показываются две отдельные скорости: чтение входного контекста и выработка ответа.
+
+Скачать
+• SETUPGAME.exe — установить игру · выбор папки установки и ярлыка.
+• LivingPlanet-8.5.4-Portable.zip — переносимая версия · распакуйте архив и запустите LivingPlanet/LivingPlanet.exe.
+
+Публичная сборка содержит игру и встроенный Windows runtime llama.cpp, но не содержит личную GGUF-модель и сохранения. Добавьте собственную .gguf в папку models. Игра не требует LM Studio.
+
+Что изменилось в 8.5.4
+• Размышления и текст ответа передаются в игровой интерфейс сразу, небольшими фрагментами; больше не нужно ждать завершения всего ответа.
+• В нижней строке интерфейса теперь рядом стоят скорость чтения контекста и скорость генерации ответа. Для встроенного llama.cpp скорость чтения обновляется по его живому журналу предварительной обработки, генерация — по потоку модели.
+• Окно потоковой консоли переведено на построчную запись, чтобы и там новые фрагменты появлялись без ожидания заполнения большого буфера.
+• Настройки 8.5.3 обновляются один раз: потоковая генерация включается, выбранная модель, окно контекста, бюджеты, папка сейвов и сами сохранения остаются на месте.
+• Короткий пример нового игрового индикатора:
+
+*Изображение показывает расположение живого потока и счётчиков в игровом окне.*
+
+Проверка
+• Все 522 теста проекта прошли локально; tools/check_release.py проверил 172 публичных файла без ошибок.
+• Короткий реальный запрос через локальную GGUF-модель вернул ответ потоком из 22 фрагментов. Для фактического префилла из 136 токенов журнал llama.cpp показал 454,9 токена/с; генерация — около 37,3 токена/с.
+• Проверочный запрос не запускал ход и не изменял игровые сохранения.
+
+Living Planet 8.5.3 · компактная память старых миров
+
+Старые письма, мысли и журнальные записи больше не отправляются модели целиком. После десяти игровых дней игра сворачивает их в короткие сводки, оставляя недавние записи подробными.
+
+Скачать 8.5.3
+• SETUPGAME.exe 8.5.3
+• LivingPlanet-8.5.3-Portable.zip
+
+Что изменилось
+• Переписка старше 10 игровых дней сворачивается по собеседникам; недавние письма остаются целиком.
+• Память государств получает сжатую выжимку старых размышлений, заметок и планов. Последние мысли сохраняются подробно.
+• Старые события и история сворачиваются только для запроса к модели. Полный архив, SQLite-сохранение и записи решений не переписываются.
+• Исторические размышления добавляются к временному контексту из журнала решений, после чего старые мысли сжимаются тем же правилом.
+• Для локальной модели включён компактный набор инструкций, а передаваемая карта ограничена 2 048 важными видимыми клетками.
+• Внутренний reasoning локального движка ограничен 1 024 токенами на ход, чтобы модель быстрее переходила к игровому JSON. Поле thinking остаётся в решении, а reasoning по-прежнему поступает в консоль.
+• Конфигурация 8.5.2 обновляется один раз: модель, окно модели, лимит ответа и сохранения остаются прежними; лимит входа ограничивается 72 000, карта — 2 048 клетками, reasoning получает бюджет 1 024 токена.
+• Временные сводки формируются заново для каждого запроса. В исходные данные мира они не записываются.
+
+Проверка на локальном компьютере
+
+На Windows 10, RTX 3060 12 ГБ и 16 ГБ ОЗУ прогнаны два реальных запроса через локальную GGUF-модель; исходные SQLite-сохранения открывались только для чтения, игровые решения в них не применялись.
+
+| Сценарий | Время | Обработанный вход | Выход модели | Скорость генерации | Итог |
+|---|---:|---:|---:|---:|---|
+| Поздний мир, день 140 | 9 мин 30 с | 54 841 токен | 2 299 токенов | 30,1 токена/с | Решение получено: 5 действий и 2 дипломатических ответа |
+| Новый мир, день 0 | 3 мин 29 с | 13 660 токенов суммарно по двум вызовам | 3 325 токенов | 32,9 и 35,1 токена/с | Решение получено: 9 действий и 1 дипломатический ответ |
+
+Полный набор из 516 тестов прошёл локально, включая проверки миграции конфигурации, возрастного сжатия, сохранения свежих записей и фактически отправляемого модели запроса. Проверка состава релиза завершилась без ошибок. Время зависит от модели и компьютера; длительная обработка большого позднего мира остаётся заметной.
+Установка и данные
+• Откройте SETUPGAME.exe и выберите папку установки.
+• В папке models разместите свою модель .gguf и выберите её через Модели · F2.
+• Старые сохранения остаются целыми; игра сжимает только их копию для запроса.
+
+Примеры экранов и справка — в галерее и руководстве. Отчёт локальной проверки конкретного релиза публикуется в этой заметке после завершения проверки.
+
+Living Planet 8.5.2 · адаптивное окно и проверка локальной модели
+
+Living Planet заново собирает запрос с меньшим окном после отказа локального сервера и повторяет ход ограниченное число раз. Сейв и решения других государств сохраняются.
+Reasoning отображается, только если его действительно передаёт выбранная модель. Living Planet не пытается извлечь скрытую внутреннюю цепочку рассуждений.
+
+Скачать
+• SETUPGAME.exe — установить игру · мастер установки, выбор папки и ярлык Living Planet.
+• LivingPlanet-8.5.2-Portable.zip — переносимая версия · распакуйте архив и запустите LivingPlanet/LivingPlanet.exe.
+
+Публичные пакеты содержат игру, пиксельную иконку и встроенный Windows runtime llama.cpp. Веса GGUF в загрузку не входят: поместите свою модель в models рядом с игрой и выберите её в Модели · F2. LM Studio, Python, API-ключ и сетевой сервер не нужны. Сведения о сторонних компонентах — в уведомлениях.
+
+Что изменилось в 8.5.2
+• Восстановлена автоматическая регенерация окна при ответе сервера о переполнении. Повтор строит запрос заново с меньшим пределом и прекращается после настроенного числа попыток.
+• Исправлен чрезмерно большой принудительный минимум ответа: теперь отправляется заданный пользователем max_tokens, ограниченный фактическим свободным окном после промпта. Генерация не должна продолжаться до искусственного потолка в 110 000 токенов.
+• Если крупный старый промпт не помещается в фактическое окно, карта, архив обучения, квитанции и каталоги уплотняются только в копии запроса. Сейв и действующие приказы не изменяются.
+• Если обязательный контекст старого сохранения немного превышает целевой input_tokens, игра теперь использует ограниченный запас до 25% (не более 24 000 токенов), только когда весь запрос с резервом помещается в реальное окно модели.
+• Незавершённый ответ отбрасывается; при исчерпании попыток день и готовые решения сохраняются для повтора.
+• Настройки 8.5.1 обновляются без сброса модели, окна контекста, лимитов, сейвов и локальной модели.
+• Консоль потока модели снова включена по умолчанию и открывается во время наблюдения.
+• В консоль поступают состояние генерации, reasoning при его наличии и обычный ответ модели.
+• Настройки 8.5.0 и 8.5.1 обновляются при первом запуске 8.5.2. Размер контекста, выбранная модель и личные параметры сохраняются.
+• Консоль можно выключить или включить обратно в окне Модели · F2.
+• В окне генерации прямо поясняется, что скрытая цепочка рассуждений не извлекается.
+
+Быстрый старт
+• Установите игру через SETUPGAME.exe либо распакуйте переносимый архив.
+• Положите совместимый файл .gguf в папку models рядом с LivingPlanet.exe.
+• Откройте Модели · F2, выберите модель и сохраните настройки.
+• Создайте мир и нажмите Наблюдать или Один день. Консоль покажет поток модели отдельно от игрового окна.
+
+В старых конфигурациях параметр консоли обновляется один раз. Если модель не отправляет reasoning, консоль всё равно показывает прогресс и её обычный ответ.
+
+Галерея Living Planet
+
+Все снимки показывают подготовленные демонстрационные миры. Личные сохранения и модельные запросы в публичную галерею не входят. Полная галерея из 11 экранов и руководство по установке доступны в репозитории.</pre></details></article><article class="release-card" data-assets="yes" data-search="v8.5.3 living planet 8.5.3 · компактная память старых миров living planet 8.5.3 · компактная память старых миров" id="v8-5-3"><div class="release-heading"><div><div class="release-version">8.5.3</div><h2>Living Planet 8.5.3 · компактная память старых миров</h2></div><time datetime="2026-11-23T17:05:55Z">Pubblicata · 2026-11-23</time></div><p class="release-summary">Living Planet 8.5.3 · компактная память старых миров</p><div class="asset-list"><div class="asset-row"><div><strong>Archivio portatile Windows</strong><span class="asset-file">LivingPlanet-8.5.3-Portable.zip · 91.2 MB</span><span class="asset-sha">SHA-256: <code>5864771c7b91c4167143e81e1999307121d20b16889b7f33e69d9d7ebad73845</code></span></div><a class="button small" href="https://github.com/TPECKA180/living-planet/releases/download/v8.5.3/LivingPlanet-8.5.3-Portable.zip">Scarica</a></div><div class="asset-row"><div><strong>Installer Windows</strong><span class="asset-file">SETUPGAME.exe · 32.9 MB</span><span class="asset-sha">SHA-256: <code>4bfb2f0072581d2f1ee9a0f1c26eb5787303863ca3c3e8de0a79b85ef07ae8e2</code></span></div><a class="button small" href="https://github.com/TPECKA180/living-planet/releases/download/v8.5.3/SETUPGAME.exe">Scarica</a></div><div class="asset-row source-row"><div><strong>Archivio del codice sorgente</strong><span class="asset-file">v8.5.3.zip</span></div><a class="button alt small" href="https://codeload.github.com/TPECKA180/living-planet/zip/refs/tags/v8.5.3">Scarica</a></div></div><details class="release-notes"><summary>Dettagli della versione · Note originali della versione</summary><pre>Living Planet 8.5.3 · компактная память старых миров
+
+Старые письма, мысли и журнальные записи больше не отправляются модели целиком. После десяти игровых дней игра сворачивает их в короткие сводки, оставляя недавние записи подробными.
+
+Скачать
+• SETUPGAME.exe — установить игру · выбор папки установки и ярлыка.
+• LivingPlanet-8.5.3-Portable.zip — переносимая версия · распакуйте архив и запустите LivingPlanet/LivingPlanet.exe.
+
+Публичная сборка содержит игру и встроенный Windows runtime llama.cpp, но не содержит личную GGUF-модель и сохранения. Добавьте собственную .gguf в папку models. Игра не требует LM Studio.
+
+Что изменилось
+• Переписка старше 10 игровых дней сворачивается по собеседникам; недавние письма остаются целиком.
+• Память государств получает сжатую выжимку старых размышлений, заметок и планов. Последние мысли сохраняются подробно.
+• Старые события и история сворачиваются только для запроса к модели. Полный архив, SQLite-сохранение и записи решений не переписываются.
+• Исторические размышления добавляются к временному контексту из журнала решений, после чего старые мысли сжимаются тем же правилом.
+• Для локальной модели включён компактный набор инструкций, а передаваемая карта ограничена 2 048 важными видимыми клетками.
+• Внутренний reasoning локального движка ограничен 1 024 токенами на ход, чтобы модель быстрее переходила к игровому JSON. Поле thinking остаётся в решении, а reasoning по-прежнему поступает в консоль.
+• Конфигурация 8.5.2 обновляется один раз: модель, окно модели, лимит ответа и сохранения остаются прежними; лимит входа ограничивается 72 000, карта — 2 048 клетками, reasoning получает бюджет 1 024 токена.
+• Временные сводки формируются заново для каждого запроса. В исходные данные мира они не записываются.
+
+Проверка на локальном компьютере
+
+На Windows 10, RTX 3060 12 ГБ и 16 ГБ ОЗУ прогнаны два реальных запроса через локальную GGUF-модель; исходные SQLite-сохранения открывались только для чтения, игровые решения в них не применялись.
+
+| Сценарий | Время | Обработанный вход | Выход модели | Скорость генерации | Итог |
+|---|---:|---:|---:|---:|---|
+| Поздний мир, день 140 | 9 мин 30 с | 54 841 токен | 2 299 токенов | 30,1 токена/с | Решение получено: 5 действий и 2 дипломатических ответа |
+| Новый мир, день 0 | 3 мин 29 с | 13 660 токенов суммарно по двум вызовам | 3 325 токенов | 32,9 и 35,1 токена/с | Решение получено: 9 действий и 1 дипломатический ответ |
+
+Полный набор из 516 тестов прошёл локально, включая проверки миграции конфигурации, возрастного сжатия, сохранения свежих записей и фактически отправляемого модели запроса. Проверка состава релиза завершилась без ошибок. Время зависит от модели и компьютера; длительная обработка большого позднего мира остаётся заметной.
+Установка и данные
+• Откройте SETUPGAME.exe и выберите папку установки.
+• В папке models разместите свою модель .gguf и выберите её через Модели · F2.
+• Старые сохранения остаются целыми; игра сжимает только их копию для запроса.
+
+Примеры экранов и справка — в галерее и руководстве. Отчёт локальной проверки конкретного релиза публикуется в этой заметке после завершения проверки.
+
+Living Planet 8.5.2 · адаптивное окно и проверка локальной модели
+
+Living Planet заново собирает запрос с меньшим окном после отказа локального сервера и повторяет ход ограниченное число раз. Сейв и решения других государств сохраняются.
+Reasoning отображается, только если его действительно передаёт выбранная модель. Living Planet не пытается извлечь скрытую внутреннюю цепочку рассуждений.
+
+Скачать
+• SETUPGAME.exe — установить игру · мастер установки, выбор папки и ярлык Living Planet.
+• LivingPlanet-8.5.2-Portable.zip — переносимая версия · распакуйте архив и запустите LivingPlanet/LivingPlanet.exe.
+
+Публичные пакеты содержат игру, пиксельную иконку и встроенный Windows runtime llama.cpp. Веса GGUF в загрузку не входят: поместите свою модель в models рядом с игрой и выберите её в Модели · F2. LM Studio, Python, API-ключ и сетевой сервер не нужны. Сведения о сторонних компонентах — в уведомлениях.
+
+Что изменилось в 8.5.2
+• Восстановлена автоматическая регенерация окна при ответе сервера о переполнении. Повтор строит запрос заново с меньшим пределом и прекращается после настроенного числа попыток.
+• Исправлен чрезмерно большой принудительный минимум ответа: теперь отправляется заданный пользователем max_tokens, ограниченный фактическим свободным окном после промпта. Генерация не должна продолжаться до искусственного потолка в 110 000 токенов.
+• Если крупный старый промпт не помещается в фактическое окно, карта, архив обучения, квитанции и каталоги уплотняются только в копии запроса. Сейв и действующие приказы не изменяются.
+• Если обязательный контекст старого сохранения немного превышает целевой input_tokens, игра теперь использует ограниченный запас до 25% (не более 24 000 токенов), только когда весь запрос с резервом помещается в реальное окно модели.
+• Незавершённый ответ отбрасывается; при исчерпании попыток день и готовые решения сохраняются для повтора.
+• Настройки 8.5.1 обновляются без сброса модели, окна контекста, лимитов, сейвов и локальной модели.
+• Консоль потока модели снова включена по умолчанию и открывается во время наблюдения.
+• В консоль поступают состояние генерации, reasoning при его наличии и обычный ответ модели.
+• Настройки 8.5.0 и 8.5.1 обновляются при первом запуске 8.5.2. Размер контекста, выбранная модель и личные параметры сохраняются.
+• Консоль можно выключить или включить обратно в окне Модели · F2.
+• В окне генерации прямо поясняется, что скрытая цепочка рассуждений не извлекается.
+
+Быстрый старт
+• Установите игру через SETUPGAME.exe либо распакуйте переносимый архив.
+• Положите совместимый файл .gguf в папку models рядом с LivingPlanet.exe.
+• Откройте Модели · F2, выберите модель и сохраните настройки.
+• Создайте мир и нажмите Наблюдать или Один день. Консоль покажет поток модели отдельно от игрового окна.
+
+В старых конфигурациях параметр консоли обновляется один раз. Если модель не отправляет reasoning, консоль всё равно показывает прогресс и её обычный ответ.
+
+Галерея Living Planet
+
+Все снимки показывают подготовленные демонстрационные миры. Личные сохранения и модельные запросы в публичную галерею не входят. Полная галерея из 11 экранов и руководство по установке доступны в репозитории.</pre></details></article><article class="release-card" data-assets="yes" data-search="v8.5.2 living planet 8.5.2 · адаптивное окно и проверка модели living planet 8.5.2 · адаптивное окно и проверка локальной модели" id="v8-5-2"><div class="release-heading"><div><div class="release-version">8.5.2</div><h2>Living Planet 8.5.2 · адаптивное окно и проверка модели</h2></div><time datetime="2026-11-23T13:16:46Z">Pubblicata · 2026-11-23</time></div><p class="release-summary">Living Planet 8.5.2 · адаптивное окно и проверка локальной модели</p><div class="asset-list"><div class="asset-row"><div><strong>Archivio portatile Windows</strong><span class="asset-file">LivingPlanet-8.5.2-Portable.zip · 91.2 MB</span><span class="asset-sha">SHA-256: <code>3ccfe2995ec1cfc9cfa6d0cb875fffbded178066e2cc678f6cb053dd8f0f316e</code></span></div><a class="button small" href="https://github.com/TPECKA180/living-planet/releases/download/v8.5.2/LivingPlanet-8.5.2-Portable.zip">Scarica</a></div><div class="asset-row"><div><strong>Installer Windows</strong><span class="asset-file">SETUPGAME.exe · 32.9 MB</span><span class="asset-sha">SHA-256: <code>1d0e66c3b9dea3d94c8e35269b2707949546dd6eba90495df40cfce155cfd693</code></span></div><a class="button small" href="https://github.com/TPECKA180/living-planet/releases/download/v8.5.2/SETUPGAME.exe">Scarica</a></div><div class="asset-row source-row"><div><strong>Archivio del codice sorgente</strong><span class="asset-file">v8.5.2.zip</span></div><a class="button alt small" href="https://codeload.github.com/TPECKA180/living-planet/zip/refs/tags/v8.5.2">Scarica</a></div></div><details class="release-notes"><summary>Dettagli della versione · Note originali della versione</summary><pre>Living Planet 8.5.2 · адаптивное окно и проверка локальной модели
+
+Living Planet заново собирает запрос с меньшим окном после отказа локального сервера и повторяет ход ограниченное число раз. Сейв и решения других государств сохраняются.
+Reasoning отображается, только если его действительно передаёт выбранная модель. Living Planet не пытается извлечь скрытую внутреннюю цепочку рассуждений.
+
+Скачать
+• SETUPGAME.exe — установить игру · мастер установки, выбор папки и ярлык Living Planet.
+• LivingPlanet-8.5.2-Portable.zip — переносимая версия · распакуйте архив и запустите LivingPlanet/LivingPlanet.exe.
+
+Публичные пакеты содержат игру, пиксельную иконку и встроенный Windows runtime llama.cpp. Веса GGUF в загрузку не входят: поместите свою модель в models рядом с игрой и выберите её в Модели · F2. LM Studio, Python, API-ключ и сетевой сервер не нужны. Сведения о сторонних компонентах — в уведомлениях.
+
+Что изменилось в 8.5.2
+• Восстановлена автоматическая регенерация окна при ответе сервера о переполнении. Повтор строит запрос заново с меньшим пределом и прекращается после настроенного числа попыток.
+• Исправлен чрезмерно большой принудительный минимум ответа: теперь отправляется заданный пользователем max_tokens, ограниченный фактическим свободным окном после промпта. Генерация не должна продолжаться до искусственного потолка в 110 000 токенов.
+• Если крупный старый промпт не помещается в фактическое окно, карта, архив обучения, квитанции и каталоги уплотняются только в копии запроса. Сейв и действующие приказы не изменяются.
+• Если обязательный контекст старого сохранения немного превышает целевой input_tokens, игра теперь использует ограниченный запас до 25% (не более 24 000 токенов), только когда весь запрос с резервом помещается в реальное окно модели.
+• Незавершённый ответ отбрасывается; при исчерпании попыток день и готовые решения сохраняются для повтора.
+• Настройки 8.5.1 обновляются без сброса модели, окна контекста, лимитов, сейвов и локальной модели.
+• Консоль потока модели снова включена по умолчанию и открывается во время наблюдения.
+• В консоль поступают состояние генерации, reasoning при его наличии и обычный ответ модели.
+• Настройки 8.5.0 и 8.5.1 обновляются при первом запуске 8.5.2. Размер контекста, выбранная модель и личные параметры сохраняются.
+• Консоль можно выключить или включить обратно в окне Модели · F2.
+• В окне генерации прямо поясняется, что скрытая цепочка рассуждений не извлекается.
+
+Быстрый старт
+• Установите игру через SETUPGAME.exe либо распакуйте переносимый архив.
+• Положите совместимый файл .gguf в папку models рядом с LivingPlanet.exe.
+• Откройте Модели · F2, выберите модель и сохраните настройки.
+• Создайте мир и нажмите Наблюдать или Один день. Консоль покажет поток модели отдельно от игрового окна.
+
+В старых конфигурациях параметр консоли обновляется один раз. Если модель не отправляет reasoning, консоль всё равно показывает прогресс и её обычный ответ.
+
+Галерея Living Planet
+
+Все снимки показывают подготовленные демонстрационные миры. Личные сохранения и модельные запросы в публичную галерею не входят. Полная галерея из 11 экранов и руководство по установке доступны в репозитории.</pre></details></article><article class="release-card" data-assets="yes" data-search="v8.5.1 living planet 8.5.1 · возвращение потока модели living planet 8.5.1 · возвращение потока модели" id="v8-5-1"><div class="release-heading"><div><div class="release-version">8.5.1</div><h2>Living Planet 8.5.1 · возвращение потока модели</h2></div><time datetime="2026-11-22T18:03:23Z">Pubblicata · 2026-11-22</time></div><p class="release-summary">Living Planet 8.5.1 · возвращение потока модели</p><div class="asset-list"><div class="asset-row"><div><strong>Archivio portatile Windows</strong><span class="asset-file">LivingPlanet-8.5.1-Portable.zip · 91.1 MB</span><span class="asset-sha">SHA-256: <code>64a2daf263de1b42c4232da8cfce1f03e8e103b57e52b6f9168c713d167f579d</code></span></div><a class="button small" href="https://github.com/TPECKA180/living-planet/releases/download/v8.5.1/LivingPlanet-8.5.1-Portable.zip">Scarica</a></div><div class="asset-row"><div><strong>Installer Windows</strong><span class="asset-file">SETUPGAME.exe · 32.9 MB</span><span class="asset-sha">SHA-256: <code>87b60660a7c3f890b04af0241073260e310775031a21b7a9ea8a3f6ce34dd4ea</code></span></div><a class="button small" href="https://github.com/TPECKA180/living-planet/releases/download/v8.5.1/SETUPGAME.exe">Scarica</a></div><div class="asset-row source-row"><div><strong>Archivio del codice sorgente</strong><span class="asset-file">v8.5.1.zip</span></div><a class="button alt small" href="https://codeload.github.com/TPECKA180/living-planet/zip/refs/tags/v8.5.1">Scarica</a></div></div><details class="release-notes"><summary>Dettagli della versione · Note originali della versione</summary><pre>Living Planet 8.5.1 · возвращение потока модели
+
+Консоль наблюдения снова включена по умолчанию. Следите за генерацией и ответом государства в отдельном окне, пока игра продолжает работать.
+Reasoning отображается, только если его действительно передаёт выбранная модель. Living Planet не пытается извлечь скрытую внутреннюю цепочку рассуждений.
+
+Скачать
+• SETUPGAME.exe — установить игру · мастер установки, выбор папки и ярлык Living Planet.
+• LivingPlanet-8.5.1-Portable.zip — переносимая версия · распакуйте архив и запустите LivingPlanet/LivingPlanet.exe.
+
+Публичные пакеты содержат игру, пиксельную иконку и встроенный Windows runtime llama.cpp. Веса GGUF в загрузку не входят: поместите свою модель в models рядом с игрой и выберите её в Модели · F2. LM Studio, Python, API-ключ и сетевой сервер не нужны. Сведения о сторонних компонентах — в уведомлениях.
+
+Что исправлено в 8.5.1
+• Устранена причина зависания на старых больших сохранениях: чрезмерный промпт больше не отправляется с превышением лимита входа.
+• Большая карта, архив обучения, квитанции и каталоги сжимаются только для текущего запроса. Файл мира, сейв и приказы не изменяются.
+• Если запрос не удаётся безопасно уместить, игра сразу показывает причину и не ждёт долгую предобработку модели.
+• Консоль потока модели снова включена по умолчанию и открывается во время наблюдения.
+• В консоль поступают состояние генерации, reasoning при его наличии и обычный ответ модели.
+• Настройки 8.5.0 автоматически включают консоль при первом запуске 8.5.1. Размер контекста, выбранная модель и личные параметры сохраняются.
+• Консоль можно выключить или включить обратно в окне Модели · F2.
+• В окне генерации прямо поясняется, что скрытая цепочка рассуждений не извлекается.
+
+Быстрый старт
+• Установите игру через SETUPGAME.exe либо распакуйте переносимый архив.
+• Положите совместимый файл .gguf в папку models рядом с LivingPlanet.exe.
+• Откройте Модели · F2, выберите модель и сохраните настройки.
+• Создайте мир и нажмите Наблюдать или Один день. Консоль покажет поток модели отдельно от игрового окна.
+
+В старых конфигурациях параметр консоли обновляется один раз. Если модель не отправляет reasoning, консоль всё равно показывает прогресс и её обычный ответ.
+
+Галерея Living Planet
+
+Все снимки показывают подготовленные демонстрационные миры. Личные сохранения и модельные запросы в публичную галерею не входят. Полная галерея из 11 экранов и руководство по установке доступны в репозитории.</pre></details></article><article class="release-card" data-assets="yes" data-search="v8.5.0 living planet 8.5.0 · автономный локальный запуск living planet 8.5.0 · автономная windows-сборка" id="v8-5-0"><div class="release-heading"><div><div class="release-version">8.5.0</div><h2>Living Planet 8.5.0 · автономный локальный запуск</h2></div><time datetime="2026-11-22T16:54:59Z">Pubblicata · 2026-11-22</time></div><p class="release-summary">Living Planet 8.5.0 · автономная Windows-сборка</p><div class="asset-list"><div class="asset-row"><div><strong>Archivio portatile Windows</strong><span class="asset-file">LivingPlanet-8.5.0-Portable.zip · 91.1 MB</span><span class="asset-sha">SHA-256: <code>e22ff3e58fd5811aebf794334c4079730996505785a5516153f96a86ea30b5a6</code></span></div><a class="button small" href="https://github.com/TPECKA180/living-planet/releases/download/v8.5.0/LivingPlanet-8.5.0-Portable.zip">Scarica</a></div><div class="asset-row"><div><strong>Installer Windows</strong><span class="asset-file">SETUPGAME.exe · 32.9 MB</span><span class="asset-sha">SHA-256: <code>1a16507064ca8bf0743d74fb6b351fdd09056e684ff224dfcd4f28779bdc61fc</code></span></div><a class="button small" href="https://github.com/TPECKA180/living-planet/releases/download/v8.5.0/SETUPGAME.exe">Scarica</a></div><div class="asset-row source-row"><div><strong>Archivio del codice sorgente</strong><span class="asset-file">v8.5.0.zip</span></div><a class="button alt small" href="https://codeload.github.com/TPECKA180/living-planet/zip/refs/tags/v8.5.0">Scarica</a></div></div><details class="release-notes"><summary>Dettagli della versione · Note originali della versione</summary><pre>Living Planet 8.5.0 · автономная Windows-сборка
+
+Живая планета теперь запускает локальную GGUF-модель сама. LM Studio, API-ключ и отдельный модельный сервер не нужны.
+
+Скачать
+• Установщик: SETUPGAME.exe — удобный мастер установки, выбор ярлыка с фирменной иконкой.
+• Переносимая версия: LivingPlanet-8.5.0-Portable.zip — распакуйте и запустите LivingPlanet/LivingPlanet.exe.
+
+Оба пакета включают приложение, пиксельную иконку Living Planet и официальный Windows Vulkan runtime llama.cpp. Веса модели в публичный релиз не включены: добавьте совместимый файл .gguf в models рядом с игрой и выберите его через Модели · F2. Уведомления о сторонних компонентах находятся в THIRD_PARTY_NOTICES.md.
+
+Что нового
+• Встроен локальный запуск моделей из папки models; игра сама поднимает и завершает inference runtime.
+• Удалены шаги подключения к LM Studio, ввод адреса сервера и API-ключа. Настройки модели адаптированы под локальное окно контекста и слои GPU.
+• В интерфейс добавлена компактная скорость генерации в токенах в секунду.
+• Исправлены значки окна приложения и ярлыков: обе сборки используют пиксельную эмблему проекта.
+• Восстановлен полный логотип в значке без обрезанных букв и краёв; подпись ярлыка — Living Planet.
+• В установщике можно выбрать папку установки вручную.
+• Офлайн-справка включена в установленную игру; отсутствие файла справки больше не прерывает интерфейс.
+• Восстановлен размер окна контекста из 8.0.0 — 262144 токена.
+• Офлайн-справка теперь входит в приложение, и F1 не блокирует интерфейс при отсутствующем файле.
+• Существующие миры и сохранения остаются в прежнем формате; игровой движок и баланс не менялись.
+
+Первый запуск
+• Установите игру через SETUPGAME.exe или распакуйте переносимый архив.
+• Скопируйте совместимую модель формата GGUF в папку models рядом с LivingPlanet.exe.
+• Нажмите Модели · F2, выберите файл и сохраните настройки.
+• Создайте мир и запустите один день либо наблюдение.
+
+Большая модель может загружаться несколько минут. Если не хватает памяти, уменьшите размер контекста или число слоёв GPU в настройках. Подробности ошибок доступны в logs/local-model.log.
+
+Галерея
+
+Главный экран Living Planet 8.5.0: карта, государства и скорость локальной генерации
+
+Окно выбора локальной GGUF-модели и настройки контекста
+
+Пиксельная карта Living Planet с островами и отрядами
+
+Экономика государства и производственные цепочки
+
+Технологии и развитие индустриальной эпохи
+
+Скриншоты показывают демонстрационные миры и локальные настройки без личных сохранений.</pre></details></article><article class="release-card" data-assets="yes" data-search="v8.0.1 living planet 8.0.1 · windows living planet 8.0.1 · windows edition" id="v8-0-1"><div class="release-heading"><div><div class="release-version">8.0.1</div><h2>Living Planet 8.0.1 · Windows</h2></div><time datetime="2026-11-22T08:39:58Z">Pubblicata · 2026-11-22</time></div><p class="release-summary">Living Planet 8.0.1 · Windows Edition</p><div class="asset-list"><div class="asset-row"><div><strong>Archivio portatile Windows</strong><span class="asset-file">LivingPlanet-8.0.1-Portable.zip · 16.6 MB</span><span class="asset-sha">SHA-256: <code>f6fc353bc38b03198cd105e8730c2fbdb63b829b185c901b8376e0979cfeef09</code></span></div><a class="button small" href="https://github.com/TPECKA180/living-planet/releases/download/v8.0.1/LivingPlanet-8.0.1-Portable.zip">Scarica</a></div><div class="asset-row"><div><strong>Installer Windows</strong><span class="asset-file">SETUPGAME.exe · 12.7 MB</span><span class="asset-sha">SHA-256: <code>2099f99bfc85b94df890d8f74fa3afd7255e1fd4d0cb0eb9778bc7ac90b9f8e8</code></span></div><a class="button small" href="https://github.com/TPECKA180/living-planet/releases/download/v8.0.1/SETUPGAME.exe">Scarica</a></div><div class="asset-row source-row"><div><strong>Archivio del codice sorgente</strong><span class="asset-file">v8.0.1.zip</span></div><a class="button alt small" href="https://codeload.github.com/TPECKA180/living-planet/zip/refs/tags/v8.0.1">Scarica</a></div></div><details class="release-notes"><summary>Dettagli della versione · Note originali della versione</summary><pre>Living Planet 8.0.1 · Windows Edition
+
+Живые государства. Локальные нейросети. Мир, который развивается из настоящих решений.
+
+Обновление 8.0.1 упаковывает игру в простое Windows-приложение с собственной пиксельной эмблемой Living Planet. Для установки скачайте и дважды нажмите SETUPGAME.exe: откроется графический мастер, где можно выбрать ярлык на рабочем столе. Готовый установщик теперь легко отличить от .iss-исходника в репозитории. Для тех, кто не хочет ничего устанавливать, доступен переносимый архив.
+
+Скачать и запустить
+
+Рекомендуется: установщик
+
+Скачайте SETUPGAME.exe в разделе Assets ниже и запустите его двойным щелчком. Выберите, нужен ли ярлык на рабочем столе; ярлык меню «Пуск» будет добавлен автоматически. Установка выполняется для текущей учётной записи Windows и не требует прав администратора.
+
+Без установки: переносимая версия
+
+Скачайте LivingPlanet-8.0.1-Portable.zip, распакуйте его в обычную папку, куда Windows разрешает записывать файлы, и откройте LivingPlanet/LivingPlanet.exe. Не запускайте EXE прямо из ZIP.
+
+Python и pygame устанавливать не требуется. При первом запуске приложение создаёт собственные настройки и папку новых сохранений рядом с установленной программой.
+
+setup/living-planet.iss в исходном коде — сценарий компиляции для разработчиков, а не запускаемый установщик. Для обычной установки используйте именно SETUPGAME.exe из Assets.
+
+Что изменилось
+• Готовое приложение LivingPlanet.exe, собранное для Windows 64-bit.
+• Установщик с фирменной иконкой EXE, ярлыка и удаления программы.
+• Ярлык в меню «Пуск» и необязательный ярлык на рабочем столе.
+• ZIP-версия для запуска без установки.
+• Поддержка игровых окон и консоли потока модели в упакованной версии.
+• Новая оригинальная пиксельная эмблема: светящаяся планета, тёмный лес, средневековая арка и надпись LIVING PLANET.
+• Механики симуляции, экономика, промпты, контракты решений и формат сохранений 6 унаследованы от 8.0.0 без изменений.
+
+Первое подключение
+
+Релиз содержит игру, но не содержит нейросетевую модель, её веса, API-ключ или пользовательские сохранения. Установите LM Studio либо другой совместимый сервер модели и отдельно загрузите подходящую языковую модель. Затем запустите игру, укажите сервер в настройках и создайте новый мир. Пошаговая инструкция: настройка и первый запуск.
+
+Сохранения в репозитории отсутствуют. Игра создаёт новую локальную папку сохранений при запуске — личные миры не попадают в программу установки или публичный архив.
+
+Галерея проекта
+
+Ниже — настоящие экраны игры. Иллюстрации подготовлены на демонстрационных мирах, без личных сохранений и запросов к нейросети.
+
+01 · Карта и государства
+
+Игровой экран: карта планеты, государства, запасы и летопись
+
+02 · Создание мира
+
+Параметры нового мира
+
+03 · Архипелаг
+
+Мир с островами и морскими границами
+
+04 · Детали живого мира
+
+Увеличенный фрагмент карты
+
+05 · Строительство
+
+Экран строительства и развития территории
+
+06 · Исследования
+
+Технологии и исследовательские решения
+
+07 · Отношения
+
+Дипломатия и отношения между государствами
+
+08 · Индустриальная эпоха
+
+Индустриальный экран и современная экономика
+
+09 · Производство
+
+Современные фабрики и производственные цепочки
+
+10 · Торговля
+
+Торговля ресурсами между государствами
+
+11 · История мира
+
+Летопись и события планеты
+
+Документация
+• Установка и первый запуск
+• Галерея скриншотов
+• Игровое руководство
+• Что входит в проект и его ограничения
+• История изменений</pre></details></article><article class="release-card" data-assets="no" data-search="v8.0.0 8.0.0 — модульные интерфейсы реестр 11 подсистем, стабильные интерфейсы и зависимости, общий диспетчер команд исполнения и предварительной проверки. brain и store подключаются через тонкие адаптеры. карта архитектуры находится в docs/modular_architecture.md, правила разработки — в agents.md. внутренние связи legacy mixin-классов ещё сохраняются." id="v8-0-0"><div class="release-heading"><div><div class="release-version">8.0.0</div><h2>8.0.0 — модульные интерфейсы</h2></div><time datetime="2026-11-07T16:37:37Z">Pubblicata · 2026-11-07</time></div><p class="release-summary">Реестр 11 подсистем, стабильные интерфейсы и зависимости, общий диспетчер команд исполнения и предварительной проверки. Brain и Store подключаются через тонкие адаптеры. Карта архитектуры находится в docs/MODULAR_ARCHITECTURE.md, правила разработки — в AGENTS.md. Внутренние связи legacy mixin-классов ещё сохраняются.</p><div class="asset-list"><div class="source-only-note">Questa versione non ha un installer pubblicato. L’archivio contiene il codice di quella versione, non un gioco compilato.</div><div class="asset-row source-row"><div><strong>Archivio del codice sorgente</strong><span class="asset-file">v8.0.0.zip</span></div><a class="button alt small" href="https://codeload.github.com/TPECKA180/living-planet/zip/refs/tags/v8.0.0">Scarica</a></div></div><details class="release-notes"><summary>Dettagli della versione · Note originali della versione</summary><pre>Реестр 11 подсистем, стабильные интерфейсы и зависимости, общий диспетчер команд исполнения и предварительной проверки. Brain и Store подключаются через тонкие адаптеры. Карта архитектуры находится в docs/MODULAR_ARCHITECTURE.md, правила разработки — в AGENTS.md. Внутренние связи legacy mixin-классов ещё сохраняются.
+
+Для обрезанного ответа добавлена одна попытка восстановления в существующем бюджете запросов. Повторяющееся reasoning проверяется прежним детектором. При повторной неудаче ход сохраняется и симуляция безопасно останавливается.
+
+Выполнены короткая проверка интерфейсов, сравнение одного исполнения записанных решений с 7.5.7, проверка контрольных файлов промптов, восстановление на локальном HTTP-хосте и запуск приложения на копии мира. Два старых ожидания в тестах обновлены под ограниченное восстановление. Длительный прогон с моделью не проводился.</pre></details></article><article class="release-card" data-assets="no" data-search="v7.5.7 7.5.7 — приоритет заселения при нуле жителей в эпохе ii приказы заселения исполняются первыми. если модель пропустила заселение или её приказ отклонён, движок выполняет один доступный платный вариант до остальных приказов. действуют обычные цены и ограничения жилья." id="v7-5-7"><div class="release-heading"><div><div class="release-version">7.5.7</div><h2>7.5.7 — приоритет заселения</h2></div><time datetime="2026-11-06T12:38:09Z">Pubblicata · 2026-11-06</time></div><p class="release-summary">При нуле жителей в эпохе II приказы заселения исполняются первыми. Если модель пропустила заселение или её приказ отклонён, движок выполняет один доступный платный вариант до остальных приказов. Действуют обычные цены и ограничения жилья.</p><div class="asset-list"><div class="source-only-note">Questa versione non ha un installer pubblicato. L’archivio contiene il codice di quella versione, non un gioco compilato.</div><div class="asset-row source-row"><div><strong>Archivio del codice sorgente</strong><span class="asset-file">v7.5.7.zip</span></div><a class="button alt small" href="https://codeload.github.com/TPECKA180/living-planet/zip/refs/tags/v7.5.7">Scarica</a></div></div><details class="release-notes"><summary>Dettagli della versione · Note originali della versione</summary><pre>При нуле жителей в эпохе II приказы заселения исполняются первыми. Если модель пропустила заселение или её приказ отклонён, движок выполняет один доступный платный вариант до остальных приказов. Действуют обычные цены и ограничения жилья.
+
+Прошли 505 тестов. Общее исполнение проверено на отдельной копии сохранения без запроса к модели. Все три страны с нулём жителей восстановились за один ход.</pre></details></article><article class="release-card" data-assets="no" data-search="v7.5.6 7.5.6 — население эпохи ii и торговля • население эпохи ii больше не исчезает из-за округления каждой малой потери вверх на каждой клетке: дробная смертность накапливается." id="v7-5-6"><div class="release-heading"><div><div class="release-version">7.5.6</div><h2>7.5.6 — население эпохи II и торговля</h2></div><time datetime="2026-11-05T14:12:44Z">Pubblicata · 2026-11-05</time></div><p class="release-summary">• Население эпохи II больше не исчезает из-за округления каждой малой потери вверх на каждой клетке: дробная смертность накапливается.</p><div class="asset-list"><div class="source-only-note">Questa versione non ha un installer pubblicato. L’archivio contiene il codice di quella versione, non un gioco compilato.</div><div class="asset-row source-row"><div><strong>Archivio del codice sorgente</strong><span class="asset-file">v7.5.6.zip</span></div><a class="button alt small" href="https://codeload.github.com/TPECKA180/living-planet/zip/refs/tags/v7.5.6">Scarica</a></div></div><details class="release-notes"><summary>Dettagli della versione · Note originali della versione</summary><pre>Исправления
+• Население эпохи II больше не исчезает из-за округления каждой малой потери вверх на каждой клетке: дробная смертность накапливается.
+• Платные settle и демографическая программа позволяют заселить страну эпохи II с нуля. Технологии, жильё, стоимость и лимит указов сохранены.
+• Пассивный прирост +10% в день с округлением вниз и сохранением дробного остатка между днями и загрузками. Требуются безопасные жилые места.
+• Исправлена общая ссылка полей JSON-схемы, из-за которой вместо ресурса в торговом приказе требовался ID государства. Согласие сторон и реальные списания по-прежнему обязательны.
+
+Основной и военный промпты, параметры модели и лимиты ввода/вывода сохранены. Уточнены только факты о демографии в данных modern. Формат сохранений совместим; существующий мир можно импортировать через меню.
+
+Проверки
+
+500 автоматических тестов; Windows и Linux; три сценария по 40 дней и 40-дневная проверка отдельной копии развитого мира. Два полных дня на реальном LM Studio завершены. Проверено реальное восстановление населения и исполнение торгового перевода. В прогоне был перезапуск после точечного уточнения демографической подсказки и штатное исправление ответов; подробности в docs/VALIDATION.md.
+
+Публичный релиз содержит только чистый код, документацию и тесты. Личных сохранений и настроек здесь нет. Установка: распаковать Source code (zip), запустить install.bat, затем run.bat. Сервер LM Studio по умолчанию:</pre></details></article><article class="release-card" data-assets="no" data-search="v7.5.5 живая планета 7.5.5 исправление расчёта предела ответа и цикла повторных генераций. игровые механики, военный промт и входной бюджет сохранены." id="v7-5-5"><div class="release-heading"><div><div class="release-version">7.5.5</div><h2>Живая планета 7.5.5</h2></div><time datetime="2026-11-03T15:11:04Z">Pubblicata · 2026-11-03</time></div><p class="release-summary">Исправление расчёта предела ответа и цикла повторных генераций. Игровые механики, военный промт и входной бюджет сохранены.</p><div class="asset-list"><div class="source-only-note">Questa versione non ha un installer pubblicato. L’archivio contiene il codice di quella versione, non un gioco compilato.</div><div class="asset-row source-row"><div><strong>Archivio del codice sorgente</strong><span class="asset-file">v7.5.5.zip</span></div><a class="button alt small" href="https://codeload.github.com/TPECKA180/living-planet/zip/refs/tags/v7.5.5">Scarica</a></div></div><details class="release-notes"><summary>Dettagli della versione · Note originali della versione</summary><pre>Исправление расчёта предела ответа и цикла повторных генераций. Игровые механики, военный промт и входной бюджет сохранены.
+• В API отправляется max_tokens=196608 по умолчанию, минимум110000. Он больше не вычитается целиком при упаковке входа и не делится пополам до нескольких тысяч.
+• Неполный JSON с finish_reason=length не применяется и не запускается по кругу. Завершённый JSON проходит обычные валидаторы решения.
+• Консервативная байтовая оценка пограничного входа допускает окончательную проверку сервером с сохранением текущих фактов. Реальное переполнение вызывает явную ошибку без повторов.
+
+492 теста пройдены; проверки кода на Windows и Linux успешны. На реальной Gemma завершены два полных дня после остатка ранее начатого. Во всех13 запросах предел196608; обрезаний length и делений резерва —0. Один повтор текста обучения исправлен прежней защитой. Прогон возобновлён с сохранённого этапа после исправления ложной оценки входа; это не непрерывный замер скорости.
+
+Физическая длина входа и ответа всё равно ограничена реально загруженным окном LM Studio: большой max_tokens — верхний предел, а не дополнительная память.
+
+Чистая публикация без личных миров, конфигурации, ключей и журналов. Скачать: Assets → Source code (zip), затем install.bat и run.bat. Подробности: docs/LIMITS.md и docs/VALIDATION.md.</pre></details></article><article class="release-card" data-assets="no" data-search="v7.5.4 живая планета 7.5.4 изменение только военного промта поверх 7.5.3." id="v7-5-4"><div class="release-heading"><div><div class="release-version">7.5.4</div><h2>Живая планета 7.5.4</h2></div><time datetime="2026-11-02T17:46:53Z">Pubblicata · 2026-11-02</time></div><p class="release-summary">Изменение только военного промта поверх 7.5.3.</p><div class="asset-list"><div class="source-only-note">Questa versione non ha un installer pubblicato. L’archivio contiene il codice di quella versione, non un gioco compilato.</div><div class="asset-row source-row"><div><strong>Archivio del codice sorgente</strong><span class="asset-file">v7.5.4.zip</span></div><a class="button alt small" href="https://codeload.github.com/TPECKA180/living-planet/zip/refs/tags/v7.5.4">Scarica</a></div></div><details class="release-notes"><summary>Dettagli della versione · Note originali della versione</summary><pre>Изменение только военного промта поверх 7.5.3.
+
+Добавлен один абзац: массовая мобилизация при недостатке военной силы имеет высший приоритет; одна армия не является пределом, доступная группа нанимается через count=N. Повышен приоритет подкреплений, наступления и военной экспансии. При доступных технологиях, ресурсах и снабжении рекомендуется предпочитать более профессиональные и современные боевые части.
+
+Прежний текст военного промта и все его функции сохранены. Экономика, боевые правила, цены, интерфейс, контекст, ввод, вывод и остальные настройки не менялись. Остальные правки — обозначения версии, совместимость маркера и документация. Автоматического найма или бесплатных войск нет.
+
+484 теста пройдены. Проверено точное сохранение прежнего военного модуля после удаления единственного добавленного абзаца. Живой многодневный тест для этой правки промта не проводился.
+
+Публичная сборка без личных сохранений, конфигурации, ключей и журналов. Скачать: Assets → Source code (zip), затем install.bat и run.bat.</pre></details></article><article class="release-card" data-assets="no" data-search="v7.5.3 живая планета 7.5.3 точечное исправление зацикливания генерации на базе кода 7.5.1." id="v7-5-3"><div class="release-heading"><div><div class="release-version">7.5.3</div><h2>Живая планета 7.5.3</h2></div><time datetime="2026-11-02T17:16:31Z">Pubblicata · 2026-11-02</time></div><p class="release-summary">Точечное исправление зацикливания генерации на базе кода 7.5.1.</p><div class="asset-list"><div class="source-only-note">Questa versione non ha un installer pubblicato. L’archivio contiene il codice di quella versione, non un gioco compilato.</div><div class="asset-row source-row"><div><strong>Archivio del codice sorgente</strong><span class="asset-file">v7.5.3.zip</span></div><a class="button alt small" href="https://codeload.github.com/TPECKA180/living-planet/zip/refs/tags/v7.5.3">Scarica</a></div></div><details class="release-notes"><summary>Dettagli della versione · Note originali della versione</summary><pre>Точечное исправление зацикливания генерации на базе кода 7.5.1.
+• Зацикленный черновик больше не подаётся обратно модели в уточнении.
+• Если повтор возник внутри learning_notes/learning_review, повторный запрос может сохранить прежнее поле через null, когда это допускает контракт и существующая память. Обычный промт и правила игры сохранены.
+• Исчерпание серии повторов вызывает явную паузу с ошибкой вместо бесконечного повторения. Неполный JSON не применяется, день не пропускается.
+• Настройки контекста, входа, выхода и температуры не уменьшены. Перенос конфигурации 7.5.1/7.5.2 меняет только версию.
+
+484 теста пройдены. Новый многодневный прогон с живой моделью для этого срочного исправления не заявляется.
+
+Чистая публикация: без личных миров, настроек, ключей и журналов. Скачать: Assets → Source code (zip); затем install.bat и run.bat. Справка: docs/index.html.</pre></details></article><article class="release-card" data-assets="no" data-search="v7.5.2 живая планета 7.5.2 небольшое обновление с сохранением настроек моделей, экономики и военного баланса 7.5.1." id="v7-5-2"><div class="release-heading"><div><div class="release-version">7.5.2</div><h2>Живая планета 7.5.2</h2></div><time datetime="2026-11-02T13:54:46Z">Pubblicata · 2026-11-02</time></div><p class="release-summary">Небольшое обновление с сохранением настроек моделей, экономики и военного баланса 7.5.1.</p><div class="asset-list"><div class="source-only-note">Questa versione non ha un installer pubblicato. L’archivio contiene il codice di quella versione, non un gioco compilato.</div><div class="asset-row source-row"><div><strong>Archivio del codice sorgente</strong><span class="asset-file">v7.5.2.zip</span></div><a class="button alt small" href="https://codeload.github.com/TPECKA180/living-planet/zip/refs/tags/v7.5.2">Scarica</a></div></div><details class="release-notes"><summary>Dettagli della versione · Note originali della versione</summary><pre>Небольшое обновление с сохранением настроек моделей, экономики и военного баланса 7.5.1.
+• В промт добавлен только один абзац: можно нанимать несколько армий за день через count=N; во время войны это критически важная возможность. Стоимость и ограничения ресурсов сохранены, автоматического военного минимума нет.
+• При ошибке рабочего потока непрерывное наблюдение повторяет шаг через 5 секунд, сохраняя текущий день и готовые решения. Ручная пауза сохраняется. Причины остановок отображаются и записываются локально в observation.jsonl.
+• Пройдены 488 тестов, проверки всех 55 типов действий и 1760 некорректных входов. Три программных прогона по 40 дней; отдельный 40-дневный тест контроллера наблюдения с искусственной ошибкой завершён без неожиданных пауз.
+• Два новых дня с реальной Gemma в LM Studio завершены на отдельной приватной копии мира. Исходное сохранение не изменено. Групповой найм подтверждён отдельным тестом с оплатой трёх армий; решения нейросети о найме не принуждаются.
+
+Публичная версия содержит только код и документацию: без личных сохранений, конфигурации, ключей, логов и вложений.
+
+Скачать: Assets → Source code (zip). Распаковать, запустить install.bat, затем run.bat. Полная справка: docs/index.html.</pre></details></article><article class="release-card" data-assets="no" data-search="v7.5.1 живая планета 7.5.1 обновление 7.5.1 — большие лимиты и проверка механик." id="v7-5-1"><div class="release-heading"><div><div class="release-version">7.5.1</div><h2>Живая планета 7.5.1</h2></div><time datetime="2026-11-01T14:41:43Z">Pubblicata · 2026-11-01</time></div><p class="release-summary">Обновление 7.5.1 — большие лимиты и проверка механик.</p><div class="asset-list"><div class="source-only-note">Questa versione non ha un installer pubblicato. L’archivio contiene il codice di quella versione, non un gioco compilato.</div><div class="asset-row source-row"><div><strong>Archivio del codice sorgente</strong><span class="asset-file">v7.5.1.zip</span></div><a class="button alt small" href="https://codeload.github.com/TPECKA180/living-planet/zip/refs/tags/v7.5.1">Scarica</a></div></div><details class="release-notes"><summary>Dettagli della versione · Note originali della versione</summary><pre>Обновление 7.5.1 — большие лимиты и проверка механик.
+• Вход: 56 000 токенов; верхний предел ответа: 196 608; запрошенное окно: 262 144. Скрытые ограничения ответа до трети окна и до 32 768 при повторе сняты. Реальное окно и резерв ответа показываются отдельно; они зависят от сервера и памяти.
+• В локальном режиме ошибка одного приказа больше не перезапрашивает весь большой разбор. Приказы проверяются последовательно, включая найм с последующим движением. Неверные приказы отклоняются без оплаты, защита владельца сохраняется.
+• Компактный build по собственному project_id помогает избежать ошибочного копирования координат. Ручной формат сохранён.
+• Усилено восстановление после обрезанного JSON, пустых choices/message, usage=null, повреждённого потока и ошибок памяти. Запрашивается статистика токенов с совместимым повтором для других серверов.
+
+Проверка: 480 тестов; все 55 действий имеют успешные и отклонённые сценарии; 1760 вариантов ошибочных аргументов. Три программные кампании по 40 дней и ещё 40 дней на развитой частной копии. Пять новых дней с реальной Gemma в LM Studio также завершены; прогон возобновлялся после исправлений. Модель всё ещё может выбирать неверные параметры — штатные отказы не выдаются за успешные действия.
+
+Проверки Windows и Linux прошли. Полный отчёт о границах проверки — docs/VALIDATION.md; справка — docs/index.html; лимиты — docs/LIMITS.md.
+
+Скачать: Assets → Source code (zip), распаковать, install.bat, затем run.bat.
+
+Публичная версия не содержит личных миров, config.json, API-ключей, журналов и пользовательских вложений. Перенос личного мира выполнен только в отдельной локальной поставке.</pre></details></article><article class="release-card" data-assets="no" data-search="v7.5.0 живая планета 7.5.0 обновление 7.5.0: наступление, исполняемые сделки и летопись мира." id="v7-5-0"><div class="release-heading"><div><div class="release-version">7.5.0</div><h2>Живая планета 7.5.0</h2></div><time datetime="2026-10-31T18:35:31Z">Pubblicata · 2026-10-31</time></div><p class="release-summary">Обновление 7.5.0: наступление, исполняемые сделки и летопись мира.</p><div class="asset-list"><div class="source-only-note">Questa versione non ha un installer pubblicato. L’archivio contiene il codice di quella versione, non un gioco compilato.</div><div class="asset-row source-row"><div><strong>Archivio del codice sorgente</strong><span class="asset-file">v7.5.0.zip</span></div><a class="button alt small" href="https://codeload.github.com/TPECKA180/living-planet/zip/refs/tags/v7.5.0">Scarica</a></div></div><details class="release-notes"><summary>Dettagli della versione · Note originali della versione</summary><pre>Обновление 7.5.0: наступление, исполняемые сделки и летопись мира.
+• Военные orders из разбора становятся реальными платными приказами: найм, движение и наступление. Готовые варианты показывают маршрут, видимую оборону и цену.
+• Усилена конкурентная политика: ограниченная война возможна без общего превосходства и предварительной вражды; при войне нужны реальный найм и захват территории либо конкретная временная причина обороны. Договоры, снабжение и боевые правила сохраняются.
+• Торговые шаблоны помогают реально принять предложение; выбранные финансовые приказы получают место до дополнительной стройки. Разговоры и сознательный блеф не создают переводов.
+• Отдельная вкладка «Летопись»: поэтический текст по подтверждённым событиям каждые 10 завершённых дней. Создаётся локально без дополнительного вызова модели.
+• Оптимизированы повторная сборка контекста и пустые предварительные проверки, без уменьшения бюджета рассуждений.
+
+Проверка: 464 автоматических теста; успешные сценарии для всех 55 типов действий; три программные кампании по 20 дней, по 2 листа летописи в каждой. Это проверка механик, не измерение интеллекта живой модели.
+
+Скачивание: Assets → Source code (zip), распаковать, install.bat, затем run.bat. Полная справка — docs/index.html.
+
+Публичная версия не содержит личных сохранений, config.json, ключей и журналов. Старые миры можно импортировать отдельно через меню миров.</pre></details></article><article class="release-card" data-assets="no" data-search="v7.0.1 живая планета 7.0.1 • исправлен явный маршрут через несколько чужих несоюзных клеток. вода, стены, гарнизоны, деньги, союзы и вассалитет проверяются движком. это вторжение с захватом/войной, не мирный транзит." id="v7-0-1"><div class="release-heading"><div><div class="release-version">7.0.1</div><h2>Живая планета 7.0.1</h2></div><time datetime="2026-10-31T14:02:43Z">Pubblicata · 2026-10-31</time></div><p class="release-summary">• Исправлен явный маршрут через несколько чужих несоюзных клеток. Вода, стены, гарнизоны, деньги, союзы и вассалитет проверяются движком. Это вторжение с захватом/войной, не мирный транзит.</p><div class="asset-list"><div class="source-only-note">Questa versione non ha un installer pubblicato. L’archivio contiene il codice di quella versione, non un gioco compilato.</div><div class="asset-row source-row"><div><strong>Archivio del codice sorgente</strong><span class="asset-file">v7.0.1.zip</span></div><a class="button alt small" href="https://codeload.github.com/TPECKA180/living-planet/zip/refs/tags/v7.0.1">Scarica</a></div></div><details class="release-notes"><summary>Dettagli della versione · Note originali della versione</summary><pre>Границы и входной контекст
+• Исправлен явный маршрут через несколько чужих несоюзных клеток. Вода, стены, гарнизоны, деньги, союзы и вассалитет проверяются движком. Это вторжение с захватом/войной, не мирный транзит.
+• Успешный вход добавляет обиду и -10 доверия пострадавшего к нарушителю, один раз в день на пару, сверх последствий войны и потери клетки. Авторазведка не вторгается.
+• Бюджет отправляемых модели фактов: 56 000 токенов. Запрашиваемое окно при обновлении — минимум 131 072; фактический предел зависит от сервера. Лимит ответа не увеличивается.
+• 455 тестов, все 55 типов действий и 60 синтетических дней прошли локально.
+
+Публичная версия без личных сохранений, настроек и журналов. Скачать чистые исходники можно через Assets → Source code (zip). Локальная копия с пользовательским миром на GitHub не публикуется.
+
+Запуск: install.bat → run.bat. Подключение LM Studio и полная справка находятся в README и docs.</pre></details></article><article class="release-card" data-assets="no" data-search="v7.0.0 живая планета 7.0 обновлён интерфейс, добавлены первый запуск с чистыми настройками, подключение lm studio из меню миров, скрытое поле api-ключа и полная локальная справка по f1." id="v7-0-0"><div class="release-heading"><div><div class="release-version">7.0.0</div><h2>Живая планета 7.0</h2></div><time datetime="2026-10-30T20:33:30Z">Pubblicata · 2026-10-30</time></div><p class="release-summary">Обновлён интерфейс, добавлены первый запуск с чистыми настройками, подключение LM Studio из меню миров, скрытое поле API-ключа и полная локальная справка по F1.</p><div class="asset-list"><div class="source-only-note">Questa versione non ha un installer pubblicato. L’archivio contiene il codice di quella versione, non un gioco compilato.</div><div class="asset-row source-row"><div><strong>Archivio del codice sorgente</strong><span class="asset-file">v7.0.0.zip</span></div><a class="button alt small" href="https://codeload.github.com/TPECKA180/living-planet/zip/refs/tags/v7.0.0">Scarica</a></div></div><details class="release-notes"><summary>Dettagli della versione · Note originali della versione</summary><pre>Чистая итоговая версия 7.0
+
+Обновлён интерфейс, добавлены первый запуск с чистыми настройками, подключение LM Studio из меню миров, скрытое поле API-ключа и полная локальная справка по F1.
+
+Включены все 55 действий, каталоги ресурсов, технологий, зданий и армий, описание дипломатии, войны, экономики, двух эпох, контекста и сохранений.
+
+Без личных сохранений, настроек, ключей, журналов и пользовательских вложений. После установки создайте свой новый мир.
+
+Проверка
+• 449 автоматических тестов; успешные сценарии для всех 55 типов действий.
+• Три новых синтетических кампании по 20 дней: обычный мир, архипелаг и эпоха II.
+• Полный GitHub Actions прогон в Windows и Linux прошёл.
+• Чистая локальная сборка проверена на первый запуск, состав файлов, SHA-256 и CRC.
+
+Синтетические кампании проверяют механики; живое качество модели зависит от выбранной LLM и оборудования.
+
+Скачать и запустить
+
+Ниже в Assets выберите Source code (zip) — GitHub сформирует архив из этой версии опубликованного кода и документации. Готового мира в нём нет.
+• Установите Python 3.12 и LM Studio.
+• Распакуйте архив и запустите install.bat, затем run.bat.
+• В LM Studio включите сервер, а в игре выберите модель через настройки. Базовый адрес:
+• Создайте новый мир. Подробности — в README и docs/SETUP.md.</pre></details></article><p id="no-releases" hidden>Nessuna versione corrispondente.</p></section><section class="portal-section release-help"><h2>Installazione e primo avvio</h2><a class="button" href="./#quick-start">Avvio rapido</a> <a class="button alt" href="help.html">Apri l’aiuto locale</a></section></main><footer><p>Living Planet 8.5.4 · TPECKA180 (ТРЕСКА180) · <a href="help.html">Guida e assistenza</a> · <a href="history.html">Cronologia del progetto</a></p></footer><script src="../portal.js"></script><script src="../releases.js"></script></body></html>

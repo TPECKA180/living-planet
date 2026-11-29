@@ -30,3 +30,6 @@
 - Put user-facing text behind stable localization IDs and keep all ten catalogs structurally in sync. Run `python tools/check_localization.py` before packaging.
 - A language change is a UI preference only. Do not write it into a world snapshot or restart the simulation/model unless a model setting also changed.
 - Do not push commits or tags as a side effect of documentation or localization generation. The existing `gitflic-sync.yml` mirrors all branches and tags on every push; review that behavior before any remote update.
+- Build the international Pages portal after `build_site.py` and `build_history.py` with `python tools/build_portal.py`, then run `python tools/check_site.py`. Keep the localized release catalogue, local help, screenshots, and license pages on Pages so ordinary reading never needs the repository website.
+- The public catalogue is intentionally limited to releases earlier than 8.6.0. Never use this site task to edit or package 8.6+ builds. Link published binary assets directly; when a release has no binary, label the tag archive as source code and do not imply it is a runnable build.
+- Release bodies remain in their original published language and are labelled as original notes. Translate the surrounding portal UI into all ten languages; do not silently replace or edit the original release history.

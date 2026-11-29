@@ -1,0 +1,58 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Living Planet 8.5.4 · 离线帮助</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#10171d;color:#dce6e8;font:16px/1.7 system-ui,Segoe UI,sans-serif}aside{position:fixed;width:276px;height:100vh;overflow:auto;padding:24px 20px;border-right:1px solid #2a3b44;background:#131e26}aside b{color:#65d6b3;letter-spacing:.08em}aside a{display:block;margin:12px 0;color:#a9bfc6;font-size:14px;text-decoration:none}aside a:hover,a{color:#72dbc0}main{margin-left:276px;padding:35px 45px;max-width:1380px}section{scroll-margin:24px;margin:0 0 32px;padding:26px 32px;background:#17232c;border:1px solid #2b3c46;border-radius:16px}h1{font-size:32px;line-height:1.25;color:#eef8f5}h2{margin-top:40px;color:#7addc0}h3{margin-top:26px}p,li{max-width:90ch}li{margin:8px 0}code{font:14px/1.7 Consolas,monospace;background:#0e1921;padding:2px 5px;border-radius:4px;color:#b9e9df}pre{padding:18px;overflow:auto;background:#0e1921;border-radius:9px}pre code{padding:0;white-space:pre}img{max-width:100%;border-radius:12px;border:1px solid #344c57}.table{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:11px 13px;border:1px solid #31444e;text-align:left;vertical-align:top}th{background:#21343e;color:#a6ead7}.hint{color:#8fa9b1;font-size:13px}.toolbar{display:flex;justify-content:flex-end;margin-bottom:16px}.toolbar select{background:#21343e;color:#dce6e8;border:1px solid #47606a;border-radius:9px;padding:10px;min-width:180px}.notice{border-left:3px solid #e0b267;padding:10px 16px;background:#222a2d;color:#ead6af}@media(max-width:850px){aside{position:relative;width:auto;height:auto;padding:20px}aside a{display:inline-block;margin:8px 12px 0 0}main{margin:0;padding:12px}section{padding:18px}h1{font-size:26px}.toolbar{justify-content:flex-start}}@media print{aside,.toolbar{display:none}main{margin:0;padding:0;max-width:none}body,section{background:white;color:black}section{border:0;break-after:page}h1,h2,h3,a{color:black}pre,code{white-space:pre-wrap;background:#eee;color:black}table{font-size:10px}}</style></head><body><p class="hint" style="margin:12px 24px"><a href="./">首页</a> · <a href="releases.html">版本与下载</a></p><aside><b>LIVING PLANET / 8.5.4</b><p class="hint">离线帮助<br>搜索：Ctrl+F · 无需互联网连接</p><a href="#doc-README">项目指南</a><a href="#doc-SETUP">安装与启动</a></aside><main><div class="toolbar"><label><span class="hint">离线帮助 · </span><select id="manual-language" aria-label="离线帮助"><option value="ru">Русский</option><option value="en">English</option><option value="es">Español</option><option value="zh-CN" selected>简体中文</option><option value="pt-BR">Português do Brasil</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="it">Italiano</option></select></label></div><p class="notice">其余技术章节目前仅提供俄语原版。 打开完整俄语手册</p><section id="doc-README"><p>Original Living Planet («Живая планета») was created by TPECKA180; original source: Living Planet project portal.</p>
+<h1>🌍 Living Planet — 自主 AI 文明模拟</h1>
+<p><strong>本地语言模型、独立国家，以及由真实决策推动的历史。</strong></p>
+<p><strong>Languages / Языки:</strong> <a href="../en/help.html">English</a> · <a href="./">Русский</a> · <a href="../es/help.html">Español</a> · <a href="../zh-CN/help.html">简体中文</a> · <a href="../pt-BR/help.html">Português (Brasil)</a> · <a href="../de/help.html">Deutsch</a> · <a href="../fr/help.html">Français</a> · <a href="../ja/help.html">日本語</a> · <a href="../ko/help.html">한국어</a> · <a href="../it/help.html">Italiano</a></p>
+<p><img alt="Living Planet interface" src="../assets/interface.png"></p>
+<p>Living Planet（《Живая планета》，意为“活的星球”）是一款大战略模拟游戏。2–6 个国家分别由本地运行的语言模型作出决策。每个国家都有自己的资源、领土、规划、外交关系和记忆。你可以创建世界，观察它们如何发展、谈判、贸易、交战并承担后果。</p>
+<h2>模拟如何运行</h2>
+<p>Python 游戏引擎会根据领土归属、资源、科技、路线和条约验证 AI 提交的结构化指令。AI 说“建造工厂”并不会凭空生成工厂；必须满足建造和支付条件。</p>
+<p>55 类行动 · 31 种资源 · 2 个时代 · 25 + 33 项科技 · 45 种工业时代建筑 · 8 类现代部队。经济系统涉及劳动力、生产链、能源、维护、补给和危机。地图支持固定种子复现、像素风近景与群岛模式。</p>
+<h2>快速开始</h2>
+<ul>
+<li>安装 Python 3.12 和 LM Studio；下载能够输出结构化 JSON 的 instruct/chat 模型，并在 <strong>Developer</strong> 页面启动服务器。</li>
+<li>通过 GitHub 的 ZIP 下载仓库，将其解压到可写目录；Windows 用户运行 <code>install.bat</code>。</li>
+<li>运行 <code>run.bat</code>，在游戏中打开 <strong>LM Studio</strong>（或按 <code>F2</code>），输入 <code>http://localhost:1234/v1</code>，刷新模型列表并选择模型。</li>
+<li>创建拥有 2–6 个国家的世界，然后点击游戏中的“单日推进”或“观察”功能（当前界面按钮为俄语）。</li>
+</ul>
+<pre><code>python -m pip install -r requirements.txt
+python main.py</code></pre>
+<p><strong>Windows 版 8.5.4 安装程序包含游戏和本地 llama.cpp 运行时。不包含模型权重、存档或 API 密钥；请另行添加 GGUF 模型。从源代码运行需要 Python 3.12。</strong></p>
+<p><img alt="Archipelago mode" src="../assets/archipelago.png"></p>
+<h2>文档与许可</h2>
+<ul>
+<li><a href="#doc-SETUP">安装与首次运行</a></li>
+<li><a href="../ru/help.html#doc-GAME_GUIDE">完整玩家手册（俄语）</a></li>
+<li><a href="../ru/help.html#doc-SCREENSHOTS">游戏截图</a></li>
+<li><a href="../license.html">许可证：免费分发并保留原作者署名</a> · <a href="../license.html">Русский перевод лицензии</a></li>
+<li><a href="releases.html">GitHub / Source</a></li>
+</ul>
+<p>完整玩家手册和技术文档目前仍以俄语为准。本页与安装指南仅为本地化入门说明，<strong>不代表游戏界面已汉化</strong>。</p>
+<p>分发或修改本项目时，必须保留原始作者信息与原仓库链接。</p></section><section id="doc-SETUP"><p>Original Living Planet («Живая планета») was created by TPECKA180; original source: Living Planet project portal.</p>
+<h1>安装与首次运行</h1>
+<p><a href="./">本地化项目介绍</a> · <a href="releases.html">GitHub</a> · <a href="#doc-SETUP">Original setup guide (Russian)</a></p>
+<h2>运行要求</h2>
+<p>安装 Python 3.12 和 LM Studio，并下载能够遵循结构化 JSON 指令的文本 instruct/chat 模型。Windows 安装脚本会在本地虚拟环境中安装 pygame 2.6.1。</p>
+<h2>Windows 安装步骤</h2>
+<ul>
+<li>通过 <strong>Code → Download ZIP</strong> 下载仓库，解压到具有写入权限的文件夹。不要直接在 ZIP 内运行。</li>
+<li>从 <a href="https://www.python.org/downloads/">python.org</a> 安装 Python 3.12，确认 Windows 的 <code>py -3.12</code> 命令可用。</li>
+<li>运行一次 <code>install.bat</code>，创建 <code>.venv</code> 并安装 Python 依赖。</li>
+<li>运行 <code>run.bat</code>，在游戏中打开 <strong>LM Studio</strong> 设置，或在世界中按 <code>F2</code>。</li>
+<li>在 LM Studio 的 <strong>Developer</strong> 页面启动服务器；游戏中填入 <code>http://localhost:1234/v1</code>。</li>
+<li>刷新模型列表并选择模型，保存设置，创建包含 2–6 个国家的世界；先推进一天确认正常后再开启连续观察。</li>
+</ul>
+<h2>手动运行 / Linux</h2>
+<pre><code>python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python main.py</code></pre>
+<h2>模型与外部服务器</h2>
+<p>兼容服务器应提供 <code>/models</code> 和 <code>/chat/completions</code>。如果服务器缺少 LM Studio 的原生 API，需要关闭严格隔离与服务器上下文窗口管理。使用远程服务器时，游戏数据可能发送到该服务器。</p>
+<p><strong>Windows 版 8.5.4 安装程序包含游戏和本地 llama.cpp 运行时。不包含模型权重、存档或 API 密钥；请另行添加 GGUF 模型。从源代码运行需要 Python 3.12。</strong></p>
+<h2>更多帮助</h2>
+<ul>
+<li><a href="https://lmstudio.ai/docs/developer/core/server">LM Studio server documentation</a></li>
+<li><a href="../ru/help.html#doc-GAME_GUIDE">Full game guide (Russian)</a></li>
+<li><a href="../ru/help.html#doc-TROUBLESHOOTING">Troubleshooting (Russian)</a></li>
+<li><a href="../license.html">Official license</a> · <a href="../license.html">Русский перевод</a></li>
+</ul></section></main><script>document.getElementById("manual-language").addEventListener("change",e=>{location.href="../"+e.target.value+"/help.html"});</script></body></html>
