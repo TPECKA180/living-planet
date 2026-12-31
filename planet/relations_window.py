@@ -47,7 +47,7 @@ class RelationsView:
         if font_path:self.heading.set_bold(True)
         self.tab=0; self.scroll=0; self.buttons=[]; self.max_scroll=0
         self.forecast=None; self.forecast_world=None
-        pg.display.set_caption(f"{self.i18n.t('interface.app_title')} v8.5.4 · {self.t('relations_title')} · {world.state(sid).name}")
+        pg.display.set_caption(f"{self.i18n.t('interface.app_title')} v8.6.0 · {self.t('relations_title')} · {world.state(sid).name}")
 
     def t(self,key,**values): return self.i18n.t('game.window.'+key,**values)
     def resource_name(self,key): return self.i18n.t('game.resource.'+str(key),default=RESOURCE_NAMES.get(key,key))

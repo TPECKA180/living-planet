@@ -18,7 +18,7 @@
     "status_industry_started": "Открыта расширенная экономика: {name}.",
     "status_relations_open": "Окно отношений этой страны уже открыто.",
     "status_relations_started": "Открыто отдельное окно отношений: {name}.",
-    "status_need_model": "Поместите GGUF-модель в models и выберите её в «Модели · F2».",
+    "status_need_model": "Выберите модель в F2.",
     "status_model_loading": "Подождите: локальная модель ещё загружается.",
     "status_model_pause": "Пауза вступит в силу после ответа модели.",
     "status_settings_closed": "Настройки закрыты.",

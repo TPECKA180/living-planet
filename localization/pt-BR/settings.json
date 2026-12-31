@@ -33,6 +33,16 @@
     "console_off": "FLUXO DO MODELO: DESATIVADO",
     "console_note": "O console separado mostra a geração e o fluxo de raciocínio disponível.",
     "gpu_note": "0 camadas de GPU usa a CPU. Mantenha 99 para uma RTX 3060.",
-    "restart_note": "Trocar o modelo reinicia o mecanismo local."
+    "restart_note": "Trocar o modelo reinicia o mecanismo local.",
+    "remote_models": "Rede",
+    "model_id": "ID do modelo",
+    "session_key": "Chave API · sessão atual",
+    "providers": "PROVEDORES",
+    "probe": "Testar conexão",
+    "checking": "Testando…",
+    "probe_ok": "Resposta recebida. Salve.",
+    "probe_error": "Erro de conexão.",
+    "remote_note": "O servidor recebe dados do país ativo. O teste envia só “Reply with OK”.",
+    "remote_ready": "Modo de rede. Teste com F2."
   }
 }

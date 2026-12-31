@@ -8,10 +8,11 @@ from .saves import WorldLibrary, WorldLock
 
 def choose_world(app_root,config,screenshot=None):
     app_root=Path(app_root)
+    from .configuration import save_config
     from .localization import LANGUAGES, Localization
     detected=Localization(app_root).language
     selected_language=config.get('language') if config.get('language') in LANGUAGES else detected
-    dialog=Dialog(Localization(app_root,selected_language).t('interface.app_title')+' · v8.5.4',(1120,820),selected_language); pg=dialog.pg
+    dialog=Dialog(Localization(app_root,selected_language).t('interface.app_title')+' · v8.6.0',(1120,820),selected_language); pg=dialog.pg
     path=Path(config.get('saves_directory','saves'))
     if not path.is_absolute(): path=app_root/path
     dialog.field('directory',dialog.i18n.t('launcher.directory'),str(path.resolve()),(34,108,850,36))
@@ -35,7 +36,7 @@ def choose_world(app_root,config,screenshot=None):
         world,store=chosen; lock=WorldLock(store.path.parent)
         try:
             config['saves_directory']=str(library.root); config['states']=len(world.states)
-            (app_root/'config.json').write_text(json.dumps(config,ensure_ascii=False,indent=2),encoding='utf-8')
+            save_config(app_root, config)
         except Exception: lock.close(); raise
         store.session_lock=lock; pg.quit(); return chosen
     while True:
@@ -46,7 +47,7 @@ def choose_world(app_root,config,screenshot=None):
                     codes=list(LANGUAGES); selected_language=codes[(codes.index(selected_language)+1)%len(codes)]
                     config['language']=selected_language; dialog.i18n.set_language(selected_language)
                     dialog.set_fonts()
-                    dialog.pg.display.set_caption(dialog.i18n.t('interface.app_title')+' · v8.5.4')
+                    dialog.pg.display.set_caption(dialog.i18n.t('interface.app_title')+' · v8.6.0')
                     labels={'directory':'directory','name':'world_name','count':'state_count','seed':'seed','import':'import_path'}
                     for key,label in labels.items():dialog.fields[key]['label']=dialog.i18n.t('launcher.'+label)
                     if dialog.fields['name']['value']==default_world_name:
@@ -56,7 +57,7 @@ def choose_world(app_root,config,screenshot=None):
                         if entry.get('legacy'):
                             entry['name']=dialog.i18n.t('launcher.legacy_world')
                     dialog.notice=dialog.i18n.t('launcher.welcome_note')
-                    (app_root/'config.json').write_text(json.dumps(config,ensure_ascii=False,indent=2),encoding='utf-8')
+                    save_config(app_root, config)
                 elif action=='directory':
                     library=WorldLibrary(dialog.fields['directory']['value'].strip(),config); refresh()
                     dialog.notice=dialog.i18n.t('launcher.folder_selected',path=library.root)

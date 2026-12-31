@@ -48,7 +48,7 @@ class LiveStreamTests(unittest.TestCase):
         config = dict(runtime_patch='8.5.3', stream=False, context_window=262144,
                       input_tokens=72000, max_tokens=56000, model='private.gguf')
         self.assertTrue(upgrade_config(config))
-        self.assertEqual(config['runtime_patch'], '8.5.4')
+        self.assertEqual(config['runtime_patch'], '8.6.0')
         self.assertTrue(config['stream'])
         self.assertEqual(config['model'], 'private.gguf')
         self.assertEqual(config['context_window'], 262144)

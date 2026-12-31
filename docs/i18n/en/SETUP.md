@@ -4,37 +4,15 @@ Original Living Planet («Живая планета») was created by TPECKA180;
 
 [Localized project overview](README.md) · [GitHub](https://github.com/TPECKA180/living-planet) · [Original setup guide (Russian)](../../SETUP.md)
 
-## Requirements
+## Living Planet 8.6.0 · Models and context
 
-Install Python 3.12 and LM Studio, then download a text instruct/chat model that can follow structured JSON instructions. The Windows scripts install pygame 2.6.1 in a local virtual environment.
+[SETUPGAME.exe](https://github.com/TPECKA180/living-planet/releases/download/v8.6.0/SETUPGAME.exe) · [ZIP](https://github.com/TPECKA180/living-planet/releases/download/v8.6.0/LivingPlanet-8.6.0-Portable.zip)
 
-## Windows setup
+- **F2 → LOCAL MODELS** · `models/*.gguf` → **Save**
+- **F2 → Network** · Select a provider or enter an IP and port. Use the exact model ID and your API key if required. `192.168.1.10:11434` → **Test connection** → **Save**
 
-1. Download the repository using **Code → Download ZIP** and extract it to a writable folder. Do not run it inside the ZIP.
-2. Install Python 3.12 from [python.org](https://www.python.org/downloads/). Make sure the Windows `py -3.12` launcher works.
-3. Run `install.bat` once. It creates `.venv` and installs the Python dependency.
-4. Run `run.bat`. Open the **LM Studio** settings or press `F2` in the world.
-5. In LM Studio, open **Developer**, start the local server, then use `http://localhost:1234/v1` in the game.
-6. Refresh the list, select a model, save settings, create a 2–6-country world and execute one day before enabling continuous observation.
+The server receives active nation data. The test only sends “Reply with OK”. API key · session only.
 
-## Manual / Linux launch
+## Python 3.12
 
-```bash
-python3.12 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python main.py
-```
-
-## Models and external servers
-
-A compatible server must support `/models` and `/chat/completions`. For a server other than LM Studio, native model load/unload checks may not work; disable strict isolation and server context-window control when using an OpenAI-compatible server without the LM Studio native API. A remote endpoint can receive game data, unlike local-only operation.
-
-**The Windows 8.5.4 installer includes the game and a local llama.cpp runtime. Model weights, saves and API keys are not included; add a GGUF model separately. Source launches require Python 3.12.**
-
-## Further help
-
-- [LM Studio server documentation](https://lmstudio.ai/docs/developer/core/server)
-- [Full game guide (Russian)](../../GAME_GUIDE.md)
-- [Troubleshooting (Russian)](../../TROUBLESHOOTING.md)
-- [Official license](../../../LICENSE) · [Русский перевод](../../../LICENSE.ru.md)
+`python -m pip install -r requirements.txt` → `python main.py`

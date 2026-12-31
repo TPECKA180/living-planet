@@ -18,17 +18,17 @@ Il motore Python verifica gli ordini strutturati dell'IA in base a proprietà, r
 
 ## Avvio rapido
 
-1. Installa Python 3.12 e LM Studio. Scarica un modello instruct/chat che supporti JSON strutturato e avvia il server in **Developer**.
-2. Scarica il repository come ZIP, estrailo in una cartella scrivibile ed esegui `install.bat` su Windows.
-3. Avvia `run.bat`, apri **LM Studio** (o `F2`), inserisci `http://localhost:1234/v1`, aggiorna l'elenco e scegli un modello.
-4. Crea un mondo con 2–6 stati e avanza di un giorno oppure attiva l'osservazione (l'interfaccia attuale è in russo).
+## Living Planet 8.6.0 · Modelli e contesto
 
-```bash
-python -m pip install -r requirements.txt
-python main.py
-```
+[SETUPGAME.exe](https://github.com/TPECKA180/living-planet/releases/download/v8.6.0/SETUPGAME.exe) · [ZIP](https://github.com/TPECKA180/living-planet/releases/download/v8.6.0/LivingPlanet-8.6.0-Portable.zip)
 
-**Il programma di installazione Windows 8.5.4 include il gioco e il runtime locale llama.cpp. Pesi, salvataggi e chiavi API non sono inclusi; aggiungi un modello GGUF separatamente. Per avviare il codice sorgente serve Python 3.12.**
+- **F2 → MODELLI LOCALI** · `models/*.gguf` → **Salva**
+- **F2 → Rete** · Scegli un fornitore o inserisci IP e porta, ID del modello e chiave se richiesta. `192.168.1.10:11434` → **Prova connessione** → **Salva**
+
+Il server riceve i dati del paese attivo. Il test invia solo «Reply with OK». Chiave API · sessione corrente.
+
+
+**Il programma di installazione Windows 8.6.0 include il gioco e il runtime locale llama.cpp. Pesi, salvataggi e chiavi API non sono inclusi; aggiungi un modello GGUF separatamente. Per avviare il codice sorgente serve Python 3.12.**
 
 ![Archipelago mode](../../assets/archipelago.png)
 

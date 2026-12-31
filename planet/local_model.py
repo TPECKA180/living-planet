@@ -41,6 +41,8 @@ class LocalModelRuntime:
                       if path.is_file() and path.suffix.lower() == '.gguf')
 
     def ready(self):
+        if getattr(self, 'remote', False):
+            return True
         if not self.process or self.process.poll() is not None:
             return False
         port = getattr(self, '_port', 32124)
@@ -53,6 +55,12 @@ class LocalModelRuntime:
 
     def start(self, config):
         self.stop()
+        self.remote = config.get('model_source') == 'remote'
+        if self.remote:
+            from .localization import Localization
+            return Localization(self.root, config.get('language', 'ru')).t('settings.remote_ready')
+        config['host'] = f"http://127.0.0.1:{int(config.get('local_port', 32124))}/v1"
+        config['api_key'] = ''
         name = str(config.get('model', '')).strip()
         if not name:
             return 'Положите модель GGUF в папку models и выберите её в настройках.'
@@ -92,11 +100,10 @@ class LocalModelRuntime:
         self._monitor_stop.clear()
         self._monitor_thread=threading.Thread(target=self._watch_log,args=(log_dir/'local-model.log',log_offset),daemon=True)
         self._monitor_thread.start()
-        config['host'] = f'http://127.0.0.1:{port}/v1'
-        config['api_key'] = ''
         return 'Загружается локальная модель…'
 
     def stop(self):
+        self.remote = False
         self._monitor_stop.set()
         process = self.process
         self.process = None

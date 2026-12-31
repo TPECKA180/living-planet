@@ -28,7 +28,11 @@ def check(root=ROOT):
             if rel!='SETUPGAME.exe':errors.append('Unexpected executable: '+rel)
             continue
         if path.suffix in ('.png','.ico'):
-            if rel not in {'docs/assets/'+name+'.png' for name in ('interface','world','archipelago','closeup','construction','technology','relations','industry','factories','trade','history','living-planet-logo','models','streaming')} and rel!='docs/assets/living-planet.ico':errors.append('Unexpected image: '+rel)
+            if rel.startswith('site/assets/') and (root/'docs/assets'/path.name).is_file():
+                if path.read_bytes() != (root/'docs/assets'/path.name).read_bytes():
+                    errors.append('Stale site image: '+rel)
+                continue
+            if rel not in {'docs/assets/'+name+'.png' for name in ('interface','world','archipelago','closeup','construction','technology','relations','industry','factories','trade','history','living-planet-logo','models','streaming','network')} and rel!='docs/assets/living-planet.ico':errors.append('Unexpected image: '+rel)
             continue
         if path.suffix=='.otf':
             if rel not in {'localization/fonts/NotoSansCJKsc-Regular.otf','localization/fonts/NotoSansCJKjp-Regular.otf','localization/fonts/NotoSansCJKkr-Regular.otf'}:errors.append('Unexpected font: '+rel)

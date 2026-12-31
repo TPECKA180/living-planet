@@ -168,7 +168,7 @@ def settings(config):
 class App:
     def __init__(self,world,store,config,local_runtime=None,startup_status=''):
         import pygame as pg
-        self.pg=pg; pg.init(); self.i18n=Localization(ROOT,config.get('language','en')); pg.display.set_caption(self.i18n.t('interface.app_title')+' · v8.5.4')
+        self.pg=pg; pg.init(); self.i18n=Localization(ROOT,config.get('language','en')); pg.display.set_caption(self.i18n.t('interface.app_title')+' · v8.6.0')
         self.screen=pg.display.set_mode((1440,900),pg.RESIZABLE)
         icon_path=(ROOT/'assets/living-planet-logo.png') if getattr(sys,'frozen',False) else (ROOT/'docs/assets/living-planet-logo.png')
         try: pg.display.set_icon(pg.image.load(str(icon_path)))
@@ -351,7 +351,7 @@ class App:
             elif self.local_runtime.process and self.local_runtime.process.poll() is not None:
                 self.model_loading=False;self.status='Не удалось загрузить модель. Подробности в logs/local-model.log.'
         self.text(self.i18n.t('interface.app_title'),28,21,font=self.title)
-        self.text('8.5.4  /  '+self.i18n.t('interface.subtitle'),30,62,MUTED,self.small)
+        self.text('8.6.0  /  '+self.i18n.t('interface.subtitle'),30,62,MUTED,self.small)
         self.text(self.i18n.t('interface.day',day=self.world.day),width-195,24,ACCENT,self.medium)
         phase_key={'idle':'phase_idle','planning':'phase_planning','resolution':'phase_resolution','preparing':'phase_preparing','manager':'phase_manager'}[self.world.phase]
         phase_args={'cursor':self.world.cursor,'total':len(self.world.states)} if self.world.phase=='planning' else {}
@@ -660,6 +660,14 @@ class App:
             if not self.config.get('model') and not all(self.config.get('state_models',{}).get(s.id) for s in self.world.states if not s.eliminated):
                 self.running=False;self.status=self.i18n.t('interface.status_need_model');return
             local_runtime=getattr(self,'local_runtime',None)
+            if self.config.get('model_source') == 'remote':
+                from planet.network import connection
+                try:
+                    connection(self.config['host'], self.config['model'], self.config.get('api_key', ''))
+                except ValueError as exc:
+                    self.running=False
+                    self.status=f'F2 · {exc}'
+                    return
             if local_runtime and not local_runtime.ready():
                 self.running=False;self.status=self.i18n.t('interface.status_model_loading');return
         if action.startswith('bottom:'):
@@ -673,22 +681,27 @@ class App:
         elif action=='settings':
             if self.runner.busy: self.status=self.i18n.t('interface.status_model_pause'); self.running=False; return
             was_running=self.running; old_language=self.config.get('language','en'); old_size=self.screen.get_size()
-            runtime_before=tuple(self.config.get(k) for k in ('model','context_window','max_tokens','input_tokens','context_map_cells','gpu_layers'))
+            runtime_before=tuple(self.config.get(k) for k in ('model_source','host','api_key','model','context_window','max_tokens','input_tokens','context_map_cells','gpu_layers'))
             changed=settings(self.config)
             self.i18n.set_language(self.config.get('language','en'))
             self.set_fonts()
             self.screen=self.pg.display.set_mode(old_size,self.pg.RESIZABLE)
-            self.pg.display.set_caption(self.i18n.t('interface.app_title')+' · v8.5.4')
-            runtime_after=tuple(self.config.get(k) for k in ('model','context_window','max_tokens','input_tokens','context_map_cells','gpu_layers'))
+            self.pg.display.set_caption(self.i18n.t('interface.app_title')+' · v8.6.0')
+            runtime_after=tuple(self.config.get(k) for k in ('model_source','host','api_key','model','context_window','max_tokens','input_tokens','context_map_cells','gpu_layers'))
             runtime_changed=runtime_before!=runtime_after
             if changed:
                 language_changed=old_language!=self.config.get('language','en')
                 settings_status=self.i18n.t('settings.language_saved') if language_changed and not runtime_changed else self.i18n.t('settings.saved')
                 if self.local_runtime and runtime_changed:
+                    from planet.configuration import save_config
                     settings_status=self.local_runtime.start(self.config)
+                    self.runner.brain = Brain(self.config, observer=self.runner.observe)
+                    from planet.integrations import LLMAdapter
+                    self.runner.ai = LLMAdapter(self.runner.brain)
+                    self.tokens_per_second = self.prompt_tokens_per_second = 0.0
                     self.model_loading=settings_status.startswith('Загружается')
                     self.runtime_poll_at=0
-                    (ROOT/'config.json').write_text(json.dumps(self.config,ensure_ascii=False,indent=2),encoding='utf-8')
+                    save_config(ROOT, self.config)
                 enabled=self.config.get('external_console',True)
                 if not enabled: self.runner.console.close()
                 self.runner.console.enabled=enabled
@@ -839,10 +852,10 @@ def main():
     parser.add_argument('--screenshot',help='Отрисовать один кадр и выйти')
     parser.add_argument('--check',action='store_true',help='Проверить локальные модели')
     args=parser.parse_args()
-    from planet.configuration import load_config
+    from planet.configuration import load_config, save_config
     config=load_config(ROOT)
     from planet.runtime_config import upgrade_config
-    if upgrade_config(config):(ROOT/'config.json').write_text(json.dumps(config,ensure_ascii=False,indent=2),encoding='utf-8')
+    if upgrade_config(config):save_config(ROOT, config)
     config.setdefault('review_relations',True)
     config.setdefault('deep_strategy',True)
     config.setdefault('structured_reviews',True)
@@ -855,6 +868,11 @@ def main():
     from planet.local_model import LocalModelRuntime
     local_runtime=LocalModelRuntime(ROOT)
     if args.check:
+        if config.get('model_source') == 'remote':
+            from planet.network import probe
+            probe(config)
+            print('OK')
+            return
         print('\n'.join(local_runtime.models()) or 'В папке models пока нет GGUF-моделей.'); return
     if args.screenshot:
         import tempfile
@@ -867,7 +885,7 @@ def main():
         if selected is None: break
         world,store=selected; config['states']=len(world.states)
         startup_status=local_runtime.start(config)
-        (ROOT/'config.json').write_text(json.dumps(config,ensure_ascii=False,indent=2),encoding='utf-8')
+        save_config(ROOT, config)
         try: switch=App(world,store,config,local_runtime,startup_status).loop()
         finally: store.session_lock.close()
         if not switch: break

@@ -18,17 +18,17 @@ Python 游戏引擎会根据领土归属、资源、科技、路线和条约验�
 
 ## 快速开始
 
-1. 安装 Python 3.12 和 LM Studio；下载能够输出结构化 JSON 的 instruct/chat 模型，并在 **Developer** 页面启动服务器。
-2. 通过 GitHub 的 ZIP 下载仓库，将其解压到可写目录；Windows 用户运行 `install.bat`。
-3. 运行 `run.bat`，在游戏中打开 **LM Studio**（或按 `F2`），输入 `http://localhost:1234/v1`，刷新模型列表并选择模型。
-4. 创建拥有 2–6 个国家的世界，然后点击游戏中的“单日推进”或“观察”功能（当前界面按钮为俄语）。
+## Living Planet 8.6.0 · 模型与上下文
 
-```bash
-python -m pip install -r requirements.txt
-python main.py
-```
+[SETUPGAME.exe](https://github.com/TPECKA180/living-planet/releases/download/v8.6.0/SETUPGAME.exe) · [ZIP](https://github.com/TPECKA180/living-planet/releases/download/v8.6.0/LivingPlanet-8.6.0-Portable.zip)
 
-**Windows 版 8.5.4 安装程序包含游戏和本地 llama.cpp 运行时。不包含模型权重、存档或 API 密钥；请另行添加 GGUF 模型。从源代码运行需要 Python 3.12。**
+- **F2 → 本地模型** · `models/*.gguf` → **保存**
+- **F2 → 网络** · 选择服务商或输入 IP 与端口，填写模型 ID 和所需的密钥。 `192.168.1.10:11434` → **测试连接** → **保存**
+
+服务器会收到当前国家的数据。测试仅发送“Reply with OK”。 API 密钥 · 仅本次会话.
+
+
+**Windows 版 8.6.0 安装程序包含游戏和本地 llama.cpp 运行时。不包含模型权重、存档或 API 密钥；请另行添加 GGUF 模型。从源代码运行需要 Python 3.12。**
 
 ![Archipelago mode](../../assets/archipelago.png)
 

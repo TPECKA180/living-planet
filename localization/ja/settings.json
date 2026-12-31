@@ -33,6 +33,16 @@
     "console_off": "モデルストリーム：オフ",
     "console_note": "別のコンソールに生成状況と利用可能な推論出力を表示します。",
     "gpu_note": "GPU レイヤー 0 は CPU を使用します。RTX 3060 では 99 を推奨。",
-    "restart_note": "モデルを変更するとローカルエンジンが再起動します。"
+    "restart_note": "モデルを変更するとローカルエンジンが再起動します。",
+    "remote_models": "ネットワーク",
+    "model_id": "モデル ID",
+    "session_key": "API キー · 今回のみ",
+    "providers": "プロバイダー",
+    "probe": "接続テスト",
+    "checking": "確認中…",
+    "probe_ok": "応答を受信しました。保存してください。",
+    "probe_error": "接続エラー。",
+    "remote_note": "サーバーに現在の国のデータを送信します。テストでは「Reply with OK」のみ送信します。",
+    "remote_ready": "ネットワークモード。F2 で確認。"
   }
 }

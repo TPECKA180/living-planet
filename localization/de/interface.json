@@ -18,7 +18,7 @@
     "status_industry_started": "Erweiterte Wirtschaft für {name} geöffnet.",
     "status_relations_open": "Das Beziehungsfenster dieses Staates ist bereits geöffnet.",
     "status_relations_started": "Eigenes Beziehungsfenster für {name} geöffnet.",
-    "status_need_model": "GGUF-Modell in models ablegen und unter Modelle · F2 auswählen.",
+    "status_need_model": "F2 · Modell-ID",
     "status_model_loading": "Bitte warten: Das lokale Modell wird noch geladen.",
     "status_model_pause": "Die Pause greift nach der Antwort des Modells.",
     "status_settings_closed": "Einstellungen geschlossen.",

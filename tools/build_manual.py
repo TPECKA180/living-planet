@@ -4,7 +4,7 @@ import html
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "8.5.4"
+VERSION = "8.6.0"
 DOCUMENTS = [
     "README.md", "docs/SCREENSHOTS.md", "docs/SETUP.md", "docs/GAME_GUIDE.md",
     "docs/ACTIONS.md", "docs/CATALOGS.md", "docs/CONFIGURATION.md", "docs/LIMITS.md",

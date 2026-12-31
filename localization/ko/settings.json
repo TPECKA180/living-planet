@@ -33,6 +33,16 @@
     "console_off": "모델 스트림: 끔",
     "console_note": "별도 콘솔에서 생성 과정과 사용 가능한 추론 출력을 보여 줍니다.",
     "gpu_note": "GPU 레이어 0은 CPU를 사용합니다. RTX 3060은 99를 권장합니다.",
-    "restart_note": "모델을 바꾸면 로컬 엔진이 다시 시작됩니다."
+    "restart_note": "모델을 바꾸면 로컬 엔진이 다시 시작됩니다.",
+    "remote_models": "네트워크",
+    "model_id": "모델 ID",
+    "session_key": "API 키 · 현재 세션만",
+    "providers": "제공업체",
+    "probe": "연결 테스트",
+    "checking": "확인 중…",
+    "probe_ok": "응답을 받았습니다. 저장하세요.",
+    "probe_error": "연결 오류.",
+    "remote_note": "서버에 현재 국가의 데이터를 보냅니다. 테스트는 “Reply with OK”만 보냅니다.",
+    "remote_ready": "네트워크 모드. F2로 테스트하세요."
   }
 }

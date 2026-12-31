@@ -45,6 +45,7 @@ class Dialog:
     def draw_fields(self):
         pg=self.pg
         for key,f in self.fields.items():
+            if f.get('hidden'): continue
             r=f['rect']; self.label(f['label'],r.x,r.y-23,MUTED,self.small)
             self.panel(r,(31,47,55) if key==self.active else (27,38,48))
             clip=r.inflate(-14,-6); self.screen.set_clip(clip)
@@ -92,7 +93,7 @@ class Dialog:
         for event in pg.event.get():
             if event.type==pg.QUIT: actions.append('cancel')
             elif event.type==pg.MOUSEBUTTONDOWN and event.button==1:
-                hit=next((key for key,f in self.fields.items() if f['rect'].collidepoint(event.pos)),None)
+                hit=next((key for key,f in self.fields.items() if not f.get('hidden') and f['rect'].collidepoint(event.pos)),None)
                 if hit is not None: self.focus(hit)
                 else:
                     action=next((a for rect,a in self.buttons if rect.collidepoint(event.pos)),None)
@@ -101,7 +102,7 @@ class Dialog:
             elif event.type==pg.KEYDOWN:
                 if event.key==pg.K_ESCAPE: actions.append('cancel'); continue
                 if event.key==pg.K_TAB:
-                    keys=list(self.fields)
+                    keys=[k for k in self.fields if not self.fields[k].get('hidden')]
                     if keys: self.focus(keys[(keys.index(self.active)+1)%len(keys)] if self.active in keys else keys[0])
                     continue
                 if self.active is None: continue
@@ -130,25 +131,95 @@ class Dialog:
 
 def edit_settings(app_root,config,screenshot=None):
     from .local_model import LocalModelRuntime
+    from .configuration import save_config
     from .localization import LANGUAGES, Localization
     detected=Localization(app_root).language
     selected_language=config.get('language') if config.get('language') in LANGUAGES else detected
     dialog=Dialog(Localization(app_root,selected_language).t('settings.settings_title')+' · Living Planet',(1120,880),selected_language); pg=dialog.pg
+    from .network import PROVIDERS, connection, probe
+    from concurrent.futures import ThreadPoolExecutor
     runtime=LocalModelRuntime(app_root); models=runtime.models()
-    selected=next((i for i,name in enumerate(models) if name==config.get('model') or Path(name).stem==config.get('model')),0)
-    empty_models=dialog.i18n.t('settings.model_empty')
-    dialog.field('model',dialog.i18n.t('settings.model_label'),models[selected] if models else empty_models,(34,118,620,38))
+    remote = config.get('model_source') == 'remote'
+    local_value = config.get('local_model', '') if remote else config.get('model', '')
+    t = lambda key: dialog.i18n.t('settings.' + key)
+    pending = None
+    selected=next((i for i,name in enumerate(models) if name==local_value or Path(name).stem==local_value),0)
+
     number_fields=[('context_window','context_window',262144),('max_tokens','max_tokens',196608),
                    ('input_tokens','input_tokens',12000),('context_map_cells','map_cells',4096),
                    ('gpu_layers','gpu_layers',99)]
     for i,(key,label,default) in enumerate(number_fields):
         dialog.field(key,dialog.i18n.t('settings.'+label),config.get(key,default),(34+(i%2)*300,226+(i//2)*70,260,38))
+    local_limits = config.get('local_limits', {key: config.get(key, default) for key, _, default in number_fields})
+
+    def select_mode(network):
+        nonlocal remote
+        if network != remote:
+            for key, _, default in number_fields:
+                field = dialog.fields[key]
+                field['value'] = str((config if network else local_limits).get(key, default))
+            if network and config.get('model_source') != 'remote':
+                dialog.fields['context_window']['value'] = '32768'
+                dialog.fields['max_tokens']['value'] = '4096'
+                dialog.fields['input_tokens']['value'] = '12000'
+        remote = network
+        dialog.fields['gpu_layers']['hidden'] = remote
+        dialog.active = None
+        for key in ('host', 'api_key'):
+            dialog.fields.pop(key, None)
+        if remote:
+            address = config['host'] if config.get('model_source') == 'remote' else 'http://192.168.1.10:11434/v1'
+            value = config.get('model', '') if config.get('model_source') == 'remote' else ''
+            key = config.get('api_key', '') if config.get('model_source') == 'remote' else ''
+            dialog.fields.pop('model', None)
+            dialog.field('host', 'IP:port / URL', address, (34,116,580,38))
+            dialog.field('model', t('model_id'), value, (34,186,580,38))
+            dialog.field('api_key', t('session_key'), key, (34,256,580,38), secret=True)
+        else:
+            dialog.field('model', t('model_label'), models[selected] if models else t('model_empty'), (34,118,580,38))
+        for i, (key, _, _) in enumerate(number_fields):
+            dialog.fields[key]['rect'].y = (344 if remote else 226) + (i//2)*70
+        dialog.fields = dict(sorted(dialog.fields.items(), key=lambda item:item[1]['rect'].y))
+        dialog.notice = '' if remote else t('offline_note' if models else 'missing_model')
+
+    def network_settings():
+        fields = dialog.fields
+        return connection(fields['host']['value'], fields['model']['value'],
+                          fields['api_key']['value'])
+
+    select_mode(remote)
+
+    previous_host = dialog.fields['host']['value'] if remote else None
     console=config.get('external_console',True)
-    dialog.notice=dialog.i18n.t('settings.offline_note') if models else dialog.i18n.t('settings.missing_model')
     clock=pg.time.Clock()
     while True:
-        for action in dialog.events():
+        actions = dialog.events()
+        if remote and previous_host != dialog.fields['host']['value']:
+            dialog.fields['api_key']['value'] = ''
+            previous_host = dialog.fields['host']['value']
+        for action in actions:
             if action=='cancel': return False
+            elif action in ('local', 'remote') and (action == 'remote') != remote:
+                select_mode(action == 'remote')
+                previous_host = dialog.fields['host']['value'] if remote else None
+            elif action.startswith('preset:') and remote:
+                address = list(PROVIDERS.values())[int(action.split(':')[1])]
+                if address != dialog.fields['host']['value']:
+                    previous_host = address
+                    dialog.fields['host']['value'] = address
+                    dialog.fields['api_key']['value'] = ''
+                    dialog.fields['model']['value'] = ''
+                dialog.focus('model')
+            elif action == 'probe' and remote and pending is None:
+                try:
+                    settings = network_settings()
+                    pool = ThreadPoolExecutor(max_workers=1)
+                    checked = settings
+                    pending = pool.submit(probe, settings)
+                    pool.shutdown(wait=False)
+                    dialog.notice = t('checking')
+                except ValueError as exc:
+                    dialog.notice = str(exc)
             elif action=='language':
                 codes=list(LANGUAGES); selected_language=codes[(codes.index(selected_language)+1)%len(codes)]
                 dialog.i18n.set_language(selected_language)
@@ -156,15 +227,19 @@ def edit_settings(app_root,config,screenshot=None):
                 pg.display.set_caption(dialog.i18n.t('settings.settings_title')+' · Living Planet')
                 labels={'model':'model_label','context_window':'context_window','max_tokens':'max_tokens','input_tokens':'input_tokens','context_map_cells':'map_cells','gpu_layers':'gpu_layers'}
                 for key,label in labels.items():dialog.fields[key]['label']=dialog.i18n.t('settings.'+label)
-                if not models:dialog.fields['model']['value']=dialog.i18n.t('settings.model_empty')
-                dialog.notice=dialog.i18n.t('settings.offline_note' if models else 'settings.missing_model')
+                if remote:
+                    dialog.fields['model']['label'] = t('model_id')
+                    dialog.fields['api_key']['label'] = t('session_key')
+                elif not models:dialog.fields['model']['value']=dialog.i18n.t('settings.model_empty')
+                dialog.notice='' if remote else t('offline_note' if models else 'missing_model')
             elif action.startswith('model:'):
                 dialog.fields['model']['value']=models[int(action.split(':')[1])]; dialog.focus('model')
             elif action=='console': console=not console
             elif action=='save':
                 try:
                     value=dialog.fields['model']['value'].strip()
-                    if not models:value=''
+                    if remote: settings = network_settings()
+                    elif not models:value=''
                     elif value not in models: raise ValueError(dialog.i18n.t('settings.invalid_model'))
                     nums={key:int(dialog.fields[key]['value']) for key,_,_ in number_fields}
                     if not 16384<=nums['context_window']<=262144: raise ValueError(dialog.i18n.t('settings.range_context'))
@@ -174,25 +249,51 @@ def edit_settings(app_root,config,screenshot=None):
                     if not 0<=nums['gpu_layers']<=999: raise ValueError(dialog.i18n.t('settings.range_gpu'))
                     updated=copy.deepcopy(config); updated.update(nums)
                     updated.update(model=value,external_console=console,language=selected_language)
-                    if value != config.get('model',''):
-                        updated.update(manager_model='',api_key='',manage_model_context=False,strict_state_isolation=False)
-                    (Path(app_root)/'config.json').write_text(json.dumps(updated,ensure_ascii=False,indent=2),encoding='utf-8')
+                    if remote:
+                        if config.get('model_source') != 'remote':
+                            updated['local_model'] = config.get('model', '')
+                            updated['local_limits'] = local_limits
+                        updated.update(settings)
+                        updated['stream'] = True
+                    else:
+                        updated.pop('local_limits', None)
+                        updated.update(model_source='local', api_key='',
+                                       host=f"http://127.0.0.1:{updated.get('local_port',32124)}/v1")
+                    if any(updated.get(k) != config.get(k) for k in ('model','host','model_source')):
+                        updated.update(manager_model='',state_models={},manage_model_context=False,strict_state_isolation=False)
+                    save_config(Path(app_root), updated)
                     config.clear(); config.update(updated); return True
                 except Exception as exc: dialog.notice=str(exc)
+        if pending and pending.done():
+            try:
+                pending.result()
+                if remote and checked == network_settings():
+                    dialog.notice = t('probe_ok')
+            except Exception as exc:
+                if remote:
+                    dialog.notice = t('probe_error') + ' ' + str(exc)[:160]
+            pending = None
         dialog.screen.fill(BG); dialog.buttons=[]
-        dialog.label(dialog.i18n.t('settings.local_models'),34,22,font=dialog.title_font)
+        dialog.button(t('local_models'), (34,20,280,36), 'local', not remote)
+        dialog.button(t('remote_models'), (324,20,290,36), 'remote', remote)
         dialog.button(dialog.i18n.t('settings.language_select')+': '+dialog.i18n.language_name,(680,640,410,34),'language')
-        dialog.label(dialog.i18n.t('settings.models_offline'),34,59,MUTED,dialog.small)
+        dialog.label(t('remote_note' if remote else 'models_offline'),34,61,TEXT if remote else MUTED,dialog.small)
         dialog.draw_fields()
         dialog.panel((650,94,440,520))
-        dialog.label(dialog.i18n.t('settings.models_found'),670,112,ACCENT,dialog.small)
-        for i,model in enumerate(models[:10]):
-            dialog.button(model,(670,148+i*39,400,34),f'model:{i}',model==dialog.fields['model']['value'])
-        if not models: dialog.label(dialog.i18n.t('settings.no_gguf'),670,158,MUTED,dialog.small)
-        dialog.button(dialog.i18n.t('settings.console_on' if console else 'settings.console_off'),(34,596,260,38),'console',console)
+        if remote:
+            dialog.label(t('providers'),670,112,ACCENT,dialog.small)
+            for i, (name, address) in enumerate(PROVIDERS.items()):
+                dialog.button(name, (670,148+i*39,400,34), f'preset:{i}', address==dialog.fields['host']['value'])
+            dialog.button(t('checking' if pending else 'probe'),(670,552,400,38),'probe')
+        else:
+            dialog.label(t('models_found'),670,112,ACCENT,dialog.small)
+            for i,model in enumerate(models[:10]):
+                dialog.button(model,(670,148+i*39,400,34),f'model:{i}',model==dialog.fields['model']['value'])
+            if not models: dialog.label(t('no_gguf'),670,158,MUTED,dialog.small)
+        dialog.button(dialog.i18n.t('settings.console_on' if console else 'settings.console_off'),(34,558,300,38),'console',console)
         dialog.label(dialog.i18n.t('settings.console_note'),34,621,MUTED,dialog.small)
-        dialog.label(dialog.i18n.t('settings.gpu_note'),34,640,MUTED,dialog.small)
-        dialog.label(dialog.i18n.t('settings.restart_note'),34,665,MUTED,dialog.small)
+        if not remote: dialog.label(t('gpu_note'),34,640,MUTED,dialog.small)
+        if not remote: dialog.label(t('restart_note'),34,665,MUTED,dialog.small)
         dialog.notice_lines(710)
         dialog.button(dialog.i18n.t('settings.back'),(34,826,125,36),'cancel')
         dialog.button(dialog.i18n.t('settings.save'),(900,826,190,36),'save',True)

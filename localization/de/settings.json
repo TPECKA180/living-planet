@@ -33,6 +33,16 @@
     "console_off": "MODELLSTREAM: AUS",
     "console_note": "Die separate Konsole zeigt die Generierung und verfügbares Reasoning.",
     "gpu_note": "0 GPU-Ebenen verwendet die CPU. Für eine RTX 3060 99 beibehalten.",
-    "restart_note": "Ein Modellwechsel startet die lokale Engine neu."
+    "restart_note": "Ein Modellwechsel startet die lokale Engine neu.",
+    "remote_models": "Netzwerk",
+    "model_id": "Modell-ID",
+    "session_key": "API-Schlüssel · nur diese Sitzung",
+    "providers": "ANBIETER",
+    "probe": "Verbindung prüfen",
+    "checking": "Prüfung…",
+    "probe_ok": "Antwort erhalten. Speichern.",
+    "probe_error": "Verbindungsfehler.",
+    "remote_note": "Der Server erhält Daten des aktiven Landes. Der Test sendet nur „Reply with OK“.",
+    "remote_ready": "Netzwerkmodus. Test mit F2."
   }
 }

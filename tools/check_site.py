@@ -55,7 +55,7 @@ for release in releases:
  if not tag or tag in seen:errors.append(f"release catalogue: missing or duplicate tag {tag!r}")
  seen.add(tag)
  try:
-  if tuple(int(part) for part in version.split(".")) >= (8,6,0):errors.append(f"release catalogue includes frozen 8.6+ version {version}")
+  if tuple(int(part) for part in version.split(".")) > (8,6,0):errors.append(f"release catalogue includes later version {version}")
  except ValueError:errors.append(f"release catalogue: invalid version {version!r}")
  if not release.get("source_url","").startswith("https://codeload.github.com/"):errors.append(f"{tag}: missing direct source archive")
  for asset in release.get("assets",[]):

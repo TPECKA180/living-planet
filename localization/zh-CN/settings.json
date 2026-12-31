@@ -33,6 +33,16 @@
     "console_off": "模型流：关",
     "console_note": "独立控制台显示生成过程和可用的推理输出。",
     "gpu_note": "GPU 层数设为 0 时使用 CPU。RTX 3060 建议保留 99。",
-    "restart_note": "更换模型会重启本地引擎。"
+    "restart_note": "更换模型会重启本地引擎。",
+    "remote_models": "网络",
+    "model_id": "模型 ID",
+    "session_key": "API 密钥 · 仅本次会话",
+    "providers": "服务商",
+    "probe": "测试连接",
+    "checking": "检查中…",
+    "probe_ok": "已收到回复。请保存。",
+    "probe_error": "连接失败。",
+    "remote_note": "服务器会收到当前国家的数据。测试仅发送“Reply with OK”。",
+    "remote_ready": "网络模式。按 F2 测试。"
   }
 }

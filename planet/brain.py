@@ -73,6 +73,28 @@ class Brain(StrictIsolation,ConstructionAI,EconomicAI,ExecutionAI):
             try: self.observer(kind,text,**data)
             except Exception: pass
 
+    def _transport(self, headers, payload):
+        if self.config.get('model_source') != 'remote':
+            if self.config.get('api_key'):
+                headers['Authorization'] = 'Bearer ' + self.config['api_key']
+            return self.config['host'].rstrip('/'), payload, urllib.request.urlopen
+        from .network import connection, chat_payload, open_remote
+        settings = connection(self.config['host'], self.config['model'], self.config.get('api_key', ''))
+        if settings['api_key']:
+            headers['Authorization'] = 'Bearer ' + settings['api_key']
+        if payload is not None:
+            payload = chat_payload(settings, payload)
+        return settings['host'], payload, open_remote
+
+    def _http_error(self, exc):
+        detail = exc.read(4096).decode(errors='replace')[:4000]
+        if self.config.get('model_source') == 'remote':
+            key = self.config.get('api_key', '')
+            if key:
+                detail = detail.replace(key, '***')
+            return RuntimeError(f'API HTTP {exc.code}: {detail[:500]}')
+        return RuntimeError(f'Локальный движок HTTP {exc.code}: {detail}')
+
     def stream_request(self,payload):
         from .response_io import read_json,stream_lines,response_limit
         limit=response_limit(self.config)
@@ -87,11 +109,11 @@ class Brain(StrictIsolation,ConstructionAI,EconomicAI,ExecutionAI):
             batch.append(text);batch_size+=len(text)
             if batch_size>=512 or time.monotonic()-batch_time>=.08:flush()
         headers={'Content-Type':'application/json','Accept':'text/event-stream'}
-        if self.config.get('api_key'): headers['Authorization']='Bearer '+self.config['api_key']
-        req=urllib.request.Request(self.config['host'].rstrip('/')+'/chat/completions',
+        base, payload, send = self._transport(headers, payload)
+        req=urllib.request.Request(base+'/chat/completions',
             data=json.dumps(payload,ensure_ascii=False).encode('utf-8'),headers=headers)
         try:
-            with urllib.request.urlopen(req,timeout=self.config.get('timeout',600)) as response:
+            with send(req,timeout=self.config.get('timeout',600)) as response:
                 # Some compatible servers ignore stream=true. Accept their JSON.
                 if 'text/event-stream' not in response.headers.get('Content-Type','').lower():
                     result=read_json(response,limit)
@@ -111,7 +133,10 @@ class Brain(StrictIsolation,ConstructionAI,EconomicAI,ExecutionAI):
                         data='\n'.join(pending); pending=[]
                         if data=='[DONE]': ended=True; break
                         chunk=json.loads(data)
-                        if chunk.get('error'): raise RuntimeError(json.dumps(chunk['error'],ensure_ascii=False))
+                        if chunk.get('error'):
+                            if self.config.get('model_source') == 'remote':
+                                raise RuntimeError('API: stream error')
+                            raise RuntimeError(json.dumps(chunk['error'],ensure_ascii=False))
                         if chunk.get('usage'): usage=chunk['usage']
                         if isinstance(chunk.get('timings'),dict): timings=chunk['timings']
                         for choice in chunk.get('choices',[]):
@@ -143,32 +168,35 @@ class Brain(StrictIsolation,ConstructionAI,EconomicAI,ExecutionAI):
         except (ValueError,KeyError,TypeError,IndexError,AttributeError) as exc:
             raise RuntimeError(f'Некорректный поток модели; неполное решение не применено: {exc}') from exc
         except urllib.error.HTTPError as exc:
-            raise RuntimeError(f'Локальный движок HTTP {exc.code}: {exc.read(4096).decode(errors="replace")[:4000]}') from exc
+            raise self._http_error(exc) from exc
         except (urllib.error.URLError,TimeoutError) as exc:
-            raise RuntimeError(f'Ошибка потока локальной модели: {exc}') from exc
+            raise RuntimeError(f'Ошибка потока модели: {exc}') from exc
         finally:flush()
 
     def request(self,path,payload=None):
         from .response_io import read_json,response_limit
         headers={'Content-Type':'application/json'}
-        if self.config.get('api_key'): headers['Authorization']='Bearer '+self.config['api_key']
-        base=self.config['host'].rstrip('/')
+        base, payload, send = self._transport(headers, payload)
         if path.startswith('/api/') and base.endswith('/v1'): base=base[:-3]
         request=urllib.request.Request(base+path,
             data=json.dumps(payload).encode('utf-8') if payload is not None else None,headers=headers)
         try:
-            with urllib.request.urlopen(request,timeout=self.config.get('timeout',600)) as response:
+            with send(request,timeout=self.config.get('timeout',600)) as response:
                 return read_json(response,response_limit(self.config))
         except urllib.error.HTTPError as exc:
-            raise RuntimeError(f'Локальный движок HTTP {exc.code}: {exc.read(1024).decode(errors="replace")[:500]}') from exc
+            raise self._http_error(exc) from exc
         except (urllib.error.URLError,TimeoutError) as exc:
-            raise RuntimeError(f'Нет ответа локального движка: {exc}. Проверьте, что модель запущена.') from exc
+            raise RuntimeError(f'Нет ответа сервера модели: {exc}. Проверьте, что модель запущена.') from exc
 
     def models(self):
         return [m['id'] for m in self.request('/models')['data']]
 
     def prepare_model(self,model):
         """Match actual server context to the chosen window, not only prompt size."""
+        if self.config.get('model_source') == 'remote':
+            if self.config.get('strict_state_isolation'):
+                raise IsolationError('Remote mode does not support isolated model instances')
+            return model, int(self.config.get('context_window', 32768))
         if self.config.get('strict_state_isolation',False): return self.prepare_isolated_model(model)
         self.isolated_signature=None; self.isolated_owner=None
         desired=int(self.config.get('context_window',262144))

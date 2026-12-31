@@ -18,7 +18,7 @@ class IndustryView(RelationsView):
         super().__init__(world,sid,language); self.screen=pg.display.set_mode((1280,900),pg.RESIZABLE)
         self.cached_world=None; self.cache={}
         title=self.t('industry_title',era=world.era_for(world.state(sid)))
-        pg.display.set_caption(f'{self.i18n.t("interface.app_title")} 8.5.4 · {title} · '+world.state(sid).name)
+        pg.display.set_caption(f'{self.i18n.t("interface.app_title")} 8.6.0 · {title} · '+world.state(sid).name)
     def draw(self):
         w=self.world; state=w.state(self.sid); width,height=self.screen.get_size(); self.buttons=[]; self.screen.fill(BG)
         if self.cached_world is not w: self.cache={}; self.cached_world=w

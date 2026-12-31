@@ -4,37 +4,15 @@ Original Living Planet («Живая планета») was created by TPECKA180;
 
 [Présentation traduite](README.md) · [GitHub](https://github.com/TPECKA180/living-planet) · [Original setup guide (Russian)](../../SETUP.md)
 
-## Prérequis
+## Living Planet 8.6.0 · Modèles et contexte
 
-Installez Python 3.12 et LM Studio et téléchargez un modèle texte instruct/chat capable de respecter des instructions JSON structurées. Les scripts Windows installent pygame 2.6.1 dans un environnement virtuel local.
+[SETUPGAME.exe](https://github.com/TPECKA180/living-planet/releases/download/v8.6.0/SETUPGAME.exe) · [ZIP](https://github.com/TPECKA180/living-planet/releases/download/v8.6.0/LivingPlanet-8.6.0-Portable.zip)
 
-## Installation sous Windows
+- **F2 → MODÈLES LOCAUX** · `models/*.gguf` → **Enregistrer**
+- **F2 → Réseau** · Choisissez un fournisseur ou saisissez l’adresse IP et le port, puis l’ID du modèle et la clé si nécessaire. `192.168.1.10:11434` → **Tester la connexion** → **Enregistrer**
 
-1. Téléchargez le dépôt avec **Code → Download ZIP**, puis extrayez-le dans un dossier où l’écriture est autorisée. Ne l’exécutez pas depuis le ZIP.
-2. Installez Python 3.12 depuis [python.org](https://www.python.org/downloads/) et vérifiez que `py -3.12` fonctionne.
-3. Lancez `install.bat` une fois pour créer `.venv` et installer la dépendance.
-4. Lancez `run.bat`, ouvrez les paramètres **LM Studio** dans le jeu ou appuyez sur `F2`.
-5. Dans LM Studio, ouvrez **Developer** et lancez le serveur ; entrez `http://localhost:1234/v1` dans le jeu.
-6. Actualisez la liste, sélectionnez un modèle, enregistrez, créez un monde de 2 à 6 pays et testez une journée avant l’observation continue.
+Le serveur reçoit les données du pays actif. Le test envoie seulement « Reply with OK ». Clé API · session actuelle.
 
-## Démarrage manuel / Linux
+## Python 3.12
 
-```bash
-python3.12 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python main.py
-```
-
-## Modèles et serveurs externes
-
-Un serveur compatible doit proposer `/models` et `/chat/completions`. Sans API native LM Studio, désactivez l’isolation stricte et la gestion de la fenêtre de contexte côté serveur. Un serveur distant peut recevoir les données du jeu.
-
-**L’installateur Windows 8.5.4 inclut le jeu et le moteur local llama.cpp. Les poids, sauvegardes et clés API ne sont pas fournis ; ajoutez séparément un modèle GGUF. Python 3.12 est requis pour lancer les sources.**
-
-## Aide supplémentaire
-
-- [LM Studio server documentation](https://lmstudio.ai/docs/developer/core/server)
-- [Full game guide (Russian)](../../GAME_GUIDE.md)
-- [Troubleshooting (Russian)](../../TROUBLESHOOTING.md)
-- [Official license](../../../LICENSE) · [Русский перевод](../../../LICENSE.ru.md)
+`python -m pip install -r requirements.txt` → `python main.py`

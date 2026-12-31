@@ -18,7 +18,7 @@
     "status_industry_started": "Se abrió la economía ampliada de {name}.",
     "status_relations_open": "La ventana de relaciones de esta nación ya está abierta.",
     "status_relations_started": "Se abrió una ventana de relaciones para {name}.",
-    "status_need_model": "Añade un modelo GGUF a models y selecciónalo en Modelos · F2.",
+    "status_need_model": "F2 · ID del modelo",
     "status_model_loading": "Espera: el modelo local todavía se está cargando.",
     "status_model_pause": "La pausa se aplicará cuando responda el modelo.",
     "status_settings_closed": "Ajustes cerrados.",

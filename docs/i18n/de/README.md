@@ -18,17 +18,17 @@ Die Python-Spielengine prüft strukturierte KI-Befehle anhand von Besitzverhält
 
 ## Schnellstart
 
-1. Installiere Python 3.12 und LM Studio. Lade ein Instruct-/Chat-Modell, das strukturiertes JSON ausgeben kann, und starte in **Developer** den Server.
-2. Lade das Repository als ZIP herunter, entpacke es in einen beschreibbaren Ordner und starte unter Windows `install.bat`.
-3. Starte `run.bat`, öffne **LM Studio** (oder `F2`), trage `http://localhost:1234/v1` ein, aktualisiere die Liste und wähle ein Modell.
-4. Erstelle eine Welt mit 2–6 Staaten und starte einen einzelnen Tag oder die Beobachtung (die derzeitige Oberfläche ist russisch).
+## Living Planet 8.6.0 · Modelle und Kontext
 
-```bash
-python -m pip install -r requirements.txt
-python main.py
-```
+[SETUPGAME.exe](https://github.com/TPECKA180/living-planet/releases/download/v8.6.0/SETUPGAME.exe) · [ZIP](https://github.com/TPECKA180/living-planet/releases/download/v8.6.0/LivingPlanet-8.6.0-Portable.zip)
 
-**Der Windows-Installer 8.5.4 enthält das Spiel und eine lokale llama.cpp-Laufzeit. Modellgewichte, Spielstände und API-Schlüssel sind nicht enthalten; eine GGUF-Modell-Datei muss separat hinzugefügt werden. Für den Start aus dem Quellcode ist Python 3.12 erforderlich.**
+- **F2 → LOKALE MODELLE** · `models/*.gguf` → **Speichern**
+- **F2 → Netzwerk** · Anbieter wählen oder IP und Port eingeben. Modell-ID und bei Bedarf API-Schlüssel eintragen. `192.168.1.10:11434` → **Verbindung prüfen** → **Speichern**
+
+Der Server erhält Daten des aktiven Landes. Der Test sendet nur „Reply with OK“. API-Schlüssel · nur diese Sitzung.
+
+
+**Der Windows-Installer 8.6.0 enthält das Spiel und eine lokale llama.cpp-Laufzeit. Modellgewichte, Spielstände und API-Schlüssel sind nicht enthalten; eine GGUF-Modell-Datei muss separat hinzugefügt werden. Für den Start aus dem Quellcode ist Python 3.12 erforderlich.**
 
 ![Archipelago mode](../../assets/archipelago.png)
 

@@ -18,17 +18,17 @@ The Python game engine validates the model's structured orders against actual ow
 
 ## Quick start
 
-1. Install Python 3.12 and LM Studio. Download an instruction/chat model capable of returning structured JSON and start the LM Studio server in **Developer**.
-2. Download the repository as a ZIP, extract it to a writable folder and run `install.bat` (Windows).
-3. Run `run.bat`; open **LM Studio** (or `F2`), enter `http://localhost:1234/v1`, refresh the list and select a model.
-4. Create a world with 2–6 nations, then use **One day** or **Observe** to start the simulation.
+## Living Planet 8.6.0 · Models and context
 
-```bash
-python -m pip install -r requirements.txt
-python main.py
-```
+[SETUPGAME.exe](https://github.com/TPECKA180/living-planet/releases/download/v8.6.0/SETUPGAME.exe) · [ZIP](https://github.com/TPECKA180/living-planet/releases/download/v8.6.0/LivingPlanet-8.6.0-Portable.zip)
 
-**The Windows 8.5.4 installer includes the game and a local llama.cpp runtime. Model weights, saves and API keys are not included; add a GGUF model separately. Source launches require Python 3.12.**
+- **F2 → LOCAL MODELS** · `models/*.gguf` → **Save**
+- **F2 → Network** · Select a provider or enter an IP and port. Use the exact model ID and your API key if required. `192.168.1.10:11434` → **Test connection** → **Save**
+
+The server receives active nation data. The test only sends “Reply with OK”. API key · session only.
+
+
+**The Windows 8.6.0 installer includes the game and a local llama.cpp runtime. Model weights, saves and API keys are not included; add a GGUF model separately. Source launches require Python 3.12.**
 
 ![Archipelago mode](../../assets/archipelago.png)
 

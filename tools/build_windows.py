@@ -7,7 +7,7 @@ import sys
 import zipfile
 
 ROOT=Path(__file__).resolve().parents[1]
-VERSION='8.5.4'
+VERSION='8.6.0'
 DIST=Path(os.environ.get('LIVING_PLANET_DIST',ROOT/'dist'))
 BUILD=Path(os.environ.get('LIVING_PLANET_BUILD',ROOT/'build'/'pyinstaller'))
 APP=DIST/'LivingPlanet'

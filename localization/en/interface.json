@@ -18,7 +18,7 @@
     "status_industry_started": "Opened the expanded economy for {name}.",
     "status_relations_open": "This nation’s relations window is already open.",
     "status_relations_started": "Opened a separate relations window for {name}.",
-    "status_need_model": "Add a GGUF model to models and choose it in Models · F2.",
+    "status_need_model": "F2 · Provider model ID",
     "status_model_loading": "Please wait: the local model is still loading.",
     "status_model_pause": "The pause will take effect after the model responds.",
     "status_settings_closed": "Settings closed.",

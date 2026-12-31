@@ -4,37 +4,15 @@ Original Living Planet («Живая планета») was created by TPECKA180;
 
 [翻訳版プロジェクト概要](README.md) · [GitHub](https://github.com/TPECKA180/living-planet) · [Original setup guide (Russian)](../../SETUP.md)
 
-## 必要な環境
+## Living Planet 8.6.0 · モデルとコンテキスト
 
-Python 3.12 と LM Studio をインストールし、構造化 JSON の指示に従える instruct/chat テキストモデルをダウンロードします。Windows 用スクリプトはローカル仮想環境に pygame 2.6.1 をインストールします。
+[SETUPGAME.exe](https://github.com/TPECKA180/living-planet/releases/download/v8.6.0/SETUPGAME.exe) · [ZIP](https://github.com/TPECKA180/living-planet/releases/download/v8.6.0/LivingPlanet-8.6.0-Portable.zip)
 
-## Windows での設定
+- **F2 → ローカルモデル** · `models/*.gguf` → **保存**
+- **F2 → ネットワーク** · プロバイダーを選ぶか IP とポートを入力し、モデル ID と必要なキーを指定します。 `192.168.1.10:11434` → **接続テスト** → **保存**
 
-1. **Code → Download ZIP** でリポジトリを取得し、書き込み可能なフォルダーに展開します。ZIP 内から直接実行しないでください。
-2. [python.org](https://www.python.org/downloads/) から Python 3.12 をインストールし、`py -3.12` が動作することを確認します。
-3. `install.bat` を一度実行し、`.venv` の作成と依存関係のインストールを行います。
-4. `run.bat` を起動し、ゲーム内の **LM Studio** 設定を開きます（ワールド内では `F2`）。
-5. LM Studio の **Developer** 画面でサーバーを開始し、ゲーム内で `http://localhost:1234/v1` を入力します。
-6. モデル一覧を更新してモデルを選択・保存します。2〜6か国の世界を作成し、連続観察の前に1日だけ実行して動作を確認します。
+サーバーに現在の国のデータを送信します。テストでは「Reply with OK」のみ送信します。 API キー · 今回のみ.
 
-## 手動起動 / Linux
+## Python 3.12
 
-```bash
-python3.12 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python main.py
-```
-
-## モデルと外部サーバー
-
-互換サーバーには `/models` と `/chat/completions` が必要です。LM Studio 固有の API がないサーバーでは、厳密な分離とサーバー側コンテキスト管理を無効にしてください。外部サーバーにゲームデータが送信される場合があります。
-
-**Windows 版 8.5.4 のインストーラーにはゲームとローカル llama.cpp ランタイムが含まれます。モデルの重み、セーブデータ、API キーは含まれないため、GGUF モデルを別途追加してください。ソースからの起動には Python 3.12 が必要です。**
-
-## 追加ヘルプ
-
-- [LM Studio server documentation](https://lmstudio.ai/docs/developer/core/server)
-- [Full game guide (Russian)](../../GAME_GUIDE.md)
-- [Troubleshooting (Russian)](../../TROUBLESHOOTING.md)
-- [Official license](../../../LICENSE) · [Русский перевод](../../../LICENSE.ru.md)
+`python -m pip install -r requirements.txt` → `python main.py`

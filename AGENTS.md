@@ -24,12 +24,19 @@
 
 ## International edition maintenance
 
-- Continue localization work from the approved stable source tag `v8.5.4`; do not use the separate broadcast build `8.6.3` as a source, merge target, or public artifact.
-- Keep local source, generated files, caches, temporary files, and test artifacts on `F:`.
+- Continue localization work from the public network edition `v8.6.0`; do not use the separate broadcast build `8.6.3` as a source, merge target, or public artifact.
+- Keep source, builds, caches and temporary files on F: or its migrated archive on G:.
 - Keep internal simulation identifiers, action names, JSON protocol fields, and save-schema keys language-neutral and unchanged.
 - Put user-facing text behind stable localization IDs and keep all ten catalogs structurally in sync. Run `python tools/check_localization.py` before packaging.
 - A language change is a UI preference only. Do not write it into a world snapshot or restart the simulation/model unless a model setting also changed.
 - Do not push commits or tags as a side effect of documentation or localization generation. The existing `gitflic-sync.yml` mirrors all branches and tags on every push; review that behavior before any remote update.
 - Build the international Pages portal after `build_site.py` and `build_history.py` with `python tools/build_portal.py`, then run `python tools/check_site.py`. Keep the localized release catalogue, local help, screenshots, and license pages on Pages so ordinary reading never needs the repository website.
-- The public catalogue is intentionally limited to releases earlier than 8.6.0. Never use this site task to edit or package 8.6+ builds. Link published binary assets directly; when a release has no binary, label the tag archive as source code and do not imply it is a runnable build.
+- The public catalogue includes the network release 8.6.0. Exclude separate broadcast builds. Link published binary assets directly; when a release has no binary, label the tag archive as source code and do not imply it is a runnable build.
 - Release bodies remain in their original published language and are labelled as original notes. Translate the surrounding portal UI into all ten languages; do not silently replace or edit the original release history.
+
+## Obsidian — обязательный маршрут
+
+- Начинай с `%USERPROFILE%\Documents\Obsidian Vault\Living Planet\Маршрутизатор Codex.md`. Выбери только подходящий раздел, профильную заметку и карточку файла в `Код — реестр`.
+- Сначала ищи в Obsidian. Если для правки не хватает деталей, читай лишь нужный символ, его вызов и контракт. Не выгружай исходники целиком. Сверяй версию заметки с рабочим деревом.
+- Для каждого отслеживаемого файла веди отдельную заметку с путём, назначением, связями и версией. После каждой задачи обновляй затронутые карточки, реестр, маршрут и журнал работы. Не записывай секреты, личные данные или содержимое сохранений.
+- Если F: отключён, используй перенесённый архив `G:\типо диск F\версии ливнг планет`. Каждую версию сохраняй отдельно. При публикации от владельца проверь аккаунт TPECKA180 и автора релиза.

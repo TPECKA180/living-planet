@@ -18,17 +18,17 @@ Python 게임 엔진은 AI가 출력한 구조화 명령을 영토 소유권, �
 
 ## 빠른 시작
 
-1. Python 3.12와 LM Studio를 설치합니다. 구조화된 JSON을 출력할 수 있는 instruct/chat 모델을 내려받고 **Developer**에서 서버를 시작합니다.
-2. 저장소를 ZIP으로 다운로드한 뒤 쓰기 가능한 폴더에 압축을 풀고 Windows에서 `install.bat`를 실행합니다.
-3. `run.bat`를 열고 **LM Studio**(또는 `F2`)에서 `http://localhost:1234/v1`을 입력한 후 모델 목록을 새로고침하고 모델을 선택합니다.
-4. 2~6개 국가가 있는 세계를 만들고 하루 진행 또는 관찰 기능을 실행합니다(현재 게임 UI는 러시아어입니다).
+## Living Planet 8.6.0 · 모델 및 컨텍스트
 
-```bash
-python -m pip install -r requirements.txt
-python main.py
-```
+[SETUPGAME.exe](https://github.com/TPECKA180/living-planet/releases/download/v8.6.0/SETUPGAME.exe) · [ZIP](https://github.com/TPECKA180/living-planet/releases/download/v8.6.0/LivingPlanet-8.6.0-Portable.zip)
 
-**Windows용 8.5.4 설치 프로그램에는 게임과 로컬 llama.cpp 런타임이 포함됩니다. 모델 가중치, 저장 파일, API 키는 포함되지 않으므로 GGUF 모델을 별도로 추가하세요. 소스 코드 실행에는 Python 3.12가 필요합니다.**
+- **F2 → 로컬 모델** · `models/*.gguf` → **저장**
+- **F2 → 네트워크** · 제공업체를 선택하거나 IP와 포트, 모델 ID, 필요한 키를 입력하세요. `192.168.1.10:11434` → **연결 테스트** → **저장**
+
+서버에 현재 국가의 데이터를 보냅니다. 테스트는 “Reply with OK”만 보냅니다. API 키 · 현재 세션만.
+
+
+**Windows용 8.6.0 설치 프로그램에는 게임과 로컬 llama.cpp 런타임이 포함됩니다. 모델 가중치, 저장 파일, API 키는 포함되지 않으므로 GGUF 모델을 별도로 추가하세요. 소스 코드 실행에는 Python 3.12가 필요합니다.**
 
 ![Archipelago mode](../../assets/archipelago.png)
 

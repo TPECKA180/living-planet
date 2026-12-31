@@ -33,6 +33,16 @@
     "console_off": "MODEL STREAM: OFF",
     "console_note": "The separate console shows generation and available reasoning output.",
     "gpu_note": "0 GPU layers uses CPU. Keep 99 for an RTX 3060.",
-    "restart_note": "Changing the model restarts the local engine."
+    "restart_note": "Changing the model restarts the local engine.",
+    "remote_models": "Network",
+    "model_id": "Provider model ID",
+    "session_key": "API key · session only",
+    "providers": "PROVIDERS · CHOOSE ADDRESS",
+    "probe": "Test connection",
+    "checking": "Checking…",
+    "probe_ok": "Reply received. Select Save.",
+    "probe_error": "Connection failed.",
+    "remote_note": "The server receives active nation data. The test only sends “Reply with OK”.",
+    "remote_ready": "Network mode. Press F2 to test."
   }
 }

@@ -18,7 +18,7 @@
     "imported": "저장 파일을 복사본으로 가져왔습니다. 선택한 뒤 불러오기를 누르세요.",
     "model_saved": "모델을 저장했습니다. 월드를 만들거나 이야기를 계속하세요.",
     "choose_history": "계속할 기록을 선택하세요",
-    "models": "GGUF 모델",
+    "models": "Models · F2",
     "help": "도움말",
     "apply_folder": "폴더 적용",
     "saved_worlds": "저장된 월드",
