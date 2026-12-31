@@ -46,6 +46,14 @@ jobs:
         run: |
           $compiler = Get-ChildItem -Path "${env:ProgramFiles(x86)}\Inno Setup*\ISCC.exe", "$env:ProgramFiles\Inno Setup*\ISCC.exe" -ErrorAction SilentlyContinue | Select-Object -First 1
           if (-not $compiler) { throw 'Inno Setup compiler was not found.' }
+          $language = Join-Path $compiler.DirectoryName 'Languages\ChineseSimplified.isl'
+          if (-not (Test-Path $language)) {
+            $url = 'https://raw.githubusercontent.com/jrsoftware/issrc/cfdf48923178df4b4f040e038b423aa555a61ffc/Files/Languages/Unofficial/ChineseSimplified.isl'
+            Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $language
+            if ((Get-FileHash $language -Algorithm SHA256).Hash -ne '7D544B9BB1D142CFA11F2E5D3CC8ABE2E55F8E066C5124E3772675AA236E1278') {
+              throw 'Chinese translation checksum mismatch'
+            }
+          }
           & $compiler.FullName setup/living-planet.iss
       - name: Smoke-check installer and desktop shortcut
         shell: powershell
