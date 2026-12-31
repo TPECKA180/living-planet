@@ -3,7 +3,7 @@ on:
   push:
     tags: ['v*']
 permissions:
-  contents: write
+  contents: read
 jobs:
   build-and-release:
     if: github.ref_type == 'tag'
@@ -81,13 +81,12 @@ jobs:
           $weights = @(Get-ChildItem -Path '.\models', '.\dist\LivingPlanet' -Filter '*.gguf' -File -Recurse -ErrorAction SilentlyContinue)
           if ($weights.Count -gt 0) { throw 'GGUF model weights must not be present in a public release build.' }
           python -c "import zipfile; z=zipfile.ZipFile('dist/LivingPlanet-8.6.0-Portable.zip'); assert not [n for n in z.namelist() if n.lower().endswith('.gguf')]; assert 'LivingPlanet/SETUPGAME.exe' in z.namelist(); assert 'LivingPlanet/docs/index.html' in z.namelist()"
-      - name: Publish GitHub release
-        uses: softprops/action-gh-release@v2
+      - name: Prepare files for the repository owner
+        uses: actions/upload-artifact@v4
         with:
-          name: Living Planet 8.6.0 · сетевые модели и подключение по IP
-          body_path: RELEASE_NOTES.md
-          overwrite_files: true
-          files: |
+          name: LivingPlanet-8.6.0-Windows
+          compression-level: 0
+          if-no-files-found: error
+          path: |
             dist/installer/SETUPGAME.exe
             dist/LivingPlanet-8.6.0-Portable.zip
-          generate_release_notes: false
